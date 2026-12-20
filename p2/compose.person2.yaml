@@ -1,0 +1,76 @@
+# 2. KİŞİ - tek başına test için küçük compose. Asıl compose.yaml'ın sahibi 1. kişidir;
+# proxy/app1/app2 bloklarını ona iletirsiniz.
+name: kampus-p2
+
+x-app: &app
+  image: kampus-app:1.0
+  stop_grace_period: 3s
+  restart: "no"
+
+services:
+  proxy:
+    image: caddy:2.8.4          # mümkünse @sha256:... digest ekleyin (README'deki komut)
+    environment:
+      PORTAL_HOST: ${PORTAL_HOST}
+    volumes:
+      - ./config/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data        # yerel CA burada üretilir (istemciyle PAYLAŞILMAZ)
+      - caddy_config:/config
+    networks:
+      users:
+        ipv4_address: 10.77.10.10
+        aliases:
+          - ${PORTAL_HOST}
+      backend:
+        ipv4_address: 10.77.30.10
+    depends_on:
+      - app1
+      - app2
+    # İsteğe bağlı tarayıcı gösterimi (yalnız proxy, yalnız 127.0.0.1):
+    # ports:
+    #   - "127.0.0.1:8443:443"
+
+  app1:
+    <<: *app
+    build: ./src/app
+    environment:
+      INSTANCE_ID: app1
+    networks:
+      backend:
+        ipv4_address: 10.77.30.11
+
+  app2:
+    <<: *app
+    environment:
+      INSTANCE_ID: app2
+    networks:
+      backend:
+        ipv4_address: 10.77.30.12
+
+  # Geçici test istemcisi. Gerçek client1 imajını 1. kişi hazırlar; o gelince bunu silin.
+  client1:
+    build: ./dev/client
+    command: ["sleep", "infinity"]
+    environment:
+      PORTAL_HOST: ${PORTAL_HOST}
+    volumes:
+      - ./config/certs:/certs:ro     # yalnız root.crt burada olacak
+      - ./scripts/failure:/scripts:ro
+    networks:
+      users:
+        ipv4_address: 10.77.10.11
+
+networks:
+  users:
+    ipam:
+      config:
+        - subnet: 10.77.10.0/24
+  backend:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.77.30.0/24
+
+volumes:
+  caddy_data:
+  caddy_config:

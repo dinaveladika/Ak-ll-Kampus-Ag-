@@ -1,0 +1,42 @@
+# Akıllı Kampüs Ağı - proxy (Görev 4 ve 8)
+{
+	# Bu ağda 80 numaralı porta gerek yok
+	auto_https disable_redirects
+	admin off
+}
+
+{$PORTAL_HOST} {
+	# Yerel CA (Caddy PKI) ile sertifika üretir
+	tls internal
+
+	log {
+		output stdout
+		format json
+	}
+	# Her istekte hangi app'in yanıtladığı proxy logunda görünsün
+	log_append upstream {http.reverse_proxy.upstream.hostport}
+
+	reverse_proxy app1:8080 app2:8080 {
+		# Yük dağıtım politikası: sırayla (round robin)
+		lb_policy round_robin
+		# Bağlantı hatasında AYNI istek 800 ms içinde diğer örneğe yeniden denenir
+		lb_try_duration 800ms
+		lb_try_interval 100ms
+
+		# Aktif sağlık kontrolü
+		health_uri /health
+		health_interval 1s
+		health_timeout 500ms
+		health_status 200
+		health_fails 1
+		health_passes 1
+
+		# Pasif kontrol: hata alan örnek kısa süre devre dışı
+		fail_duration 3s
+		max_fails 1
+
+		transport http {
+			dial_timeout 300ms
+		}
+	}
+}
