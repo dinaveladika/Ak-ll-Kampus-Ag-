@@ -92,4 +92,4 @@ docker compose down -v     # Caddy verisini de siler (yeni CA üretilir, export_
 - İstemciye yalnız CA kök sertifikası (`root.crt`) verilir; özel anahtar verilmez.
 - Doğrulama `curl --cacert` ile yapılır, `curl -k` kullanılmaz.
 
- Ayrıntılar `docs/ai-kullanimi.md` dosyasındadır.
+
