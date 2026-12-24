@@ -1,0 +1,189 @@
+##### Temiz Başlangıç Testi (clean.sh --yes -> up.sh -> export_root_ca.sh) (2026-12-24T21:48:19+00:00) #####
+
+=== 1) clean.sh --yes ===
+=== Konteynerler, ağlar ve volume verileri siliniyor ===
+ Container kampus-g13-proxy-1 Stopping 
+ Container kampus-g13-client1-1 Stopping 
+ Container kampus-g13-client2-1 Stopping 
+ Container kampus-g13-proxy-1 Stopped 
+ Container kampus-g13-proxy-1 Removing 
+ Container kampus-g13-proxy-1 Removed 
+ Container kampus-g13-app1-1 Stopping 
+ Container kampus-g13-app2-1 Stopping 
+ Container kampus-g13-app1-1 Stopped 
+ Container kampus-g13-app1-1 Removing 
+ Container kampus-g13-app1-1 Removed 
+ Container kampus-g13-app2-1 Stopped 
+ Container kampus-g13-app2-1 Removing 
+ Container kampus-g13-app2-1 Removed 
+ Container kampus-g13-client2-1 Stopped 
+ Container kampus-g13-client2-1 Removing 
+ Container kampus-g13-client1-1 Stopped 
+ Container kampus-g13-client1-1 Removing 
+ Container kampus-g13-client2-1 Removed 
+ Container kampus-g13-client1-1 Removed 
+ Network kampus-g13_backend Removing 
+ Network kampus-g13_users Removing 
+ Volume kampus-g13_caddy_config Removing 
+ Volume kampus-g13_caddy_data Removing 
+ Volume kampus-g13_caddy_config Removed 
+ Volume kampus-g13_caddy_data Removed 
+ Network kampus-g13_users Removed 
+ Network kampus-g13_backend Removed 
+Eski config/certs/root.crt silindi (sonraki up.sh sonrası yeniden dışa aktarılmalı).
+Temizlik tamamlandı.
+
+=== 2) up.sh ===
+=== 1/4 Compose yapılandırması doğrulanıyor ===
+OK: compose.yaml geçerli.
+=== 2/4 İmajlar derleniyor ve servisler başlatılıyor ===
+ Image kampus-app:1.0 Building 
+ Image kampus-client:1.0 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 969B done
+#1 DONE 0.0s
+
+#2 [client1 internal] load build definition from Dockerfile
+#2 transferring dockerfile: 472B done
+#2 DONE 0.0s
+
+#3 [app1 internal] load build definition from Dockerfile
+#3 transferring dockerfile: 477B done
+#3 DONE 0.0s
+
+#4 [app1 internal] load metadata for docker.io/library/python:3.12.7-slim-bookworm@sha256:60d9996b6a8a3689d36db740b49f4327be3be09a21122bd02fb8895abb38b50d
+#4 DONE 0.1s
+
+#5 [client1 internal] load metadata for docker.io/library/alpine:3.20.3@sha256:1e42bbe2508154c9126d48c2b8a75420c3544343bf86fd041fb7527e017a4b4a
+#5 DONE 0.1s
+
+#6 [app1 internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [client1 internal] load .dockerignore
+#7 transferring context: 2B done
+#7 DONE 0.0s
+
+#8 [app1 internal] load build context
+#8 transferring context: 28B done
+#8 DONE 0.0s
+
+#9 [app1 1/4] FROM docker.io/library/python:3.12.7-slim-bookworm@sha256:60d9996b6a8a3689d36db740b49f4327be3be09a21122bd02fb8895abb38b50d
+#9 resolve docker.io/library/python:3.12.7-slim-bookworm@sha256:60d9996b6a8a3689d36db740b49f4327be3be09a21122bd02fb8895abb38b50d 0.1s done
+#9 DONE 0.1s
+
+#10 [app1 2/4] RUN useradd --system --uid 10001 app
+#10 CACHED
+
+#11 [app1 3/4] WORKDIR /app
+#11 CACHED
+
+#12 [app1 4/4] COPY app.py .
+#12 CACHED
+
+#13 [client1 1/2] FROM docker.io/library/alpine:3.20.3@sha256:1e42bbe2508154c9126d48c2b8a75420c3544343bf86fd041fb7527e017a4b4a
+#13 resolve docker.io/library/alpine:3.20.3@sha256:1e42bbe2508154c9126d48c2b8a75420c3544343bf86fd041fb7527e017a4b4a 0.1s done
+#13 DONE 0.1s
+
+#14 [client1 2/2] RUN apk add --no-cache     bash     bind-tools     curl     iproute2     iputils     jq     openssl     python3     tcpdump
+#14 CACHED
+
+#15 [app1] exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:f1e2ab7fa9a8cd31f19c590c929a0b7e37e68b3f7f777e71f79c7b2af0991f3b done
+#15 exporting config sha256:6d1902560c3e713644d2438f04775d95cad76c4df5656ec806298d7a805ab302 done
+#15 exporting attestation manifest sha256:ff8ef81f3fc5724cbf20d6c350b3b879819c37a653c13da24467bb67f58714ef 0.1s done
+#15 exporting manifest list sha256:645e21ca1266b5b96bedbf330e9dcfafb4724c9b8a285be58e9c4b2c6b8152d0
+#15 exporting manifest list sha256:645e21ca1266b5b96bedbf330e9dcfafb4724c9b8a285be58e9c4b2c6b8152d0 0.1s done
+#15 naming to docker.io/library/kampus-app:1.0 done
+#15 unpacking to docker.io/library/kampus-app:1.0 0.0s done
+#15 DONE 0.3s
+
+#16 [client1] exporting to image
+#16 exporting layers done
+#16 exporting manifest sha256:dcdee9d579745e370c44c9efc72e39aa636cee3326040473489212baf8141e1b done
+#16 exporting config sha256:e7b7293e5226d90acba8a1e19f5a8621b83c5fb56ef37cd93927f73dc87ef466 0.0s done
+#16 exporting attestation manifest sha256:5d14ed336884115cb687fbe9681db2e1db48d7f080dae008ffdebe4cab6a6226 0.1s done
+#16 exporting manifest list sha256:c0db54ea02ac9be958bd0a834258584b30f0df7f126951e8812327f1d805c568 0.0s done
+#16 naming to docker.io/library/kampus-client:1.0 done
+#16 unpacking to docker.io/library/kampus-client:1.0 0.0s done
+#16 DONE 0.3s
+
+#17 [client1] resolving provenance for metadata file
+#17 DONE 0.0s
+
+#18 [app1] resolving provenance for metadata file
+#18 DONE 0.0s
+ Image kampus-app:1.0 Built 
+ Image kampus-client:1.0 Built 
+ Network kampus-g13_backend Creating 
+ Network kampus-g13_users Creating 
+ Volume kampus-g13_caddy_config Creating 
+ Volume kampus-g13_caddy_data Creating 
+ Volume kampus-g13_caddy_data Created 
+ Volume kampus-g13_caddy_config Created 
+ Network kampus-g13_users Created 
+ Container kampus-g13-client1-1 Creating 
+ Container kampus-g13-client2-1 Creating 
+ Network kampus-g13_backend Created 
+ Container kampus-g13-app2-1 Creating 
+ Container kampus-g13-app1-1 Creating 
+ Container kampus-g13-client2-1 Created 
+ Container kampus-g13-client1-1 Created 
+ Container kampus-g13-app1-1 Created 
+ Container kampus-g13-app2-1 Created 
+ Container kampus-g13-proxy-1 Creating 
+ Container kampus-g13-proxy-1 Created 
+ Container kampus-g13-app1-1 Starting 
+ Container kampus-g13-client2-1 Starting 
+ Container kampus-g13-app2-1 Starting 
+ Container kampus-g13-client1-1 Starting 
+ Container kampus-g13-app1-1 Started 
+ Container kampus-g13-app1-1 Waiting 
+ Container kampus-g13-client2-1 Started 
+ Container kampus-g13-app2-1 Started 
+ Container kampus-g13-app2-1 Waiting 
+ Container kampus-g13-client1-1 Started 
+ Container kampus-g13-app1-1 Healthy 
+ Container kampus-g13-app2-1 Healthy 
+ Container kampus-g13-proxy-1 Starting 
+ Container kampus-g13-proxy-1 Started 
+=== 3/4 Servis sağlık durumları bekleniyor ===
+=== 4/4 Çalışan servisler ===
+NAME                   IMAGE                                                                                 COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+kampus-g13-app1-1      kampus-app:1.0                                                                        "python app.py"          app1      8 seconds ago   Up 7 seconds (healthy)   8080/tcp
+kampus-g13-app2-1      kampus-app:1.0                                                                        "python app.py"          app2      8 seconds ago   Up 6 seconds (healthy)   8080/tcp
+kampus-g13-client1-1   kampus-client:1.0                                                                     "sleep infinity"         client1   8 seconds ago   Up 6 seconds             
+kampus-g13-client2-1   kampus-client:1.0                                                                     "sleep infinity"         client2   8 seconds ago   Up 7 seconds             
+kampus-g13-proxy-1     caddy:2.8.4@sha256:226d1f059b75399fe19182893c7184591c07b97afc8dfcf44eeb80c9a77a530f   "caddy run --config …"   proxy     7 seconds ago   Up Less than a second    80/tcp, 443/tcp, 2019/tcp, 443/udp
+
+Sonraki adım (ilk kurulum veya clean sonrası): Caddy kök sertifikasını dışa aktar:
+  ./scripts/security/export_root_ca.sh
+
+=== 3) export_root_ca.sh ===
+ kampus-g13-proxy-1 Copying kampus-g13-proxy-1:/data/caddy/pki/authorities/local/root.crt to config/certs/root.crt
+ kampus-g13-proxy-1 Copied kampus-g13-proxy-1:/data/caddy/pki/authorities/local/root.crt to config/certs/root.crt
+--- root.crt bilgisi ---
+subject=CN = Caddy Local Authority - 2026 ECC Root
+issuer=CN = Caddy Local Authority - 2026 ECC Root
+notBefore=Dec 24 21:48:39 2026 GMT
+notAfter=Nov  1 21:48:39 2036 GMT
+sha256 Fingerprint=3F:EB:24:01:B5:B2:0F:73:85:40:7D:F5:13:A4:5E:8D:62:1D:92:0A:86:39:7D:DA:8C:61:31:BC:04:3C:40:A2
+Tamam: config/certs yalnız şunları içeriyor:
+total 4
+-rw-r--r-- 1 onur onur 631 Dec 24 21:48 root.crt
+
+=== 4) HTTPS /health doğrulama ===
+HTTP/1.1 200 OK
+Alt-Svc: h3=":443"; ma=2592000
+Cache-Control: no-store
+Content-Length: 39
+Content-Type: application/json
+Date: Thu, 24 Dec 2026 21:51:18 GMT
+Server: Caddy
+Server: CampusApp/1.0 Python/3.12.7
+X-Instance-Id: app2
+
+{"status": "ok", "instance_id": "app2"}
+=== CLEAN REDEPLOY OK ===

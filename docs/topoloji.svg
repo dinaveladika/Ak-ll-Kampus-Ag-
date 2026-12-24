@@ -1,140 +1,154 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" font-family="Segoe UI, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 720" font-family="Segoe UI, Arial, sans-serif">
   <defs>
-    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L9,3 z" fill="#15803d"/>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L9,3.5 z" fill="#15803d"/>
     </marker>
-    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L9,3 z" fill="#1d4ed8"/>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L9,3.5 z" fill="#1d4ed8"/>
     </marker>
-    <marker id="arrowRed" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L9,3 z" fill="#b91c1c"/>
+    <marker id="arrowRed" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L9,3.5 z" fill="#b91c1c"/>
     </marker>
   </defs>
 
   <!-- Background -->
-  <rect width="1120" height="680" fill="#f8fafc"/>
+  <rect width="1160" height="720" fill="#f8fafc"/>
 
   <!-- Title -->
-  <text x="560" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">
+  <text x="580" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">
     Akıllı Kampüs Ağı (g13) — İzole Docker Ağ Topolojisi
   </text>
-  <text x="560" y="60" text-anchor="middle" font-size="13" fill="#475569">
+  <text x="580" y="61" text-anchor="middle" font-size="13" fill="#475569">
     Üç ayrı bridge ağı • Ek ortak varsayılan ağ yok • backend: internal=true • proxy ve broker yönlendirici değil (ip_forward=0)
   </text>
 
   <!-- USERS NETWORK -->
-  <rect x="40" y="95" width="320" height="475" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
-  <rect x="40" y="95" width="320" height="48" rx="12" fill="#2563eb"/>
-  <text x="200" y="117" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">users ağı (bridge)</text>
-  <text x="200" y="135" text-anchor="middle" font-size="12" fill="#dbeafe">10.77.10.0/24  •  Gateway: 10.77.10.1</text>
-
-  <!-- client1 -->
-  <rect x="68" y="170" width="264" height="90" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
-  <text x="200" y="196" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">client1</text>
-  <text x="200" y="216" text-anchor="middle" font-size="12" fill="#334155">10.77.10.11 (kampus-client:1.0)</text>
-  <rect x="92" y="226" width="216" height="22" rx="6" fill="#fef3c7" stroke="#d97706"/>
-  <text x="200" y="241" text-anchor="middle" font-size="11" font-weight="600" fill="#92400e">NET_ADMIN + NET_RAW • Deney istemcisi</text>
-
-  <!-- client2 -->
-  <rect x="68" y="280" width="264" height="82" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
-  <text x="200" y="306" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">client2</text>
-  <text x="200" y="326" text-anchor="middle" font-size="12" fill="#334155">10.77.10.12 (kampus-client:1.0)</text>
-  <text x="200" y="346" text-anchor="middle" font-size="11" fill="#475569">NET_RAW (NET_ADMIN yok) • DNS/erişim testi</text>
-
-  <!-- DEVICES NETWORK -->
-  <rect x="760" y="95" width="320" height="475" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
-  <rect x="760" y="95" width="320" height="48" rx="12" fill="#16a34a"/>
-  <text x="920" y="117" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">devices ağı (bridge)</text>
-  <text x="920" y="135" text-anchor="middle" font-size="12" fill="#dcfce7">10.77.20.0/24  •  Gateway: 10.77.20.1</text>
-
-  <!-- sensor1 -->
-  <rect x="788" y="170" width="264" height="90" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="1.8" stroke-dasharray="6,3"/>
-  <text x="920" y="196" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">sensor1 (3. kişi)</text>
-  <text x="920" y="216" text-anchor="middle" font-size="12" fill="#334155">10.77.20.11 • campus/g13/sensor1/temperature</text>
-  <rect x="812" y="226" width="216" height="22" rx="6" fill="#fef3c7" stroke="#d97706"/>
-  <text x="920" y="241" text-anchor="middle" font-size="11" font-weight="600" fill="#92400e">NET_ADMIN + NET_RAW (planlanan)</text>
-
-  <!-- sensor2 -->
-  <rect x="788" y="280" width="264" height="90" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="1.8" stroke-dasharray="6,3"/>
-  <text x="920" y="306" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">sensor2 (3. kişi)</text>
-  <text x="920" y="326" text-anchor="middle" font-size="12" fill="#334155">10.77.20.12 • campus/g13/sensor2/temperature</text>
-  <rect x="812" y="336" width="216" height="22" rx="6" fill="#fef3c7" stroke="#d97706"/>
-  <text x="920" y="351" text-anchor="middle" font-size="11" font-weight="600" fill="#92400e">NET_ADMIN + NET_RAW (planlanan)</text>
+  <rect x="35" y="92" width="320" height="515" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+  <rect x="35" y="92" width="320" height="50" rx="12" fill="#2563eb"/>
+  <text x="195" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">users ağı (bridge)</text>
+  <text x="195" y="133" text-anchor="middle" font-size="12" fill="#dbeafe">10.77.10.0/24  •  Gateway: 10.77.10.1</text>
 
   <!-- BACKEND NETWORK -->
-  <rect x="400" y="95" width="320" height="475" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
-  <rect x="400" y="95" width="320" height="48" rx="12" fill="#dc2626"/>
-  <text x="560" y="117" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">backend ağı (internal: true)</text>
-  <text x="560" y="135" text-anchor="middle" font-size="12" fill="#fee2e2">10.77.30.0/24  •  Gateway: 10.77.30.1</text>
+  <rect x="420" y="92" width="320" height="515" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+  <rect x="420" y="92" width="320" height="50" rx="12" fill="#dc2626"/>
+  <text x="580" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">backend ağı (internal: true)</text>
+  <text x="580" y="133" text-anchor="middle" font-size="12" fill="#fee2e2">10.77.30.0/24  •  Gateway: 10.77.30.1</text>
+
+  <!-- DEVICES NETWORK -->
+  <rect x="805" y="92" width="320" height="515" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+  <rect x="805" y="92" width="320" height="50" rx="12" fill="#16a34a"/>
+  <text x="965" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">devices ağı (bridge)</text>
+  <text x="965" y="133" text-anchor="middle" font-size="12" fill="#dcfce7">10.77.20.0/24  •  Gateway: 10.77.20.1</text>
+
+  <!-- client1 -->
+  <rect x="60" y="168" width="270" height="92" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="195" y="194" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">client1</text>
+  <text x="195" y="214" text-anchor="middle" font-size="12" fill="#334155">10.77.10.11 (kampus-client:1.0)</text>
+  <rect x="74" y="226" width="242" height="24" rx="6" fill="#fef3c7" stroke="#d97706"/>
+  <text x="195" y="242" text-anchor="middle" font-size="10.8" font-weight="600" fill="#92400e">NET_ADMIN + NET_RAW • Deney istemcisi</text>
+
+  <!-- client2 -->
+  <rect x="60" y="280" width="270" height="86" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="195" y="307" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">client2</text>
+  <text x="195" y="328" text-anchor="middle" font-size="12" fill="#334155">10.77.10.12 (kampus-client:1.0)</text>
+  <text x="195" y="349" text-anchor="middle" font-size="11" fill="#475569">NET_RAW (NET_ADMIN yok) • DNS / test</text>
 
   <!-- app1 -->
-  <rect x="430" y="170" width="260" height="68" rx="10" fill="#ffffff" stroke="#b91c1c" stroke-width="1.8"/>
-  <text x="560" y="196" text-anchor="middle" font-size="15" font-weight="700" fill="#7f1d1d">app1 (kampus-app:1.0)</text>
-  <text x="560" y="216" text-anchor="middle" font-size="12" fill="#334155">10.77.30.11:8080/HTTP • host portu YOK</text>
+  <rect x="448" y="168" width="264" height="72" rx="10" fill="#ffffff" stroke="#b91c1c" stroke-width="1.8"/>
+  <text x="580" y="196" text-anchor="middle" font-size="15" font-weight="700" fill="#7f1d1d">app1 (kampus-app:1.0)</text>
+  <text x="580" y="218" text-anchor="middle" font-size="12" fill="#334155">10.77.30.11:8080/HTTP • host portu YOK</text>
 
   <!-- app2 -->
-  <rect x="430" y="254" width="260" height="68" rx="10" fill="#ffffff" stroke="#b91c1c" stroke-width="1.8"/>
-  <text x="560" y="280" text-anchor="middle" font-size="15" font-weight="700" fill="#7f1d1d">app2 (kampus-app:1.0)</text>
-  <text x="560" y="300" text-anchor="middle" font-size="12" fill="#334155">10.77.30.12:8080/HTTP • host portu YOK</text>
+  <rect x="448" y="256" width="264" height="72" rx="10" fill="#ffffff" stroke="#b91c1c" stroke-width="1.8"/>
+  <text x="580" y="284" text-anchor="middle" font-size="15" font-weight="700" fill="#7f1d1d">app2 (kampus-app:1.0)</text>
+  <text x="580" y="306" text-anchor="middle" font-size="12" fill="#334155">10.77.30.12:8080/HTTP • host portu YOK</text>
 
-  <!-- collector -->
-  <rect x="430" y="340" width="260" height="68" rx="10" fill="#ffffff" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="6,3"/>
-  <text x="560" y="366" text-anchor="middle" font-size="15" font-weight="700" fill="#7f1d1d">collector (3. kişi)</text>
-  <text x="560" y="386" text-anchor="middle" font-size="12" fill="#334155">10.77.30.30 • okur: campus/g13/+/temperature</text>
+  <!-- collector (placed cleanly on the right-center of backend) -->
+  <rect x="448" y="352" width="264" height="74" rx="10" fill="#ffffff" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="6,3"/>
+  <text x="580" y="379" text-anchor="middle" font-size="15" font-weight="700" fill="#7f1d1d">collector (3. kişi)</text>
+  <text x="580" y="400" text-anchor="middle" font-size="11.5" fill="#334155">10.77.30.30 • yalnız okur (yazma yok)</text>
+  <text x="580" y="416" text-anchor="middle" font-size="10.8" fill="#64748b">campus/g13/+/temperature</text>
+
+  <!-- sensor1 -->
+  <rect x="830" y="168" width="270" height="92" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="1.8" stroke-dasharray="6,3"/>
+  <text x="965" y="193" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">sensor1 (3. kişi)</text>
+  <text x="965" y="211" text-anchor="middle" font-size="11" fill="#334155">10.77.20.11 • campus/g13/sensor1/temperature</text>
+  <rect x="849" y="224" width="232" height="24" rx="6" fill="#fef3c7" stroke="#d97706"/>
+  <text x="965" y="240" text-anchor="middle" font-size="10.8" font-weight="600" fill="#92400e">NET_ADMIN + NET_RAW (planlanan)</text>
+
+  <!-- sensor2 -->
+  <rect x="830" y="280" width="270" height="92" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="1.8" stroke-dasharray="6,3"/>
+  <text x="965" y="305" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">sensor2 (3. kişi)</text>
+  <text x="965" y="323" text-anchor="middle" font-size="11" fill="#334155">10.77.20.12 • campus/g13/sensor2/temperature</text>
+  <rect x="849" y="336" width="232" height="24" rx="6" fill="#fef3c7" stroke="#d97706"/>
+  <text x="965" y="352" text-anchor="middle" font-size="10.8" font-weight="600" fill="#92400e">NET_ADMIN + NET_RAW (planlanan)</text>
 
   <!-- Dual-homed: PROXY (spans users & backend) -->
-  <rect x="275" y="445" width="210" height="96" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
-  <text x="380" y="472" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">proxy (caddy:2.8.4)</text>
-  <text x="380" y="492" text-anchor="middle" font-size="11.5" fill="#1d4ed8">users: 10.77.10.10 (portal.g13.test)</text>
-  <text x="380" y="509" text-anchor="middle" font-size="11.5" fill="#b91c1c">backend: 10.77.30.10</text>
-  <text x="380" y="527" text-anchor="middle" font-size="11" fill="#475569">TCP 443 HTTPS (tls internal) • LB: round_robin</text>
+  <rect x="248" y="476" width="268" height="106" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+  <text x="382" y="502" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">proxy (caddy:2.8.4)</text>
+  <text x="382" y="522" text-anchor="middle" font-size="11.5" fill="#1d4ed8">users: 10.77.10.10 (portal.g13.test)</text>
+  <text x="382" y="540" text-anchor="middle" font-size="11.5" fill="#b91c1c">backend: 10.77.30.10 • ip_forward = 0</text>
+  <text x="382" y="560" text-anchor="middle" font-size="11" fill="#475569">TCP 443 HTTPS (tls internal)</text>
+  <text x="382" y="574" text-anchor="middle" font-size="10.5" fill="#64748b">LB: round_robin • aktif /health kontrolü</text>
 
   <!-- Dual-homed: BROKER (spans backend & devices) -->
-  <rect x="635" y="445" width="210" height="96" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" stroke-dasharray="6,3"/>
-  <text x="740" y="472" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">broker (Mosquitto, 3. kişi)</text>
-  <text x="740" y="492" text-anchor="middle" font-size="11.5" fill="#b91c1c">backend: 10.77.30.20</text>
-  <text x="740" y="509" text-anchor="middle" font-size="11.5" fill="#15803d">devices: 10.77.20.10</text>
-  <text x="740" y="527" text-anchor="middle" font-size="11" fill="#475569">TCP 8883 MQTT 5 + TLS • host portu YOK</text>
+  <rect x="644" y="476" width="268" height="106" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" stroke-dasharray="6,3"/>
+  <text x="778" y="502" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">broker (Mosquitto, 3. kişi)</text>
+  <text x="778" y="522" text-anchor="middle" font-size="11.5" fill="#b91c1c">backend: 10.77.30.20 • ip_forward = 0</text>
+  <text x="778" y="540" text-anchor="middle" font-size="11.5" fill="#15803d">devices: 10.77.20.10</text>
+  <text x="778" y="560" text-anchor="middle" font-size="11" fill="#475569">TCP 8883 MQTT 5 + TLS + ACL</text>
+  <text x="778" y="574" text-anchor="middle" font-size="10.5" fill="#64748b">anonim kapalı • host portu YOK</text>
 
-  <!-- Allowed traffic arrows -->
-  <path d="M 200 260 L 200 280" stroke="none"/>
-  <path d="M 240 260 L 295 445" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
-  <text x="208" y="410" font-size="11" font-weight="600" fill="#15803d">HTTPS 443</text>
-  <text x="208" y="424" font-size="10.5" fill="#15803d">(--cacert)</text>
+  <!-- CLEAN NON-CROSSING ALLOWED ARROWS -->
+  <!-- client1 -> proxy (routed via left outer channel, clear of client2) -->
+  <path d="M 60 214 L 46 214 L 46 529 L 243 529" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+  <!-- client2 -> proxy (clean vertical then right) -->
+  <path d="M 195 366 L 195 510 L 243 510" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <rect x="74" y="476" width="108" height="32" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+  <text x="128" y="490" text-anchor="middle" font-size="10.8" font-weight="700" fill="#15803d">HTTPS 443</text>
+  <text x="128" y="503" text-anchor="middle" font-size="10" fill="#166534">(--cacert root.crt)</text>
 
-  <path d="M 420 445 L 445 322" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrowBlue)"/>
-  <text x="415" y="428" font-size="10.5" font-weight="600" fill="#1d4ed8">HTTP 8080</text>
+  <!-- proxy -> app1/app2 (routed cleanly up the left corridor inside backend, clear of collector!) -->
+  <path d="M 436 476 L 436 212 L 443 212" fill="none" stroke="#1d4ed8" stroke-width="2.1" marker-end="url(#arrowBlue)"/>
+  <path d="M 436 292 L 443 292" fill="none" stroke="#1d4ed8" stroke-width="2.1" marker-end="url(#arrowBlue)"/>
+  <rect x="366" y="424" width="76" height="22" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+  <text x="404" y="439" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">HTTP 8080</text>
 
-  <path d="M 880 370 L 810 445" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
-  <text x="862" y="415" font-size="11" font-weight="600" fill="#15803d">MQTT 8883</text>
-  <text x="862" y="429" font-size="10.5" fill="#15803d">(TLS + ACL)</text>
+  <!-- sensor1 & sensor2 -> broker (routed cleanly via right side clear of boxes) -->
+  <path d="M 1100 214 L 1112 214 L 1112 529 L 917 529" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+  <path d="M 965 372 L 965 510 L 917 510" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <rect x="976" y="476" width="112" height="32" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+  <text x="1032" y="490" text-anchor="middle" font-size="10.8" font-weight="700" fill="#15803d">MQTT 8883</text>
+  <text x="1032" y="503" text-anchor="middle" font-size="10" fill="#166534">(TLS + ACL)</text>
 
-  <path d="M 700 445 L 670 408" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <!-- broker -> collector (short clean vertical-left arrow) -->
+  <path d="M 678 476 L 678 431" fill="none" stroke="#15803d" stroke-width="2.1" marker-end="url(#arrowGreen)"/>
+  <text x="720" y="457" text-anchor="middle" font-size="10" font-weight="600" fill="#15803d">okuma (TLS)</text>
 
-  <!-- Blocked direct access lines -->
-  <path d="M 332 204 L 426 204" fill="none" stroke="#b91c1c" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrowRed)"/>
-  <rect x="342" y="182" width="76" height="18" rx="4" fill="#fee2e2" stroke="#b91c1c"/>
-  <text x="380" y="195" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">ENGELLİ ✕</text>
+  <!-- BLOCKED DIRECT ACCESS LINES -->
+  <path d="M 330 204 L 443 204" fill="none" stroke="#b91c1c" stroke-width="2.3" stroke-dasharray="6,4" marker-end="url(#arrowRed)"/>
+  <rect x="351" y="180" width="76" height="19" rx="4" fill="#fee2e2" stroke="#b91c1c"/>
+  <text x="389" y="193" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">ENGELLİ ✕</text>
 
-  <path d="M 788 204 L 694 204" fill="none" stroke="#b91c1c" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrowRed)"/>
-  <rect x="702" y="182" width="76" height="18" rx="4" fill="#fee2e2" stroke="#b91c1c"/>
-  <text x="740" y="195" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">ENGELLİ ✕</text>
+  <path d="M 830 204 L 717 204" fill="none" stroke="#b91c1c" stroke-width="2.3" stroke-dasharray="6,4" marker-end="url(#arrowRed)"/>
+  <rect x="735" y="180" width="76" height="19" rx="4" fill="#fee2e2" stroke="#b91c1c"/>
+  <text x="773" y="193" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">ENGELLİ ✕</text>
 
-  <!-- Legend -->
-  <rect x="40" y="592" width="1040" height="66" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <line x1="65" y1="620" x2="105" y2="620" stroke="#15803d" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
-  <text x="118" y="624" font-size="12" fill="#1e293b">İzinli şifreli trafik (TLS)</text>
+  <!-- LEGEND -->
+  <rect x="35" y="628" width="1090" height="68" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="65" y1="655" x2="108" y2="655" stroke="#15803d" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+  <text x="120" y="659" font-size="12" fill="#1e293b">İzinli şifreli trafik (TLS)</text>
 
-  <line x1="290" y1="620" x2="330" y2="620" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
-  <text x="343" y="624" font-size="12" fill="#1e293b">İç backend HTTP (şifresiz)</text>
+  <line x1="305" y1="655" x2="348" y2="655" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+  <text x="360" y="659" font-size="12" fill="#1e293b">İç backend HTTP (şifresiz)</text>
 
-  <line x1="525" y1="620" x2="565" y2="620" stroke="#b91c1c" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arrowRed)"/>
-  <text x="578" y="624" font-size="12" fill="#1e293b">Doğrudan erişim engelli (G2 test)</text>
+  <line x1="560" y1="655" x2="603" y2="655" stroke="#b91c1c" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arrowRed)"/>
+  <text x="615" y="659" font-size="12" fill="#1e293b">Doğrudan erişim engelli (G2 test)</text>
 
-  <rect x="805" y="608" width="28" height="22" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.8" stroke-dasharray="4,2"/>
-  <text x="844" y="624" font-size="12" fill="#1e293b">3. kişi PR sonrası eklenecek</text>
+  <rect x="855" y="643" width="30" height="22" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.8" stroke-dasharray="4,2"/>
+  <text x="896" y="659" font-size="12" fill="#1e293b">3. kişi PR sonrası eklenecek</text>
 
-  <text x="560" y="646" text-anchor="middle" font-size="11" fill="#64748b">
+  <text x="580" y="683" text-anchor="middle" font-size="11" fill="#64748b">
     Docker yerleşik DNS: 127.0.0.11 (users ağında portal.g13.test → 10.77.10.10)  •  Dış ana makine portu: app1/app2/broker için YOK; yalnız isteğe bağlı proxy 127.0.0.1:8443:443
   </text>
 </svg>
