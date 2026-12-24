@@ -1,0 +1,46 @@
+# Ortam ve gizli bilgiler (ASLA Git'e eklenmez)
+.env
+.env.*
+!.env.example
+
+# Sertifika özel anahtarları, parolalar ve kimlik dosyaları
+*.key
+*.pem
+*.p12
+*.pfx
+passwd
+mosquitto_passwd
+secrets/
+config/mosquitto/passwd
+config/certs/*
+!config/certs/.gitkeep
+!config/certs/README.md
+!config/certs/root.crt
+
+# Docker / Caddy kalıcı verileri (yerel CA özel anahtarı burada olur)
+caddy_data/
+caddy_config/
+
+# Sanal makine diskleri, ISO ve büyük indirilebilir dosyalar
+*.iso
+*.vdi
+*.vmdk
+*.vhd
+*.vhdx
+*.ova
+*.ovf
+*.qcow2
+*.tar
+*.tar.gz
+*.zip
+
+# Python ve işletim sistemi geçici dosyaları
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+*~
