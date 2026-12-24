@@ -1,0 +1,159 @@
+name: kampus-g01
+services:
+  app1:
+    restart: "no"
+    environment:
+      INSTANCE_ID: app1
+    image: kampus-app:1.0
+    networks:
+      backend:
+        ipv4_address: 10.77.30.11
+    stop_grace_period: 3s
+    build:
+      context: /home/onur/Ak-ll-Kampus-Ag-/src/app
+      dockerfile: Dockerfile
+  app2:
+    restart: "no"
+    environment:
+      INSTANCE_ID: app2
+    image: kampus-app:1.0
+    networks:
+      backend:
+        ipv4_address: 10.77.30.12
+    stop_grace_period: 3s
+  client1:
+    restart: "no"
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    command:
+      - sleep
+      - infinity
+    environment:
+      APP1_IP: 10.77.30.11
+      APP2_IP: 10.77.30.12
+      GROUP_ID: g01
+      PORTAL_HOST: portal.g01.test
+    image: kampus-client:1.0
+    networks:
+      users:
+        ipv4_address: 10.77.10.11
+    volumes:
+      - type: bind
+        source: /home/onur/Ak-ll-Kampus-Ag-/config/certs
+        target: /certs
+        read_only: true
+        bind: {}
+      - type: bind
+        source: /home/onur/Ak-ll-Kampus-Ag-/scripts
+        target: /scripts
+        read_only: true
+        bind: {}
+      - type: bind
+        source: /home/onur/Ak-ll-Kampus-Ag-/results
+        target: /results
+        bind: {}
+      - type: bind
+        source: /home/onur/Ak-ll-Kampus-Ag-/evidence
+        target: /evidence
+        bind: {}
+    build:
+      context: /home/onur/Ak-ll-Kampus-Ag-/src/client
+      dockerfile: Dockerfile
+  client2:
+    restart: "no"
+    cap_add:
+      - NET_RAW
+    command:
+      - sleep
+      - infinity
+    environment:
+      APP1_IP: 10.77.30.11
+      APP2_IP: 10.77.30.12
+      GROUP_ID: g01
+      PORTAL_HOST: portal.g01.test
+    image: kampus-client:1.0
+    networks:
+      users:
+        ipv4_address: 10.77.10.12
+    volumes:
+      - type: bind
+        source: /home/onur/Ak-ll-Kampus-Ag-/config/certs
+        target: /certs
+        read_only: true
+        bind: {}
+      - type: bind
+        source: /home/onur/Ak-ll-Kampus-Ag-/evidence
+        target: /evidence
+        bind: {}
+  proxy:
+    restart: "no"
+    environment:
+      PORTAL_HOST: portal.g01.test
+    image: caddy:2.8.4@sha256:226d1f059b75399fe19182893c7184591c07b97afc8dfcf44eeb80c9a77a530f
+    networks:
+      backend:
+        ipv4_address: 10.77.30.10
+      users:
+        aliases:
+          - portal.g01.test
+        ipv4_address: 10.77.10.10
+    sysctls:
+      net.ipv4.ip_forward: "0"
+    volumes:
+      - type: bind
+        source: /home/onur/Ak-ll-Kampus-Ag-/config/caddy/Caddyfile
+        target: /etc/caddy/Caddyfile
+        read_only: true
+        bind: {}
+      - type: volume
+        source: caddy_data
+        target: /data
+        volume: {}
+      - type: volume
+        source: caddy_config
+        target: /config
+        volume: {}
+    depends_on:
+      app1:
+        condition: service_healthy
+        required: true
+      app2:
+        condition: service_healthy
+        required: true
+networks:
+  backend:
+    name: kampus-g01_backend
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.77.30.0/24
+          gateway: 10.77.30.1
+    internal: true
+  users:
+    name: kampus-g01_users
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.77.10.0/24
+          gateway: 10.77.10.1
+volumes:
+  caddy_config:
+    name: kampus-g01_caddy_config
+  caddy_data:
+    name: kampus-g01_caddy_data
+x-app:
+  image: kampus-app:1.0
+  restart: "no"
+  stop_grace_period: 3s
+x-client:
+  command:
+    - sleep
+    - infinity
+  environment:
+    APP1_IP: 10.77.30.11
+    APP2_IP: 10.77.30.12
+    GROUP_ID: g01
+    PORTAL_HOST: portal.g01.test
+  image: kampus-client:1.0
+  restart: "no"

@@ -1,0 +1,157 @@
+##### Temiz Başlangıç Testi - g01 (2026-12-24T21:54:11+00:00) #####
+
+=== up.sh ===
+=== 1/4 Compose yapılandırması doğrulanıyor ===
+OK: compose.yaml geçerli.
+=== 2/4 İmajlar derleniyor ve servisler başlatılıyor ===
+ Image kampus-app:1.0 Building 
+ Image kampus-client:1.0 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 969B done
+#1 DONE 0.0s
+
+#2 [client1 internal] load build definition from Dockerfile
+#2 transferring dockerfile: 472B done
+#2 DONE 0.0s
+
+#3 [app1 internal] load build definition from Dockerfile
+#3 transferring dockerfile: 477B done
+#3 DONE 0.0s
+
+#4 [client1 internal] load metadata for docker.io/library/alpine:3.20.3@sha256:1e42bbe2508154c9126d48c2b8a75420c3544343bf86fd041fb7527e017a4b4a
+#4 DONE 0.1s
+
+#5 [app1 internal] load metadata for docker.io/library/python:3.12.7-slim-bookworm@sha256:60d9996b6a8a3689d36db740b49f4327be3be09a21122bd02fb8895abb38b50d
+#5 DONE 0.1s
+
+#6 [client1 internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [app1 internal] load .dockerignore
+#7 transferring context: 2B done
+#7 DONE 0.0s
+
+#8 [app1 internal] load build context
+#8 transferring context: 28B done
+#8 DONE 0.0s
+
+#9 [client1 1/2] FROM docker.io/library/alpine:3.20.3@sha256:1e42bbe2508154c9126d48c2b8a75420c3544343bf86fd041fb7527e017a4b4a
+#9 resolve docker.io/library/alpine:3.20.3@sha256:1e42bbe2508154c9126d48c2b8a75420c3544343bf86fd041fb7527e017a4b4a 0.1s done
+#9 DONE 0.1s
+
+#10 [client1 2/2] RUN apk add --no-cache     bash     bind-tools     curl     iproute2     iputils     jq     openssl     python3     tcpdump
+#10 CACHED
+
+#11 [app1 1/4] FROM docker.io/library/python:3.12.7-slim-bookworm@sha256:60d9996b6a8a3689d36db740b49f4327be3be09a21122bd02fb8895abb38b50d
+#11 resolve docker.io/library/python:3.12.7-slim-bookworm@sha256:60d9996b6a8a3689d36db740b49f4327be3be09a21122bd02fb8895abb38b50d 0.1s done
+#11 DONE 0.1s
+
+#12 [app1 2/4] RUN useradd --system --uid 10001 app
+#12 CACHED
+
+#13 [app1 3/4] WORKDIR /app
+#13 CACHED
+
+#14 [app1 4/4] COPY app.py .
+#14 CACHED
+
+#15 [client1] exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:f40c8337508f82796f7240f5790f666e072701be1cd252cd65eca57a1d589dae 0.1s done
+#15 exporting config sha256:5e6983ca2cdf100aec34c33bd1d81fd6da4cdd29ca1b1b046ea9d2567ecb6c24 0.1s done
+#15 exporting attestation manifest sha256:ec581c28ee95e63f4a5921344b5f289277b1d421da67209ed1c54cfc35322bdd
+#15 exporting attestation manifest sha256:ec581c28ee95e63f4a5921344b5f289277b1d421da67209ed1c54cfc35322bdd 0.1s done
+#15 exporting manifest list sha256:3c9c52fae5d38d790e856bca9d93b784b6001278a663c480d332804123bf958d 0.1s done
+#15 naming to docker.io/library/kampus-client:1.0
+#15 naming to docker.io/library/kampus-client:1.0 0.0s done
+#15 unpacking to docker.io/library/kampus-client:1.0 0.0s done
+#15 DONE 0.5s
+
+#16 [app1] exporting to image
+#16 exporting layers 0.0s done
+#16 exporting manifest sha256:386b6ce591ff7d2800ed81923e430878b44de025911737c0a0e44a0c007f1078 0.1s done
+#16 exporting config sha256:59d22eaba85439211daf49141a97b1b09ecce03de5c5ad751520a2b8567f540b 0.1s done
+#16 exporting attestation manifest sha256:edabd2778c51045c2713ea3135c42c8d40d2984b70d9529983ebeb85cb57f6f5 0.1s done
+#16 exporting manifest list sha256:7837398d20627dd8f00a17fe056fbcd26091a81a744831c2a3e60be2614892bc 0.1s done
+#16 naming to docker.io/library/kampus-app:1.0 0.0s done
+#16 unpacking to docker.io/library/kampus-app:1.0 0.0s done
+#16 DONE 0.5s
+
+#17 [client1] resolving provenance for metadata file
+#17 DONE 0.0s
+
+#18 [app1] resolving provenance for metadata file
+#18 DONE 0.0s
+ Image kampus-app:1.0 Built 
+ Image kampus-client:1.0 Built 
+ Network kampus-g01_backend Creating 
+ Network kampus-g01_users Creating 
+ Volume kampus-g01_caddy_config Creating 
+ Volume kampus-g01_caddy_data Creating 
+ Volume kampus-g01_caddy_config Created 
+ Volume kampus-g01_caddy_data Created 
+ Network kampus-g01_users Created 
+ Container kampus-g01-client1-1 Creating 
+ Container kampus-g01-client2-1 Creating 
+ Network kampus-g01_backend Created 
+ Container kampus-g01-app2-1 Creating 
+ Container kampus-g01-app1-1 Creating 
+ Container kampus-g01-client2-1 Created 
+ Container kampus-g01-client1-1 Created 
+ Container kampus-g01-app2-1 Created 
+ Container kampus-g01-app1-1 Created 
+ Container kampus-g01-proxy-1 Creating 
+ Container kampus-g01-proxy-1 Created 
+ Container kampus-g01-app1-1 Starting 
+ Container kampus-g01-client2-1 Starting 
+ Container kampus-g01-app2-1 Starting 
+ Container kampus-g01-client1-1 Starting 
+ Container kampus-g01-app1-1 Started 
+ Container kampus-g01-app1-1 Waiting 
+ Container kampus-g01-client2-1 Started 
+ Container kampus-g01-app2-1 Started 
+ Container kampus-g01-app2-1 Waiting 
+ Container kampus-g01-client1-1 Started 
+ Container kampus-g01-app1-1 Healthy 
+ Container kampus-g01-app2-1 Healthy 
+ Container kampus-g01-proxy-1 Starting 
+ Container kampus-g01-proxy-1 Started 
+=== 3/4 Servis sağlık durumları bekleniyor ===
+=== 4/4 Çalışan servisler ===
+NAME                   IMAGE                                                                                 COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+kampus-g01-app1-1      kampus-app:1.0                                                                        "python app.py"          app1      8 seconds ago   Up 7 seconds (healthy)   8080/tcp
+kampus-g01-app2-1      kampus-app:1.0                                                                        "python app.py"          app2      8 seconds ago   Up 6 seconds (healthy)   8080/tcp
+kampus-g01-client1-1   kampus-client:1.0                                                                     "sleep infinity"         client1   8 seconds ago   Up 6 seconds             
+kampus-g01-client2-1   kampus-client:1.0                                                                     "sleep infinity"         client2   8 seconds ago   Up 7 seconds             
+kampus-g01-proxy-1     caddy:2.8.4@sha256:226d1f059b75399fe19182893c7184591c07b97afc8dfcf44eeb80c9a77a530f   "caddy run --config …"   proxy     7 seconds ago   Up Less than a second    80/tcp, 443/tcp, 2019/tcp, 443/udp
+
+Sonraki adım (ilk kurulum veya clean sonrası): Caddy kök sertifikasını dışa aktar:
+  ./scripts/security/export_root_ca.sh
+
+=== export_root_ca.sh ===
+ kampus-g01-proxy-1 Copying kampus-g01-proxy-1:/data/caddy/pki/authorities/local/root.crt to config/certs/root.crt
+ kampus-g01-proxy-1 Copied kampus-g01-proxy-1:/data/caddy/pki/authorities/local/root.crt to config/certs/root.crt
+--- root.crt bilgisi ---
+subject=CN = Caddy Local Authority - 2026 ECC Root
+issuer=CN = Caddy Local Authority - 2026 ECC Root
+notBefore=Dec 24 21:54:21 2026 GMT
+notAfter=Nov  1 21:54:21 2036 GMT
+sha256 Fingerprint=78:90:0B:AB:D3:CF:75:7C:3F:AB:71:5F:41:1E:71:B0:8F:56:0E:64:17:EB:73:0B:84:3E:1A:55:F3:D3:FB:15
+Tamam: config/certs yalnız şunları içeriyor:
+total 4
+-rw-r--r-- 1 onur onur 631 Dec 24 21:54 root.crt
+
+=== HTTPS /health doğrulama ===
+HTTP/1.1 200 OK
+Alt-Svc: h3=":443"; ma=2592000
+Cache-Control: no-store
+Content-Length: 39
+Content-Type: application/json
+Date: Thu, 24 Dec 2026 21:54:24 GMT
+Server: Caddy
+Server: CampusApp/1.0 Python/3.12.7
+X-Instance-Id: app2
+
+{"status": "ok", "instance_id": "app2"}
+=== CLEAN REDEPLOY OK ===

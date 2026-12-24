@@ -1,95 +1,99 @@
-[README(1).md](https://github.com/user-attachments/files/36611848/README.1.md)
-# Ak-ll-Kampus-Ag-# Akıllı Kampüs Ağı: Web, HTTPS ve Kesinti Deneyi
+# Akıllı Kampüs Ağı (Grup g01)
 
-Bilgisayar Ağları dersi (2026-2027) projesinin **Görev 4** (HTTPS ve iki web örneği) ve **Görev 8** (kesinti ve otomatik hizmet devamı) bölümleri. Tek Linux makinesinde Docker Compose ile çalışır.
+Bilgisayar Ağları dersi (2026–2027) projesi: tek bir Linux makinesi / Linux sanal makinesi üzerinde Docker Compose ile ağları birbirinden yalıtılmış kampüs web hizmeti ve IoT sensör ortamı.
 
-## Özellikler
-
-- İki web uygulaması örneği (`app1`, `app2`); `/` örnek kimliğini, `/health` 200 döndürür
-- Caddy ile yerel CA kullanan HTTPS ve `round_robin` yük dağıtımı
-- Aktif sağlık kontrolü ile otomatik hizmet devamı
-- Tekrarlanabilir kesinti deneyi (30. sn durdur, 60. sn başlat, 90. sn bitir, 3 tekrar)
-
-## Mimari
-
-| Ağ | Alt ağ | Üyeler |
-|---|---|---|
-| users | 10.77.10.0/24 | client1, proxy |
-| backend (`internal: true`) | 10.77.30.0/24 | proxy, app1, app2 |
-
-İstemci uygulamalara yalnız proxy üzerinden (HTTPS, 443) ulaşır. İstemci ile proxy arası TLS ile korunur; proxy ile uygulamalar arası trafik düz HTTP'dir.
+> **Önemli not:** 2. kişinin ilk bağımsız paketi `p2/` klasöründe korunmaktadır. Ana entegre altyapı proje kökündeki `compose.yaml` üzerinden yürütülür (`GROUP_ID=g01`, `PORTAL_HOST=portal.g01.test`). Finalde ekip kararıyla tek seferde gerçek grup numarasına güncellenebilir.
 
 ## Gereksinimler
 
-Linux (veya Linux sanal makinesi), Docker Engine, Docker Compose v2, python3, openssl, curl.
+- Linux ortamı (önerilen: Ubuntu 24.04 LTS sanal makinesi — 4 vCPU, 6 GB RAM, 20+ GB boş disk)
+- Docker Engine + Docker Compose v2
+- `bash`, `curl`, `openssl`, `python3`, `git`
+- **İnternet bağlantısı:** İlk kurulumda imaj indirme ve paket kurulumları internet gerektirebilir.
 
-## Kurulum ve çalıştırma
+## Ağ Mimarisi
 
-```bash
-cp .env.example .env            # PORTAL_HOST değerine kendi grup numaranızı yazın
-set -a; source .env; set +a
-export COMPOSE_FILE=compose.person2.yaml
+| Ağ | Alt Ağ | Ağ Geçidi | Üyeler | Özellik |
+|---|---|---|---|---|
+| `users` | `10.77.10.0/24` | `10.77.10.1` | `client1` (`.11`), `client2` (`.12`), `proxy` (`.10`) | bridge |
+| `devices` | `10.77.20.0/24` | `10.77.20.1` | `sensor1` (`.11`), `sensor2` (`.12`), `broker` (`.10`) | bridge |
+| `backend` | `10.77.30.0/24` | `10.77.30.1` | `proxy` (`.10`), `app1` (`.11`), `app2` (`.12`), `broker` (`.20`), `collector` (`.30`) | `internal: true` |
 
-docker compose build
-docker compose up -d
-docker compose ps
+Topoloji diyagramı: [docs/topoloji.png](docs/topoloji.png) ([SVG kaynak](docs/topoloji.svg))
 
-scripts/security/export_root_ca.sh
-docker compose exec client1 curl -sS --http1.1 --cacert /certs/root.crt https://$PORTAL_HOST/
-```
-
-Komutu tekrarladıkça yanıt `app1` ve `app2` arasında dönüşümlü gelir.
-
-## Testler
-
-**HTTPS kanıtı** (çıktı: `evidence/logs/https.txt`):
+## Kurulum ve Çalıştırma (Tek Komut)
 
 ```bash
-scripts/security/https_check.sh
+cp .env.example .env
+chmod +x scripts/*.sh scripts/security/*.sh
+./scripts/up.sh
 ```
 
-**Kesinti deneyi** (3 tekrar × 90 sn, yaklaşık 5-6 dakika):
+İlk kurulumdan veya tam temizlikten (`clean.sh`) sonra Caddy kök sertifikasını istemciye güvenilir olarak aktarın (yalnız `root.crt`, özel anahtar `root.key` asla kopyalanmaz):
 
 ```bash
-EXP=outage-final scripts/failure/run_outage.sh
+./scripts/security/export_root_ca.sh
 ```
 
-Kısa deneme için: `REPEATS=1 DURATION=30 STOP_AT=10 START_AT=20 EXP=deneme scripts/failure/run_outage.sh`
-
-## Çıktılar
-
-| Dosya | İçerik |
-|---|---|
-| `results/raw/outage_<deney>_r1..r3.csv` | Saniyelik istek sonuçları |
-| `evidence/logs/outage_events_*.csv` | Durdurma ve başlatma zamanları |
-| `evidence/logs/caddy.log` | Proxy logu |
-| `evidence/logs/https.txt` | HTTPS doğrulama kanıtı |
-
-## Proje yapısı
-
-```
-├── compose.person2.yaml
-├── .env.example
-├── src/app/              # web uygulaması
-├── config/caddy/         # Caddyfile
-├── scripts/security/     # root.crt aktarımı, HTTPS kanıtı
-├── scripts/failure/      # kesinti deneyi
-├── results/raw/
-├── evidence/logs/
-└── docs/
-```
-
-## Durdurma ve temizleme
+Hızlı HTTPS doğrulaması (`curl -k` kullanılmaz):
 
 ```bash
-docker compose down        # servisleri durdurur
-docker compose down -v     # Caddy verisini de siler (yeni CA üretilir, export_root_ca.sh tekrar çalıştırılmalı)
+docker compose exec client1 curl -sS --http1.1 --cacert /certs/root.crt -i https://portal.g01.test/
+docker compose exec client1 curl -sS --http1.1 --cacert /certs/root.crt -i https://portal.g01.test/health
 ```
 
-## Güvenlik
+## Kanıt Toplama (G1 ve G2)
 
-- `.env` ve özel anahtarlar Git'e eklenmez.
-- İstemciye yalnız CA kök sertifikası (`root.crt`) verilir; özel anahtar verilmez.
-- Doğrulama `curl --cacert` ile yapılır, `curl -k` kullanılmaz.
+```bash
+./scripts/security/collect_g1_evidence.sh   # versions.txt, compose-config.txt, compose-ps.txt
+./scripts/security/deny_tests.sh            # network-inspect.json, ip-*.txt, deny-tests.txt
+# Temiz başlangıç testi kaydı: evidence/logs/clean-redeploy.txt
+```
 
+## Durdurma ve Temizleme
 
+```bash
+./scripts/down.sh            # Servisleri ve ağları kaldırır (Caddy CA volume'u korunur)
+./scripts/clean.sh           # Konteyner, ağ, volume ve config/certs/root.crt dosyasını siler
+./scripts/clean.sh --yes     # Onay sormadan tam temizlik
+```
+
+## Proje Yapısı
+
+```text
+├── README.md
+├── compose.yaml            # Ana Compose (sahibi: 1. kişi)
+├── .env.example            # Örnek ortam değişkenleri (.env Git'e girmez)
+├── .gitignore
+├── .gitattributes          # LF satır sonu kuralı
+├── contributions.md
+├── config/
+│   ├── caddy/              # Caddyfile
+│   ├── mosquitto/          # (3. kişi PR)
+│   └── certs/              # Yalnız betik ve root.crt (root.key ASLA yok)
+├── src/
+│   ├── app/                # Python stdlib HTTP web uygulaması (app1/app2)
+│   ├── client/             # Deney istemcisi (curl, dig, tc, tcpdump, python3)
+│   ├── sensor/             # (3. kişi PR)
+│   └── collector/          # (3. kişi PR)
+├── scripts/
+│   ├── up.sh  down.sh  clean.sh
+│   ├── security/           # export_root_ca.sh, collect_g1_evidence.sh, deny_tests.sh
+│   ├── network/            # (4. kişi PR: netem.sh)
+│   ├── http/               # (5. kişi PR)
+│   ├── mqtt/               # (5. kişi PR)
+│   ├── failure/            # (2. kişi)
+│   └── analysis/           # (5. kişi PR)
+├── results/  raw/  figures/
+├── evidence/ pcap/ logs/ screenshots/
+├── docs/     kararlar.md  topoloji.png  topoloji.svg  ai-kullanimi.md  hatali-denemeler.md
+└── p2/       # 2. kişinin bağımsız ilk yüklemesi
+```
+
+## Güvenlik Kuralları
+
+- `.env`, parola, özel anahtar (`*.key`) ve `passwd` dosyaları depoya ve teslim paketine **girmez**.
+- İstemcilere yalnız `root.crt` salt okunur (`:ro`) bağlanır.
+- `app1`, `app2` ve `broker` ana makineye port açmaz.
+- `NET_ADMIN` yalnız `client1`, `sensor1` ve `sensor2`'ye verilir (`client2`'de yoktur).
+- İmajlarda `latest` etiketi kullanılmaz.

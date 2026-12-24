@@ -1,0 +1,141 @@
+# Akıllı Kampüs Ağı (g01) - Ana Docker Compose Dosyası
+# Sahibi: 1. Kişi (Altyapı, Compose ve Ağ Yalıtımı - G1, G2)
+# Diğer ekip üyeleri servis ekleme/değişikliklerini PR veya kısa blok olarak iletir.
+#
+# İmaj kuralı: 'latest' etiketi YASAKTIR. Tüm imajlar sabit sürüm etiketiyle belirtilmiştir.
+# Linux VM üzerinde imajlar indirildikten sonra evidence/logs/versions.txt içine @sha256 digest
+# değerleri kaydedilir ve gerektiğinde burada sabitlenir.
+
+name: ${COMPOSE_PROJECT_NAME:-kampus-g01}
+
+x-app: &app
+  image: kampus-app:1.0
+  stop_grace_period: 3s
+  restart: "no"
+
+x-client: &client
+  image: kampus-client:1.0
+  command: ["sleep", "infinity"]
+  restart: "no"
+  environment:
+    PORTAL_HOST: ${PORTAL_HOST:-portal.g01.test}
+    GROUP_ID: ${GROUP_ID:-g01}
+    APP1_IP: ${IP_APP1:-10.77.30.11}
+    APP2_IP: ${IP_APP2:-10.77.30.12}
+
+services:
+  # -------------------------
+  # 2. Kişi Modülü: Web + Caddy HTTPS (G4, G8)
+  # -------------------------
+  proxy:
+    image: caddy:2.8.4@sha256:226d1f059b75399fe19182893c7184591c07b97afc8dfcf44eeb80c9a77a530f
+    restart: "no"
+    # proxy uygulama hizmeti sağlar; IP yönlendiricisi değildir (Docker ana makineden 1 miras alabilir)
+    sysctls:
+      - net.ipv4.ip_forward=0
+    environment:
+      PORTAL_HOST: ${PORTAL_HOST:-portal.g01.test}
+    volumes:
+      - ./config/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data        # Yerel CA (root.key dahil) yalnız proxy içindedir; istemciyle PAYLAŞILMAZ
+      - caddy_config:/config
+    networks:
+      users:
+        ipv4_address: ${IP_PROXY_USERS:-10.77.10.10}
+        aliases:
+          - ${PORTAL_HOST:-portal.g01.test}
+      backend:
+        ipv4_address: ${IP_PROXY_BACKEND:-10.77.30.10}
+    depends_on:
+      app1:
+        condition: service_healthy
+      app2:
+        condition: service_healthy
+    # İsteğe bağlı tarayıcı gösterimi (yalnız proxy ve yalnız 127.0.0.1):
+    # ports:
+    #   - "127.0.0.1:8443:443"
+
+  app1:
+    <<: *app
+    build: ./src/app
+    environment:
+      INSTANCE_ID: app1
+    networks:
+      backend:
+        ipv4_address: ${IP_APP1:-10.77.30.11}
+    # Ana makineye port AÇILMAZ.
+
+  app2:
+    <<: *app
+    environment:
+      INSTANCE_ID: app2
+    networks:
+      backend:
+        ipv4_address: ${IP_APP2:-10.77.30.12}
+    # Ana makineye port AÇILMAZ.
+
+  # -------------------------
+  # 1. Kişi Modülü: İstemciler ve Deney Araçları (G1, G2, G3, G6, G7)
+  # -------------------------
+  client1:
+    <<: *client
+    build: ./src/client
+    # Deney istemcisi: tc netem (NET_ADMIN) ve tcpdump (NET_RAW) yetkisi yalnız gerekli bileşenlerde
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    volumes:
+      - ./config/certs:/certs:ro     # Yalnız root.crt (CA özel anahtarı ASLA bağlanmaz)
+      - ./scripts:/scripts:ro
+      - ./results:/results
+      - ./evidence:/evidence
+    networks:
+      users:
+        ipv4_address: ${IP_CLIENT1:-10.77.10.11}
+
+  client2:
+    <<: *client
+    # NET_ADMIN verilmez (4. kişinin NET_ADMIN sınır doğrulaması için referans istemci)
+    cap_add:
+      - NET_RAW
+    volumes:
+      - ./config/certs:/certs:ro     # Yalnız root.crt
+      - ./evidence:/evidence
+    networks:
+      users:
+        ipv4_address: ${IP_CLIENT2:-10.77.10.12}
+
+  # -------------------------
+  # 3. Kişi Modülü (Entegrasyon Bekleniyor): IoT / MQTT (G5, G9)
+  # broker, sensor1, sensor2 ve collector dosyaları PR ile geldiğinde etkinleştirilecektir.
+  # Arayüz sözleşmesi:
+  #   broker:    devices 10.77.20.10, backend 10.77.30.20, 8883/TCP TLS (ana makine portu YOK, sysctls: [net.ipv4.ip_forward=0])
+  #   sensor1:   devices 10.77.20.11, cap_add: [NET_ADMIN, NET_RAW], topic: campus/g01/sensor1/temperature
+  #   sensor2:   devices 10.77.20.12, cap_add: [NET_ADMIN, NET_RAW], topic: campus/g01/sensor2/temperature
+  #   collector: backend 10.77.30.30, okur: campus/g01/+/temperature (yazma yok)
+  # -------------------------
+
+networks:
+  users:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: ${SUBNET_USERS:-10.77.10.0/24}
+          gateway: 10.77.10.1
+  devices:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: ${SUBNET_DEVICES:-10.77.20.0/24}
+          gateway: 10.77.20.1
+  backend:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: ${SUBNET_BACKEND:-10.77.30.0/24}
+          gateway: 10.77.30.1
+
+volumes:
+  caddy_data:
+  caddy_config:
