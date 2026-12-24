@@ -4,7 +4,7 @@
 
 | Üye | Rol | Görevler | Başlıca Çıktılar | Durum |
 |---|---|---|---|---|
-| **1. Kişi (ONUR ÖKTEN)** | Altyapı, Compose ve Ağ Yalıtımı | G1, G2, G10 (README/katkı) | `compose.yaml`, `.gitignore`, `.gitattributes`, `.env.example`, `src/client/`, `scripts/up.sh`/`down.sh`/`clean.sh`, `scripts/security/collect_g1_evidence.sh`, `scripts/security/deny_tests.sh`, `docs/topoloji.svg`, `docs/kararlar.md`, `README.md` | Branch `p1/altyapi-ve-yalitim` hazır; Linux VM doğrulaması bekleniyor |
+| **1. Kişi (ONUR ÖKTEN)** | Altyapı, Compose ve Ağ Yalıtımı | G1, G2, G10 (README/katkı) | `compose.yaml`, `.gitignore`, `.gitattributes`, `.env.example`, `src/client/`, `scripts/up.sh`/`down.sh`/`clean.sh`, `scripts/security/collect_g1_evidence.sh`, `scripts/security/deny_tests.sh`, `docs/topoloji.svg`, `docs/kararlar.md`, `README.md`, `evidence/logs/` (G1+G2 kanıtları) | Ubuntu 24.04.5 VM üzerinde tüm G1/G2 testleri doğrulandı; 3. kişi entegrasyonu sonrası `broker`/`sensor1` ile yeniden koşulacak |
 | **2. Kişi** | Web, Caddy HTTPS ve Kesinti Deneyi | G4, G8 | `p2/` (`src/app/`, `config/caddy/Caddyfile`, `scripts/security/`, `scripts/failure/`, ham kesinti verileri ve loglar) | `main` branch'inde mevcut (`g13` yeniden koşusu gerekecek) |
 | **3. Kişi** | IoT, MQTT TLS/ACL ve Senaryo | G5, G9 (senaryo) | Mosquitto TLS/ACL, sensörler, `collector`, güvenlik testleri, ≥60 sn örnek veri | Bekleniyor |
 | **4. Kişi** | DNS, PCAP ve Ağ Bozulma (`netem`) | G3, G7 | `dig` kanıtı, ARP/TCP/TLS/DNS PCAP'ler, `scripts/network/netem.sh`, `qdisc`/ping kayıtları | Bekleniyor |

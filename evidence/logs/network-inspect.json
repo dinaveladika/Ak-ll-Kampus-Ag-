@@ -1,0 +1,173 @@
+[
+    {
+        "Name": "kampus-g13_users",
+        "Id": "7d3c809738037de1be3b12b74177f8f9453350461b06da314ac6095b70759d86",
+        "Created": "2026-12-24T21:43:48.276302441Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "10.77.10.0/24",
+                    "Gateway": "10.77.10.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {
+            "com.docker.compose.config-hash": "003ee7c9cd78c61d19f4fc031e7dc2e5c1d7a4281d84d62fa492e625fb215468",
+            "com.docker.compose.network": "users",
+            "com.docker.compose.project": "kampus-g13",
+            "com.docker.compose.version": "5.8.1"
+        },
+        "Containers": {
+            "8932ae1219074eff01d47848c26bc63db5dcc950f0ddaafff9047f772ace1574": {
+                "Name": "kampus-g13-client1-1",
+                "EndpointID": "9737f60d46d974df9a4e7ca510292d05e84f0f6223e4c82e440380fb6ecf7ff4",
+                "MacAddress": "b6:ed:12:63:25:bc",
+                "IPv4Address": "10.77.10.11/24",
+                "IPv6Address": ""
+            },
+            "8d3272ea740347675183725edf482724fdd64bec6d604848a0fb21375664d1ab": {
+                "Name": "kampus-g13-client2-1",
+                "EndpointID": "4b1571ccd3b22f03c26bdcd01698c3323bdc17d2e35390d5ec794f091cc73216",
+                "MacAddress": "22:d7:42:f8:52:21",
+                "IPv4Address": "10.77.10.12/24",
+                "IPv6Address": ""
+            },
+            "cc447a1800d628d9e4041b4e7cf41c1c93a463740e98a61547cb89bdb112df97": {
+                "Name": "kampus-g13-proxy-1",
+                "EndpointID": "1b424caca23f9e2fe4d28051f9f2ecd0d8358fc98ce1cbb4e731eec12653205a",
+                "MacAddress": "8a:f4:77:22:dc:d1",
+                "IPv4Address": "10.77.10.10/24",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "10.77.10.0/24": {
+                        "IPsInUse": 6,
+                        "DynamicIPsAvailable": 250
+                    }
+                }
+            }
+        }
+    },
+    {
+        "Name": "kampus-g13_devices",
+        "Id": "f4757b1076f76befd5d76051a774df4432f964e17b699b6754b9ec3f56dd5bc1",
+        "Created": "2026-12-24T21:44:00.729888168Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "10.77.20.0/24",
+                    "Gateway": "10.77.20.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {},
+        "Containers": {},
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "10.77.20.0/24": {
+                        "IPsInUse": 3,
+                        "DynamicIPsAvailable": 253
+                    }
+                }
+            }
+        }
+    },
+    {
+        "Name": "kampus-g13_backend",
+        "Id": "d75afdbe74a8ab02268742808d08e326e02f0f47bdd110a0e22a33ab21d6894e",
+        "Created": "2026-12-24T21:43:48.27597766Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "10.77.30.0/24",
+                    "Gateway": "10.77.30.1"
+                }
+            ]
+        },
+        "Internal": true,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {
+            "com.docker.compose.config-hash": "70c0ee34001ddf7872a23266d619143fc2fb1a7ab16a339f49c812d7b56ae171",
+            "com.docker.compose.network": "backend",
+            "com.docker.compose.project": "kampus-g13",
+            "com.docker.compose.version": "5.8.1"
+        },
+        "Containers": {
+            "1d93748d84cb9525f8ef86675906891ac0c043b5066e62dd9df52916ef339e9d": {
+                "Name": "kampus-g13-app2-1",
+                "EndpointID": "4c653ecd342cb02d93dae2de92688013825278ddacef9b431d6d32520139adc6",
+                "MacAddress": "52:ec:a2:f7:67:5e",
+                "IPv4Address": "10.77.30.12/24",
+                "IPv6Address": ""
+            },
+            "942d987f2aca29cdb0ef2eeba5c81e703aebc8da203799071b7cb5b2369b0c8f": {
+                "Name": "kampus-g13-app1-1",
+                "EndpointID": "3e8caefe3c5cbb7c5ebb35449c668e4ed43e71ed47d45914df3fe2c739ae1cf7",
+                "MacAddress": "0a:89:50:c1:30:24",
+                "IPv4Address": "10.77.30.11/24",
+                "IPv6Address": ""
+            },
+            "cc447a1800d628d9e4041b4e7cf41c1c93a463740e98a61547cb89bdb112df97": {
+                "Name": "kampus-g13-proxy-1",
+                "EndpointID": "f81be0897dc7e8209b413dcc77256d95bb1ec05141f802600fd456eadd8fb256",
+                "MacAddress": "fe:75:19:1a:52:54",
+                "IPv4Address": "10.77.30.10/24",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "10.77.30.0/24": {
+                        "IPsInUse": 6,
+                        "DynamicIPsAvailable": 250
+                    }
+                }
+            }
+        }
+    }
+]

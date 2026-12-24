@@ -1,0 +1,11 @@
+### Servis: app1 (2026-12-24T21:44:01+00:00) ###
+--- ip addr ---
+sh: 1: ip: not found
+sh: 1: ifconfig: not found
+--- ip route ---
+sh: 1: ip: not found
+sh: 1: route: not found
+--- net.ipv4.ip_forward ---
+1
+--- CapEff (yetkiler) ---
+CapEff:	0000000000000000
