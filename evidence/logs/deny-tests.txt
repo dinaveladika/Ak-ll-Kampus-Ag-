@@ -1,25 +1,25 @@
-##### Görev 2 - Ağ Yalıtımı ve Yasak Erişim Testleri (2026-12-24T21:44:06+00:00) #####
+##### Görev 2 - Ağ Yalıtımı ve Yasak Erişim Testleri (2026-12-24T21:55:14+00:00) #####
 
 ### A) Ağların internal bayrakları ve alt ağları
-kampus-g13_users | internal=false | subnets=10.77.10.0/24 (gw=10.77.10.1)
-kampus-g13_devices | internal=false | subnets=10.77.20.0/24 (gw=10.77.20.1)
-kampus-g13_backend | internal=true | subnets=10.77.30.0/24 (gw=10.77.30.1)
+kampus-g01_users | internal=false | subnets=10.77.10.0/24 (gw=10.77.10.1)
+kampus-g01_devices | internal=false | subnets=10.77.20.0/24 (gw=10.77.20.1)
+kampus-g01_backend | internal=true | subnets=10.77.30.0/24 (gw=10.77.30.1)
 
 ### B) Konteyner ağ üyelikleri ve host port eşlemeleri (app/broker port açmamalı)
 --- app1 ---
-  ağlar: kampus-g13_backend=10.77.30.11 
+  ağlar: kampus-g01_backend=10.77.30.11 
   ports: {}
 --- app2 ---
-  ağlar: kampus-g13_backend=10.77.30.12 
+  ağlar: kampus-g01_backend=10.77.30.12 
   ports: {}
 --- client1 ---
-  ağlar: kampus-g13_users=10.77.10.11 
+  ağlar: kampus-g01_users=10.77.10.11 
   ports: {}
 --- client2 ---
-  ağlar: kampus-g13_users=10.77.10.12 
+  ağlar: kampus-g01_users=10.77.10.12 
   ports: {}
 --- proxy ---
-  ağlar: kampus-g13_backend=10.77.30.10 kampus-g13_users=10.77.10.10 
+  ağlar: kampus-g01_backend=10.77.30.10 kampus-g01_users=10.77.10.10 
   ports: {}
 
 ### C) Hedefin ayakta olduğunun kanıtı (proxy üzerinden HTTPS)
@@ -28,15 +28,15 @@ Alt-Svc: h3=":443"; ma=2592000
 Cache-Control: no-store
 Content-Length: 39
 Content-Type: application/json
-Date: Thu, 24 Dec 2026 21:44:08 GMT
+Date: Thu, 24 Dec 2026 21:55:16 GMT
 Server: Caddy
 Server: CampusApp/1.0 Python/3.12.7
-X-Instance-Id: app2
+X-Instance-Id: app1
 
-{"status": "ok", "instance_id": "app2"}
-NAME                IMAGE            COMMAND           SERVICE   CREATED          STATUS                    PORTS
-kampus-g13-app1-1   kampus-app:1.0   "python app.py"   app1      20 seconds ago   Up 19 seconds (healthy)   8080/tcp
-kampus-g13-app2-1   kampus-app:1.0   "python app.py"   app2      20 seconds ago   Up 19 seconds (healthy)   8080/tcp
+{"status": "ok", "instance_id": "app1"}
+NAME                IMAGE            COMMAND           SERVICE   CREATED              STATUS                        PORTS
+kampus-g01-app1-1   kampus-app:1.0   "python app.py"   app1      About a minute ago   Up About a minute (healthy)   8080/tcp
+kampus-g01-app2-1   kampus-app:1.0   "python app.py"   app2      About a minute ago   Up About a minute (healthy)   8080/tcp
 
 ### D) Negatif Test 1: client1 (users) -> app1 (10.77.30.11:8080) ve app2 (10.77.30.12:8080)
 Beklenen: bağlantı BAŞARISIZ (timeout / unreachable)
@@ -44,19 +44,19 @@ Beklenen: bağlantı BAŞARISIZ (timeout / unreachable)
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 10.77.30.11:8080...
-  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0* Connection timed out after 3001 milliseconds
+  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0* Connection timed out after 3002 milliseconds
   0     0    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0
 * closing connection #0
-curl: (28) Connection timed out after 3001 milliseconds
+curl: (28) Connection timed out after 3002 milliseconds
 DOĞRULANDI: erişim engellendi (çıkış kodu: 28)
 --- client1 -> 10.77.30.12:8080 ---
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 10.77.30.12:8080...
-  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0* Connection timed out after 3004 milliseconds
+  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0* Connection timed out after 3002 milliseconds
   0     0    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0
 * closing connection #0
-curl: (28) Connection timed out after 3004 milliseconds
+curl: (28) Connection timed out after 3002 milliseconds
 DOĞRULANDI: erişim engellendi (çıkış kodu: 28)
 
 ### E) Negatif Test 2: devices ağı (sensor1 varsa onunla, yoksa geçici probe ile) -> app1/app2
@@ -66,19 +66,19 @@ Beklenen: bağlantı BAŞARISIZ (timeout / unreachable)
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 10.77.30.11:8080...
-  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0* Connection timed out after 3003 milliseconds
+  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0* Connection timed out after 3002 milliseconds
   0     0    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0
 * closing connection #0
-curl: (28) Connection timed out after 3003 milliseconds
+curl: (28) Connection timed out after 3002 milliseconds
 DOĞRULANDI: erişim engellendi (çıkış kodu: 28)
 --- devices-probe -> 10.77.30.12:8080 ---
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 10.77.30.12:8080...
-  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0* Connection timed out after 3081 milliseconds
+  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0* Connection timed out after 3002 milliseconds
   0     0    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0
 * closing connection #0
-curl: (28) Connection timed out after 3081 milliseconds
+curl: (28) Connection timed out after 3002 milliseconds
 DOĞRULANDI: erişim engellendi (çıkış kodu: 28)
 
 ### F) proxy ve broker yönlendirici mi? (net.ipv4.ip_forward = 0 olmalı)

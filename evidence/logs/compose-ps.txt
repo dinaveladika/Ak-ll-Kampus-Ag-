@@ -1,6 +1,6 @@
 NAME                   IMAGE                                                                                 COMMAND                  SERVICE   CREATED          STATUS                    PORTS
-kampus-g13-app1-1      kampus-app:1.0                                                                        "python app.py"          app1      12 seconds ago   Up 11 seconds (healthy)   8080/tcp
-kampus-g13-app2-1      kampus-app:1.0                                                                        "python app.py"          app2      12 seconds ago   Up 11 seconds (healthy)   8080/tcp
-kampus-g13-client1-1   kampus-client:1.0                                                                     "sleep infinity"         client1   12 seconds ago   Up 11 seconds             
-kampus-g13-client2-1   kampus-client:1.0                                                                     "sleep infinity"         client2   12 seconds ago   Up 10 seconds             
-kampus-g13-proxy-1     caddy:2.8.4@sha256:226d1f059b75399fe19182893c7184591c07b97afc8dfcf44eeb80c9a77a530f   "caddy run --config …"   proxy     12 seconds ago   Up 5 seconds              80/tcp, 443/tcp, 2019/tcp, 443/udp
+kampus-g01-app1-1      kampus-app:1.0                                                                        "python app.py"          app1      37 seconds ago   Up 36 seconds (healthy)   8080/tcp
+kampus-g01-app2-1      kampus-app:1.0                                                                        "python app.py"          app2      37 seconds ago   Up 35 seconds (healthy)   8080/tcp
+kampus-g01-client1-1   kampus-client:1.0                                                                     "sleep infinity"         client1   37 seconds ago   Up 35 seconds             
+kampus-g01-client2-1   kampus-client:1.0                                                                     "sleep infinity"         client2   37 seconds ago   Up 36 seconds             
+kampus-g01-proxy-1     caddy:2.8.4@sha256:226d1f059b75399fe19182893c7184591c07b97afc8dfcf44eeb80c9a77a530f   "caddy run --config …"   proxy     36 seconds ago   Up 29 seconds             80/tcp, 443/tcp, 2019/tcp, 443/udp

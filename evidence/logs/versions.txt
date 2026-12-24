@@ -1,4 +1,4 @@
-##### Görev 1 - Ortam ve Sürümler (2026-12-24T21:43:56+00:00) #####
+##### Görev 1 - Ortam ve Sürümler (2026-12-24T21:54:46+00:00) #####
 
 ### Sistem / Çekirdek
 Linux kampus-g13 6.8.0-163-generic #163-Ubuntu SMP PREEMPT_DYNAMIC Mon Dec  7 15:11:42 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
@@ -23,8 +23,8 @@ ServerVersion=29.10.2 Kernel=6.8.0-163-generic OS=Ubuntu 24.04.5 LTS CPUs=4 MemB
 
 ### İmajlar ve Digest Değerleri
 REPOSITORY      TAG       DIGEST                                                                    IMAGE ID       SIZE
-kampus-client   1.0       sha256:203a07029e884bb564e856fb8f9a3eba09e681fcfa41e39e8864614c0616fbd1   203a07029e88   107MB
-kampus-app      1.0       sha256:1115f0baa526a0a08e332bc24bc5b96c8dfca96b61618eb047d6bb9b7b644a1a   1115f0baa526   185MB
+kampus-client   1.0       sha256:3c9c52fae5d38d790e856bca9d93b784b6001278a663c480d332804123bf958d   3c9c52fae5d3   107MB
+kampus-app      1.0       sha256:7837398d20627dd8f00a17fe056fbcd26091a81a744831c2a3e60be2614892bc   7837398d2062   185MB
 caddy           2.8.4     sha256:226d1f059b75399fe19182893c7184591c07b97afc8dfcf44eeb80c9a77a530f   226d1f059b75   69.8MB
 
 ### Çalışan Konteyner Araç Sürümleri
