@@ -30,10 +30,10 @@ Mevcut yerel ağlarla çakışma kontrolü final Linux VM üzerinde yeniden doğ
 ## 3. Sabitlenmiş İmaj Sürümleri (`latest` yok)
 | Bileşen | İmaj | Not |
 |---|---|---|
-| `proxy` | `caddy:2.8.4` | Digest Linux VM'de `versions.txt` içine kaydedilecek |
-| `app1`, `app2` taban | `python:3.12.7-slim-bookworm` | `kampus-app:1.0` olarak derlenir |
-| `client1`, `client2` taban | `alpine:3.20.3` | `kampus-client:1.0` olarak derlenir |
-| `broker` (3. kişi) | PR ile eklenecek | Eclipse Mosquitto sabit sürüm |
+| `proxy` | `caddy:2.8.4@sha256:226d1f059b75399fe19182893c7184591c07b97afc8dfcf44eeb80c9a77a530f` | Digest sabitlendi; `sysctls: [net.ipv4.ip_forward=0]` |
+| `app1`, `app2` taban | `python:3.12.7-slim-bookworm@sha256:60d9996b6a8a3689d36db740b49f4327be3be09a21122bd02fb8895abb38b50d` | `kampus-app:1.0` olarak derlenir |
+| `client1`, `client2` taban | `alpine:3.20.3@sha256:1e42bbe2508154c9126d48c2b8a75420c3544343bf86fd041fb7527e017a4b4a` | `kampus-client:1.0` olarak derlenir |
+| `broker` (3. kişi) | PR ile eklenecek | Eclipse Mosquitto sabit sürüm + `net.ipv4.ip_forward=0` |
 
 ## 4. Kullanım Senaryosu ve Hipotezler (3. ve 5. Kişi Onaylayacak)
 - **Kullanım senaryosu (G9):** *(3. kişi dolduracak — öneri: sera sıcaklığı)*

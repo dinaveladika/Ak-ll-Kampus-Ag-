@@ -28,8 +28,11 @@ services:
   # 2. Kişi Modülü: Web + Caddy HTTPS (G4, G8)
   # -------------------------
   proxy:
-    image: caddy:2.8.4
+    image: caddy:2.8.4@sha256:226d1f059b75399fe19182893c7184591c07b97afc8dfcf44eeb80c9a77a530f
     restart: "no"
+    # proxy uygulama hizmeti sağlar; IP yönlendiricisi değildir (Docker ana makineden 1 miras alabilir)
+    sysctls:
+      - net.ipv4.ip_forward=0
     environment:
       PORTAL_HOST: ${PORTAL_HOST:-portal.g13.test}
     volumes:
@@ -106,7 +109,7 @@ services:
   # 3. Kişi Modülü (Entegrasyon Bekleniyor): IoT / MQTT (G5, G9)
   # broker, sensor1, sensor2 ve collector dosyaları PR ile geldiğinde etkinleştirilecektir.
   # Arayüz sözleşmesi:
-  #   broker:    devices 10.77.20.10, backend 10.77.30.20, 8883/TCP TLS (ana makine portu YOK)
+  #   broker:    devices 10.77.20.10, backend 10.77.30.20, 8883/TCP TLS (ana makine portu YOK, sysctls: [net.ipv4.ip_forward=0])
   #   sensor1:   devices 10.77.20.11, cap_add: [NET_ADMIN, NET_RAW], topic: campus/g13/sensor1/temperature
   #   sensor2:   devices 10.77.20.12, cap_add: [NET_ADMIN, NET_RAW], topic: campus/g13/sensor2/temperature
   #   collector: backend 10.77.30.30, okur: campus/g13/+/temperature (yazma yok)

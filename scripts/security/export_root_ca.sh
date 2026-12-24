@@ -10,6 +10,7 @@ for i in $(seq 1 30); do
   echo "Caddy kök sertifikayı henüz üretmedi, bekleniyor ($i/30)..."; sleep 1
 done
 docker compose cp "proxy:$SRC" "$DEST/root.crt"
+chmod 644 "$DEST/root.crt"
 echo "--- root.crt bilgisi ---"
 openssl x509 -in "$DEST/root.crt" -noout -subject -issuer -dates -fingerprint -sha256
 if ls "$DEST" | grep -qi '\.key$'; then echo "HATA: $DEST içinde .key var!"; exit 1; fi
