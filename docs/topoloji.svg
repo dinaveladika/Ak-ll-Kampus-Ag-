@@ -16,7 +16,7 @@
 
   <!-- Title -->
   <text x="580" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">
-    Akıllı Kampüs Ağı (g13) — İzole Docker Ağ Topolojisi
+    Akıllı Kampüs Ağı (g01) — İzole Docker Ağ Topolojisi
   </text>
   <text x="580" y="61" text-anchor="middle" font-size="13" fill="#475569">
     Üç ayrı bridge ağı • Ek ortak varsayılan ağ yok • backend: internal=true • proxy ve broker yönlendirici değil (ip_forward=0)
@@ -67,26 +67,26 @@
   <rect x="448" y="352" width="264" height="74" rx="10" fill="#ffffff" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="6,3"/>
   <text x="580" y="379" text-anchor="middle" font-size="15" font-weight="700" fill="#7f1d1d">collector (3. kişi)</text>
   <text x="580" y="400" text-anchor="middle" font-size="11.5" fill="#334155">10.77.30.30 • yalnız okur (yazma yok)</text>
-  <text x="580" y="416" text-anchor="middle" font-size="10.8" fill="#64748b">campus/g13/+/temperature</text>
+  <text x="580" y="416" text-anchor="middle" font-size="10.8" fill="#64748b">campus/g01/+/temperature</text>
 
   <!-- sensor1 -->
   <rect x="830" y="168" width="270" height="92" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="1.8" stroke-dasharray="6,3"/>
   <text x="965" y="193" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">sensor1 (3. kişi)</text>
-  <text x="965" y="211" text-anchor="middle" font-size="11" fill="#334155">10.77.20.11 • campus/g13/sensor1/temperature</text>
+  <text x="965" y="211" text-anchor="middle" font-size="11" fill="#334155">10.77.20.11 • campus/g01/sensor1/temperature</text>
   <rect x="849" y="224" width="232" height="24" rx="6" fill="#fef3c7" stroke="#d97706"/>
   <text x="965" y="240" text-anchor="middle" font-size="10.8" font-weight="600" fill="#92400e">NET_ADMIN + NET_RAW (planlanan)</text>
 
   <!-- sensor2 -->
   <rect x="830" y="280" width="270" height="92" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="1.8" stroke-dasharray="6,3"/>
   <text x="965" y="305" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">sensor2 (3. kişi)</text>
-  <text x="965" y="323" text-anchor="middle" font-size="11" fill="#334155">10.77.20.12 • campus/g13/sensor2/temperature</text>
+  <text x="965" y="323" text-anchor="middle" font-size="11" fill="#334155">10.77.20.12 • campus/g01/sensor2/temperature</text>
   <rect x="849" y="336" width="232" height="24" rx="6" fill="#fef3c7" stroke="#d97706"/>
   <text x="965" y="352" text-anchor="middle" font-size="10.8" font-weight="600" fill="#92400e">NET_ADMIN + NET_RAW (planlanan)</text>
 
   <!-- Dual-homed: PROXY (spans users & backend) -->
   <rect x="248" y="476" width="268" height="106" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
   <text x="382" y="502" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">proxy (caddy:2.8.4)</text>
-  <text x="382" y="522" text-anchor="middle" font-size="11.5" fill="#1d4ed8">users: 10.77.10.10 (portal.g13.test)</text>
+  <text x="382" y="522" text-anchor="middle" font-size="11.5" fill="#1d4ed8">users: 10.77.10.10 (portal.g01.test)</text>
   <text x="382" y="540" text-anchor="middle" font-size="11.5" fill="#b91c1c">backend: 10.77.30.10 • ip_forward = 0</text>
   <text x="382" y="560" text-anchor="middle" font-size="11" fill="#475569">TCP 443 HTTPS (tls internal)</text>
   <text x="382" y="574" text-anchor="middle" font-size="10.5" fill="#64748b">LB: round_robin • aktif /health kontrolü</text>
@@ -149,6 +149,6 @@
   <text x="896" y="659" font-size="12" fill="#1e293b">3. kişi PR sonrası eklenecek</text>
 
   <text x="580" y="683" text-anchor="middle" font-size="11" fill="#64748b">
-    Docker yerleşik DNS: 127.0.0.11 (users ağında portal.g13.test → 10.77.10.10)  •  Dış ana makine portu: app1/app2/broker için YOK; yalnız isteğe bağlı proxy 127.0.0.1:8443:443
+    Docker yerleşik DNS: 127.0.0.11 (users ağında portal.g01.test → 10.77.10.10)  •  Dış ana makine portu: app1/app2/broker için YOK; yalnız isteğe bağlı proxy 127.0.0.1:8443:443
   </text>
 </svg>

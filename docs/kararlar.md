@@ -5,13 +5,13 @@
 ## 1. Grup ve İsimlendirme
 | Alan | Değer | Durum |
 |---|---|---|
-| Grup numarası | `g13` | Sabitlendi |
-| DNS takma adı (`users` ağı) | `portal.g13.test` | Sabitlendi |
-| MQTT konu öneki | `campus/g13/...` | Sabitlendi |
-| Teslim ZIP adı | `BA_2026_2027_g13.zip` | Sabitlendi |
-| Compose proje adı | `kampus-g13` | Sabitlendi |
+| Grup numarası | `g01` | Geçici (2. kişiyle uyumlu; finalde güncellenebilir) |
+| DNS takma adı (`users` ağı) | `portal.g01.test` | Geçici sabitlendi |
+| MQTT konu öneki | `campus/g01/...` | Geçici sabitlendi |
+| Teslim ZIP adı | `BA_2026_2027_g01.zip` | Finalde gerçek grup no ile güncellenecek |
+| Compose proje adı | `kampus-g01` | Geçici sabitlendi |
 
-> **Ekip senkronizasyon notu:** `p2/evidence/logs/https.txt` içinde 2. kişinin ilk denemeleri `portal.g01.test` ile alınmıştır. Final ölçümlerde tüm ekip `portal.g13.test` kullanmalıdır.
+> **Ekip senkronizasyon notu:** 2. kişinin `p2/` paketi `g01` ile hazırlandığı için entegrasyon kolaylığı amacıyla tüm ana yapılandırma şimdilik `g01` (`portal.g01.test`) olarak hizalanmıştır. Final teslim öncesi ekip tek seferde nihai grup numarasına geçebilir.
 
 ## 2. Ağ ve IP Planı
 Mevcut yerel ağlarla çakışma kontrolü final Linux VM üzerinde yeniden doğrulanacaktır.

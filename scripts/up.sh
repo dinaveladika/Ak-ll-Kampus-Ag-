@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Akıllı Kampüs Ağı (g13) - Tek komutla kurulum ve başlatma (Görev 1)
+# Akıllı Kampüs Ağı (g01) - Tek komutla kurulum ve başlatma (Görev 1)
 # Not: İlk imaj indirme ve paket kurulumu internet bağlantısı gerektirebilir.
 set -euo pipefail
 

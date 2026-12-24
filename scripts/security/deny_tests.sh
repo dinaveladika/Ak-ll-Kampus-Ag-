@@ -16,8 +16,8 @@ if [ -f .env ]; then
   set +a
 fi
 
-PROJECT="${COMPOSE_PROJECT_NAME:-kampus-g13}"
-PORTAL="${PORTAL_HOST:-portal.g13.test}"
+PROJECT="${COMPOSE_PROJECT_NAME:-kampus-g01}"
+PORTAL="${PORTAL_HOST:-portal.g01.test}"
 APP1_IP="${IP_APP1:-10.77.30.11}"
 APP2_IP="${IP_APP2:-10.77.30.12}"
 

@@ -4,7 +4,7 @@ Proje şartnamesi gereği, yapay zekâ desteğiyle üretilen veya düzenlenen he
 
 | Tarih | Kişi | Dosya / Bölüm | Kullanım Amacı |
 |---|---|---|---|
-| 2026-12-24 | 1. Kişi | `.gitignore`, `.gitattributes`, `.env.example` | Gizli dosya koruma kuralları, LF satır sonu standardı ve `g13` örnek ortam değişkenleri |
+| 2026-12-24 | 1. Kişi | `.gitignore`, `.gitattributes`, `.env.example` | Gizli dosya koruma kuralları, LF satır sonu standardı ve örnek ortam değişkenleri |
 | 2026-12-24 | 1. Kişi | `compose.yaml`, `src/client/Dockerfile` | 3 izole ağ, sabit IP planı, `internal: true` backend ve `NET_ADMIN` kısıtlı istemci imajı |
 | 2026-12-24 | 1. Kişi | `scripts/up.sh`, `scripts/down.sh`, `scripts/clean.sh` | Tek komutla kurulum, durdurma ve tam temizlik betikleri |
 | 2026-12-24 | 1. Kişi | `scripts/security/collect_g1_evidence.sh`, `scripts/security/deny_tests.sh` | G1 sürüm/config ve G2 ağ yalıtımı/yasak erişim kanıt toplama betikleri |

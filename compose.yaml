@@ -1,4 +1,4 @@
-# Akıllı Kampüs Ağı (g13) - Ana Docker Compose Dosyası
+# Akıllı Kampüs Ağı (g01) - Ana Docker Compose Dosyası
 # Sahibi: 1. Kişi (Altyapı, Compose ve Ağ Yalıtımı - G1, G2)
 # Diğer ekip üyeleri servis ekleme/değişikliklerini PR veya kısa blok olarak iletir.
 #
@@ -6,7 +6,7 @@
 # Linux VM üzerinde imajlar indirildikten sonra evidence/logs/versions.txt içine @sha256 digest
 # değerleri kaydedilir ve gerektiğinde burada sabitlenir.
 
-name: ${COMPOSE_PROJECT_NAME:-kampus-g13}
+name: ${COMPOSE_PROJECT_NAME:-kampus-g01}
 
 x-app: &app
   image: kampus-app:1.0
@@ -18,8 +18,8 @@ x-client: &client
   command: ["sleep", "infinity"]
   restart: "no"
   environment:
-    PORTAL_HOST: ${PORTAL_HOST:-portal.g13.test}
-    GROUP_ID: ${GROUP_ID:-g13}
+    PORTAL_HOST: ${PORTAL_HOST:-portal.g01.test}
+    GROUP_ID: ${GROUP_ID:-g01}
     APP1_IP: ${IP_APP1:-10.77.30.11}
     APP2_IP: ${IP_APP2:-10.77.30.12}
 
@@ -34,7 +34,7 @@ services:
     sysctls:
       - net.ipv4.ip_forward=0
     environment:
-      PORTAL_HOST: ${PORTAL_HOST:-portal.g13.test}
+      PORTAL_HOST: ${PORTAL_HOST:-portal.g01.test}
     volumes:
       - ./config/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data        # Yerel CA (root.key dahil) yalnız proxy içindedir; istemciyle PAYLAŞILMAZ
@@ -43,7 +43,7 @@ services:
       users:
         ipv4_address: ${IP_PROXY_USERS:-10.77.10.10}
         aliases:
-          - ${PORTAL_HOST:-portal.g13.test}
+          - ${PORTAL_HOST:-portal.g01.test}
       backend:
         ipv4_address: ${IP_PROXY_BACKEND:-10.77.30.10}
     depends_on:
@@ -110,9 +110,9 @@ services:
   # broker, sensor1, sensor2 ve collector dosyaları PR ile geldiğinde etkinleştirilecektir.
   # Arayüz sözleşmesi:
   #   broker:    devices 10.77.20.10, backend 10.77.30.20, 8883/TCP TLS (ana makine portu YOK, sysctls: [net.ipv4.ip_forward=0])
-  #   sensor1:   devices 10.77.20.11, cap_add: [NET_ADMIN, NET_RAW], topic: campus/g13/sensor1/temperature
-  #   sensor2:   devices 10.77.20.12, cap_add: [NET_ADMIN, NET_RAW], topic: campus/g13/sensor2/temperature
-  #   collector: backend 10.77.30.30, okur: campus/g13/+/temperature (yazma yok)
+  #   sensor1:   devices 10.77.20.11, cap_add: [NET_ADMIN, NET_RAW], topic: campus/g01/sensor1/temperature
+  #   sensor2:   devices 10.77.20.12, cap_add: [NET_ADMIN, NET_RAW], topic: campus/g01/sensor2/temperature
+  #   collector: backend 10.77.30.30, okur: campus/g01/+/temperature (yazma yok)
   # -------------------------
 
 networks:

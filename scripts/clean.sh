@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Akıllı Kampüs Ağı (g13) - Tam temizlik (konteyner, ağ ve volume verileri) (Görev 1)
+# Akıllı Kampüs Ağı (g01) - Tam temizlik (konteyner, ağ ve volume verileri) (Görev 1)
 set -euo pipefail
 
 cd "$(dirname "$0")/.."

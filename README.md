@@ -1,8 +1,8 @@
-# Akıllı Kampüs Ağı (Grup g13)
+# Akıllı Kampüs Ağı (Grup g01)
 
 Bilgisayar Ağları dersi (2026–2027) projesi: tek bir Linux makinesi / Linux sanal makinesi üzerinde Docker Compose ile ağları birbirinden yalıtılmış kampüs web hizmeti ve IoT sensör ortamı.
 
-> **Önemli not:** 2. kişinin ilk bağımsız paketi `p2/` klasöründe korunmaktadır. Ana entegre altyapı proje kökündeki `compose.yaml` üzerinden yürütülür (`GROUP_ID=g13`, `PORTAL_HOST=portal.g13.test`).
+> **Önemli not:** 2. kişinin ilk bağımsız paketi `p2/` klasöründe korunmaktadır. Ana entegre altyapı proje kökündeki `compose.yaml` üzerinden yürütülür (`GROUP_ID=g01`, `PORTAL_HOST=portal.g01.test`). Finalde ekip kararıyla tek seferde gerçek grup numarasına güncellenebilir.
 
 ## Gereksinimler
 
@@ -38,8 +38,8 @@ chmod +x scripts/*.sh scripts/security/*.sh
 Hızlı HTTPS doğrulaması (`curl -k` kullanılmaz):
 
 ```bash
-docker compose exec client1 curl -sS --http1.1 --cacert /certs/root.crt -i https://portal.g13.test/
-docker compose exec client1 curl -sS --http1.1 --cacert /certs/root.crt -i https://portal.g13.test/health
+docker compose exec client1 curl -sS --http1.1 --cacert /certs/root.crt -i https://portal.g01.test/
+docker compose exec client1 curl -sS --http1.1 --cacert /certs/root.crt -i https://portal.g01.test/health
 ```
 
 ## Kanıt Toplama (G1 ve G2)

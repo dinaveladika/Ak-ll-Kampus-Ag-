@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Akıllı Kampüs Ağı (g13) - Servisleri durdurma ve ağları kaldırma (Görev 1)
+# Akıllı Kampüs Ağı (g01) - Servisleri durdurma ve ağları kaldırma (Görev 1)
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
