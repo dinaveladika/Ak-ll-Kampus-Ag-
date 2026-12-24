@@ -19,7 +19,7 @@ Bilgisayar Ağları dersi (2026–2027) projesi: tek bir Linux makinesi / Linux 
 | `devices` | `10.77.20.0/24` | `10.77.20.1` | `sensor1` (`.11`), `sensor2` (`.12`), `broker` (`.10`) | bridge |
 | `backend` | `10.77.30.0/24` | `10.77.30.1` | `proxy` (`.10`), `app1` (`.11`), `app2` (`.12`), `broker` (`.20`), `collector` (`.30`) | `internal: true` |
 
-Topoloji diyagramı: [docs/topoloji.svg](docs/topoloji.svg)
+Topoloji diyagramı: [docs/topoloji.png](docs/topoloji.png) ([SVG kaynak](docs/topoloji.svg))
 
 ## Kurulum ve Çalıştırma (Tek Komut)
 
@@ -47,6 +47,7 @@ docker compose exec client1 curl -sS --http1.1 --cacert /certs/root.crt -i https
 ```bash
 ./scripts/security/collect_g1_evidence.sh   # versions.txt, compose-config.txt, compose-ps.txt
 ./scripts/security/deny_tests.sh            # network-inspect.json, ip-*.txt, deny-tests.txt
+# Temiz başlangıç testi kaydı: evidence/logs/clean-redeploy.txt
 ```
 
 ## Durdurma ve Temizleme
@@ -71,7 +72,7 @@ docker compose exec client1 curl -sS --http1.1 --cacert /certs/root.crt -i https
 │   ├── mosquitto/          # (3. kişi PR)
 │   └── certs/              # Yalnız betik ve root.crt (root.key ASLA yok)
 ├── src/
-│   ├── app/                # Flask/stdlib web uygulaması (app1/app2)
+│   ├── app/                # Python stdlib HTTP web uygulaması (app1/app2)
 │   ├── client/             # Deney istemcisi (curl, dig, tc, tcpdump, python3)
 │   ├── sensor/             # (3. kişi PR)
 │   └── collector/          # (3. kişi PR)
@@ -85,7 +86,7 @@ docker compose exec client1 curl -sS --http1.1 --cacert /certs/root.crt -i https
 │   └── analysis/           # (5. kişi PR)
 ├── results/  raw/  figures/
 ├── evidence/ pcap/ logs/ screenshots/
-├── docs/     kararlar.md  topoloji.svg  ai-kullanimi.md  hatali-denemeler.md
+├── docs/     kararlar.md  topoloji.png  topoloji.svg  ai-kullanimi.md  hatali-denemeler.md
 └── p2/       # 2. kişinin bağımsız ilk yüklemesi
 ```
 

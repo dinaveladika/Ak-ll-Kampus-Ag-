@@ -25,6 +25,7 @@ Mevcut yerel ağlarla çakışma kontrolü final Linux VM üzerinde yeniden doğ
 - Ek ortak varsayılan ağ **kullanılmaz**.
 - `app1`, `app2` ve `broker` ana makineye port **açmaz**.
 - `proxy` ve `broker` IP yönlendiricisi değildir (`net.ipv4.ip_forward = 0`).
+- Çok ağa bağlı konteynerlerde `eth0`/`eth1` sırası garanti değildir (ör. `proxy` üzerinde `eth0=backend`, `eth1=users` gözlendi); `tc netem` arayüzü daima IP adresinden belirlenmelidir.
 - `NET_ADMIN` yetkisi **yalnız** `client1`, `sensor1` ve `sensor2`'ye verilir.
 
 ## 3. Sabitlenmiş İmaj Sürümleri (`latest` yok)

@@ -9,3 +9,4 @@ Proje şartnamesi gereği, yapay zekâ desteğiyle üretilen veya düzenlenen he
 | 2026-12-24 | 1. Kişi | `scripts/up.sh`, `scripts/down.sh`, `scripts/clean.sh` | Tek komutla kurulum, durdurma ve tam temizlik betikleri |
 | 2026-12-24 | 1. Kişi | `scripts/security/collect_g1_evidence.sh`, `scripts/security/deny_tests.sh` | G1 sürüm/config ve G2 ağ yalıtımı/yasak erişim kanıt toplama betikleri |
 | 2026-12-24 | 1. Kişi | `docs/topoloji.svg`, `docs/kararlar.md`, `contributions.md`, `README.md` | Topoloji diyagramı, arayüz sözleşmesi ve kurulum dokümantasyonu |
+| 2026-12-25 | 1. Kişi | `docs/topoloji.png`, `evidence/logs/clean-redeploy.txt` | `topoloji.svg` dosyasının PNG'ye dönüştürülmesi ve temiz yeniden kurulum test kaydı |
