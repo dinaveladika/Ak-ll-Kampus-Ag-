@@ -21,6 +21,40 @@ services:
       backend:
         ipv4_address: 10.77.30.12
     stop_grace_period: 3s
+  broker:
+    restart: "no"
+    image: eclipse-mosquitto:2.0.22@sha256:81a6193ae693942a3231cd3ac52875b02b7e3a19da671b2fb4b55cc874c5b279
+    logging:
+      driver: json-file
+      options:
+        max-file: "3"
+        max-size: 10m
+    networks:
+      backend:
+        ipv4_address: 10.77.30.20
+      devices:
+        ipv4_address: 10.77.20.10
+    sysctls:
+      net.ipv4.ip_forward: "0"
+    user: 1883:1883
+    volumes:
+      - type: bind
+        source: /home/onur/Ak-ll-Kampus-Ag-/config/mosquitto/mosquitto.conf
+        target: /mosquitto/config/mosquitto.conf
+        read_only: true
+        bind: {}
+      - type: bind
+        source: /home/onur/Ak-ll-Kampus-Ag-/secrets/mqtt/broker
+        target: /mosquitto/secrets
+        read_only: true
+        bind: {}
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - netstat -ltn | grep -q ':8883 '
+      timeout: 2s
+      interval: 2s
+      retries: 10
   client1:
     restart: "no"
     cap_add:
@@ -86,6 +120,49 @@ services:
         source: /home/onur/Ak-ll-Kampus-Ag-/evidence
         target: /evidence
         bind: {}
+  collector:
+    restart: "no"
+    environment:
+      CA_FILE: /certs/mqtt-ca.crt
+      GROUP: g01
+      MQTT_BROKER_HOST: broker
+      MQTT_PORT: "8883"
+      MQTT_USER: collector
+    image: kampus-collector:1.0
+    init: true
+    networks:
+      backend:
+        ipv4_address: 10.77.30.30
+    secrets:
+      - source: mqtt_collector_pass
+        target: mqtt_pass
+    user: 1000:1000
+    volumes:
+      - type: bind
+        source: /home/onur/Ak-ll-Kampus-Ag-/config/certs/mqtt-ca.crt
+        target: /certs/mqtt-ca.crt
+        read_only: true
+        bind: {}
+      - type: bind
+        source: /home/onur/Ak-ll-Kampus-Ag-/results
+        target: /results
+        bind: {}
+    build:
+      context: /home/onur/Ak-ll-Kampus-Ag-/src/collector
+      dockerfile: Dockerfile
+    depends_on:
+      broker:
+        condition: service_healthy
+        required: true
+    healthcheck:
+      test:
+        - CMD
+        - test
+        - -f
+        - /tmp/abone
+      timeout: 2s
+      interval: 2s
+      retries: 15
   proxy:
     restart: "no"
     environment:
@@ -121,6 +198,77 @@ services:
       app2:
         condition: service_healthy
         required: true
+  sensor1:
+    restart: "no"
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    environment:
+      CA_FILE: /certs/mqtt-ca.crt
+      COUNT: "0"
+      EXPERIMENT_ID: canli
+      GROUP: g01
+      INTERVAL: "1"
+      MQTT_BROKER_HOST: broker
+      MQTT_PORT: "8883"
+      MQTT_USER: sensor1
+      QOS: "1"
+      SENSOR_ID: sensor1
+    image: kampus-sensor:1.0
+    init: true
+    networks:
+      devices:
+        ipv4_address: 10.77.20.11
+    secrets:
+      - source: mqtt_sensor1_pass
+        target: mqtt_pass
+    volumes:
+      - type: bind
+        source: /home/onur/Ak-ll-Kampus-Ag-/config/certs/mqtt-ca.crt
+        target: /certs/mqtt-ca.crt
+        read_only: true
+        bind: {}
+    build:
+      context: /home/onur/Ak-ll-Kampus-Ag-/src/sensor
+      dockerfile: Dockerfile
+    depends_on:
+      collector:
+        condition: service_healthy
+        required: true
+  sensor2:
+    restart: "no"
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    environment:
+      CA_FILE: /certs/mqtt-ca.crt
+      COUNT: "0"
+      EXPERIMENT_ID: canli
+      GROUP: g01
+      INTERVAL: "1"
+      MQTT_BROKER_HOST: broker
+      MQTT_PORT: "8883"
+      MQTT_USER: sensor2
+      QOS: "1"
+      SENSOR_ID: sensor2
+    image: kampus-sensor:1.0
+    init: true
+    networks:
+      devices:
+        ipv4_address: 10.77.20.12
+    secrets:
+      - source: mqtt_sensor2_pass
+        target: mqtt_pass
+    volumes:
+      - type: bind
+        source: /home/onur/Ak-ll-Kampus-Ag-/config/certs/mqtt-ca.crt
+        target: /certs/mqtt-ca.crt
+        read_only: true
+        bind: {}
+    depends_on:
+      collector:
+        condition: service_healthy
+        required: true
 networks:
   backend:
     name: kampus-g01_backend
@@ -130,6 +278,13 @@ networks:
         - subnet: 10.77.30.0/24
           gateway: 10.77.30.1
     internal: true
+  devices:
+    name: kampus-g01_devices
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.77.20.0/24
+          gateway: 10.77.20.1
   users:
     name: kampus-g01_users
     driver: bridge
@@ -142,6 +297,16 @@ volumes:
     name: kampus-g01_caddy_config
   caddy_data:
     name: kampus-g01_caddy_data
+secrets:
+  mqtt_collector_pass:
+    name: kampus-g01_mqtt_collector_pass
+    environment: MQTT_COLLECTOR_PASS
+  mqtt_sensor1_pass:
+    name: kampus-g01_mqtt_sensor1_pass
+    environment: MQTT_SENSOR1_PASS
+  mqtt_sensor2_pass:
+    name: kampus-g01_mqtt_sensor2_pass
+    environment: MQTT_SENSOR2_PASS
 x-app:
   image: kampus-app:1.0
   restart: "no"
@@ -157,3 +322,24 @@ x-client:
     PORTAL_HOST: portal.g01.test
   image: kampus-client:1.0
   restart: "no"
+x-sensor:
+  cap_add:
+    - NET_ADMIN
+    - NET_RAW
+  depends_on:
+    collector:
+      condition: service_healthy
+  image: kampus-sensor:1.0
+  init: true
+  restart: "no"
+  volumes:
+    - ./config/certs/mqtt-ca.crt:/certs/mqtt-ca.crt:ro
+x-sensor-env:
+  CA_FILE: /certs/mqtt-ca.crt
+  COUNT: 0
+  EXPERIMENT_ID: canli
+  GROUP: g01
+  INTERVAL: 1
+  MQTT_BROKER_HOST: broker
+  MQTT_PORT: "8883"
+  QOS: 1

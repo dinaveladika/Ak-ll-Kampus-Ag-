@@ -1,5 +1,5 @@
-##### Görev 5 - MQTT Güvenlik Testleri (2026-12-25T15:19:25+00:00) #####
-Ortam: Linux 6.18.58.1-microsoft-standard-WSL2 | Broker: mosquitto version 2.0.22
+##### Görev 5 - MQTT Güvenlik Testleri (2026-12-25T19:06:03+00:00) #####
+Ortam: Linux 6.8.0-163-generic | Broker: mosquitto version 2.0.22
 
 ### A) KİMLİK DOĞRULAMA
 [A1] sensor1, doğru parola
@@ -36,7 +36,7 @@ Ortam: Linux 6.18.58.1-microsoft-standard-WSL2 | Broker: mosquitto version 2.0.2
   GEÇTİ   : sensör başka konuyu okuyamıyor
 
 [B6] Kontrol: collector aynı konuyu 4 sn dinliyor
-  sonuç   : CONNACK=Success alınan_mesaj=4
+  sonuç   : CONNACK=Success alınan_mesaj=3
   GEÇTİ   : collector izinli konuyu okuyor
 
 [B7] Alıcı tarafı: collector CSV'sine hangi denemeler ulaştı?
@@ -59,7 +59,7 @@ client1 users ağındadır. Broker'a paketi hiç ulaşmaz; CONNACK veya ACL redd
   GEÇTİ   : users ağından broker'a TCP bağlantısı kurulamıyor
 
 [D] client1 -> 10.77.30.20:8883
-  sonuç   : curl: (28) Connection timed out after 3002 milliseconds
+  sonuç   : curl: (28) Connection timed out after 3066 milliseconds
   GEÇTİ   : users ağından broker'a TCP bağlantısı kurulamıyor
 
 Broker'ın ana makineye açtığı portlar:
@@ -67,10 +67,10 @@ Broker'ın ana makineye açtığı portlar:
   GEÇTİ   : ana makineye port açılmamış
 
 ### E) BROKER LOGUNDAN RET SATIRLARI (tamamı: evidence/logs/broker.log)
-2026-12-25T15:19:26: Client probe-17-9bd776b4e764 disconnected, not authorised.
-2026-12-25T15:19:27: Client probe-25-9bd776b4e764 disconnected, not authorised.
-2026-12-25T15:19:28: Denied PUBLISH from probe-39-9bd776b4e764 (d0, q1, r0, m1, 'campus/g01/sensor2/temperature', ... (101 bytes))
-2026-12-25T15:19:28: Denied PUBLISH from probe-9-5986ef82e2b9 (d0, q1, r0, m1, 'campus/g01/sensor1/temperature', ... (101 bytes))
-2026-12-25T15:19:29: Denied PUBLISH from probe-26-1b75c3842e81 (d0, q1, r0, m1, 'campus/g01/sensor1/temperature', ... (101 bytes))
+2026-12-25T19:06:05: Client probe-71-a47153a59c8e disconnected, not authorised.
+2026-12-25T19:06:07: Client probe-78-a47153a59c8e disconnected, not authorised.
+2026-12-25T19:06:08: Denied PUBLISH from probe-93-a47153a59c8e (d0, q1, r0, m1, 'campus/g01/sensor2/temperature', ... (101 bytes))
+2026-12-25T19:06:09: Denied PUBLISH from probe-39-f70405af0cc1 (d0, q1, r0, m1, 'campus/g01/sensor1/temperature', ... (101 bytes))
+2026-12-25T19:06:10: Denied PUBLISH from probe-171-df950488d44b (d0, q1, r0, m1, 'campus/g01/sensor1/temperature', ... (101 bytes))
 
 SONUÇ: bütün testler geçti.

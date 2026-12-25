@@ -44,13 +44,27 @@ fi
   fi
   if docker compose ps -q client1 >/dev/null 2>&1 && [ -n "$(docker compose ps -q client1)" ]; then
     echo -n "client1 curl: "
-    docker compose exec -T client1 curl --version | head -n 1
+    docker compose exec -T client1 curl --version | sed -n '1p'
     echo -n "client1 dig: "
-    docker compose exec -T client1 dig -v 2>&1 | head -n 1
+    docker compose exec -T client1 dig -v 2>&1 | sed -n '1p'
     echo -n "client1 tc: "
     docker compose exec -T client1 tc -V
     echo -n "client1 tcpdump: "
-    docker compose exec -T client1 tcpdump --version 2>&1 | head -n 1
+    docker compose exec -T client1 tcpdump --version 2>&1 | sed -n '1p'
+  fi
+  if docker compose ps -q broker >/dev/null 2>&1 && [ -n "$(docker compose ps -q broker)" ]; then
+    echo -n "broker mosquitto: "
+    docker compose exec -T broker sh -c 'mosquitto -h 2>&1 | head -n 1' || true
+  fi
+  if docker compose ps -q sensor1 >/dev/null 2>&1 && [ -n "$(docker compose ps -q sensor1)" ]; then
+    echo -n "sensor1 python / paho-mqtt: "
+    docker compose exec -T sensor1 python -c "import sys, paho.mqtt; print(sys.version.split()[0], 'paho-mqtt', paho.mqtt.__version__)"
+    echo -n "sensor1 tc: "
+    docker compose exec -T sensor1 tc -V
+  fi
+  if docker compose ps -q collector >/dev/null 2>&1 && [ -n "$(docker compose ps -q collector)" ]; then
+    echo -n "collector python / paho-mqtt: "
+    docker compose exec -T collector python -c "import sys, paho.mqtt; print(sys.version.split()[0], 'paho-mqtt', paho.mqtt.__version__)"
   fi
 } | tee evidence/logs/versions.txt
 

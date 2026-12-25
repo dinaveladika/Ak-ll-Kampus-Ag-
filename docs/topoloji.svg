@@ -64,24 +64,24 @@
   <text x="580" y="306" text-anchor="middle" font-size="12" fill="#334155">10.77.30.12:8080/HTTP • host portu YOK</text>
 
   <!-- collector (placed cleanly on the right-center of backend) -->
-  <rect x="448" y="352" width="264" height="74" rx="10" fill="#ffffff" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="6,3"/>
-  <text x="580" y="379" text-anchor="middle" font-size="15" font-weight="700" fill="#7f1d1d">collector (3. kişi)</text>
+  <rect x="448" y="352" width="264" height="74" rx="10" fill="#ffffff" stroke="#b91c1c" stroke-width="1.8"/>
+  <text x="580" y="379" text-anchor="middle" font-size="15" font-weight="700" fill="#7f1d1d">collector (kampus-collector:1.0)</text>
   <text x="580" y="400" text-anchor="middle" font-size="11.5" fill="#334155">10.77.30.30 • yalnız okur (yazma yok)</text>
-  <text x="580" y="416" text-anchor="middle" font-size="10.8" fill="#64748b">campus/g01/+/temperature</text>
+  <text x="580" y="416" text-anchor="middle" font-size="10.8" fill="#64748b">campus/g01/+/temperature • CSV</text>
 
   <!-- sensor1 -->
-  <rect x="830" y="168" width="270" height="92" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="1.8" stroke-dasharray="6,3"/>
-  <text x="965" y="193" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">sensor1 (3. kişi)</text>
+  <rect x="830" y="168" width="270" height="92" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="1.8"/>
+  <text x="965" y="193" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">sensor1 (kampus-sensor:1.0)</text>
   <text x="965" y="211" text-anchor="middle" font-size="11" fill="#334155">10.77.20.11 • campus/g01/sensor1/temperature</text>
   <rect x="849" y="224" width="232" height="24" rx="6" fill="#fef3c7" stroke="#d97706"/>
-  <text x="965" y="240" text-anchor="middle" font-size="10.8" font-weight="600" fill="#92400e">NET_ADMIN + NET_RAW (planlanan)</text>
+  <text x="965" y="240" text-anchor="middle" font-size="10.8" font-weight="600" fill="#92400e">NET_ADMIN + NET_RAW • Güneş sensörü</text>
 
   <!-- sensor2 -->
-  <rect x="830" y="280" width="270" height="92" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="1.8" stroke-dasharray="6,3"/>
-  <text x="965" y="305" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">sensor2 (3. kişi)</text>
+  <rect x="830" y="280" width="270" height="92" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="1.8"/>
+  <text x="965" y="305" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">sensor2 (kampus-sensor:1.0)</text>
   <text x="965" y="323" text-anchor="middle" font-size="11" fill="#334155">10.77.20.12 • campus/g01/sensor2/temperature</text>
   <rect x="849" y="336" width="232" height="24" rx="6" fill="#fef3c7" stroke="#d97706"/>
-  <text x="965" y="352" text-anchor="middle" font-size="10.8" font-weight="600" fill="#92400e">NET_ADMIN + NET_RAW (planlanan)</text>
+  <text x="965" y="352" text-anchor="middle" font-size="10.8" font-weight="600" fill="#92400e">NET_ADMIN + NET_RAW • Gölge sensörü</text>
 
   <!-- Dual-homed: PROXY (spans users & backend) -->
   <rect x="248" y="476" width="268" height="106" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
@@ -92,12 +92,12 @@
   <text x="382" y="574" text-anchor="middle" font-size="10.5" fill="#64748b">LB: round_robin • aktif /health kontrolü</text>
 
   <!-- Dual-homed: BROKER (spans backend & devices) -->
-  <rect x="644" y="476" width="268" height="106" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" stroke-dasharray="6,3"/>
-  <text x="778" y="502" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">broker (Mosquitto, 3. kişi)</text>
+  <rect x="644" y="476" width="268" height="106" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+  <text x="778" y="502" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">broker (mosquitto:2.0.22)</text>
   <text x="778" y="522" text-anchor="middle" font-size="11.5" fill="#b91c1c">backend: 10.77.30.20 • ip_forward = 0</text>
   <text x="778" y="540" text-anchor="middle" font-size="11.5" fill="#15803d">devices: 10.77.20.10</text>
   <text x="778" y="560" text-anchor="middle" font-size="11" fill="#475569">TCP 8883 MQTT 5 + TLS + ACL</text>
-  <text x="778" y="574" text-anchor="middle" font-size="10.5" fill="#64748b">anonim kapalı • host portu YOK</text>
+  <text x="778" y="574" text-anchor="middle" font-size="10.5" fill="#64748b">uid 1883 • anonim kapalı • host portu YOK</text>
 
   <!-- CLEAN NON-CROSSING ALLOWED ARROWS -->
   <!-- client1 -> proxy (routed via left outer channel, clear of client2) -->
@@ -123,7 +123,7 @@
 
   <!-- broker -> collector (short clean vertical-left arrow) -->
   <path d="M 678 476 L 678 431" fill="none" stroke="#15803d" stroke-width="2.1" marker-end="url(#arrowGreen)"/>
-  <text x="720" y="457" text-anchor="middle" font-size="10" font-weight="600" fill="#15803d">okuma (TLS)</text>
+  <text x="666" y="457" text-anchor="end" font-size="10.5" font-weight="600" fill="#15803d">okuma (TLS)</text>
 
   <!-- BLOCKED DIRECT ACCESS LINES -->
   <path d="M 330 204 L 443 204" fill="none" stroke="#b91c1c" stroke-width="2.3" stroke-dasharray="6,4" marker-end="url(#arrowRed)"/>
@@ -145,8 +145,8 @@
   <line x1="560" y1="655" x2="603" y2="655" stroke="#b91c1c" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arrowRed)"/>
   <text x="615" y="659" font-size="12" fill="#1e293b">Doğrudan erişim engelli (G2 test)</text>
 
-  <rect x="855" y="643" width="30" height="22" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.8" stroke-dasharray="4,2"/>
-  <text x="896" y="659" font-size="12" fill="#1e293b">3. kişi PR sonrası eklenecek</text>
+  <rect x="820" y="643" width="30" height="22" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
+  <text x="861" y="659" font-size="12" fill="#1e293b">Çift ağa bağlı servis (yönlendirici değil)</text>
 
   <text x="580" y="683" text-anchor="middle" font-size="11" fill="#64748b">
     Docker yerleşik DNS: 127.0.0.11 (users ağında portal.g01.test → 10.77.10.10)  •  Dış ana makine portu: app1/app2/broker için YOK; yalnız isteğe bağlı proxy 127.0.0.1:8443:443

@@ -47,12 +47,21 @@ echo "=== 2/3 Her çalışan serviste ip addr / ip route / ip_forward ==="
 SERVICES=$(docker compose ps --services --status running)
 for svc in $SERVICES; do
   OUT="evidence/logs/ip-${svc}.txt"
+  CID=$(docker compose ps -q "$svc")
   {
     echo "### Servis: $svc ($(date -Is)) ###"
-    echo "--- ip addr ---"
-    docker compose exec -T "$svc" sh -c 'ip addr || ifconfig' 2>&1
-    echo "--- ip route ---"
-    docker compose exec -T "$svc" sh -c 'ip route || route -n' 2>&1
+    if docker compose exec -T "$svc" sh -c 'command -v ip >/dev/null 2>&1'; then
+      echo "--- ip addr ---"
+      docker compose exec -T "$svc" ip addr 2>&1
+      echo "--- ip route ---"
+      docker compose exec -T "$svc" ip route 2>&1
+    else
+      echo "(imajda 'ip' yok; kampus-client:1.0 aynı ağ ad alanına bağlanarak okundu)"
+      echo "--- ip addr ---"
+      docker run --rm --network "container:$CID" kampus-client:1.0 ip addr 2>&1
+      echo "--- ip route ---"
+      docker run --rm --network "container:$CID" kampus-client:1.0 ip route 2>&1
+    fi
     echo "--- net.ipv4.ip_forward ---"
     docker compose exec -T "$svc" cat /proc/sys/net/ipv4/ip_forward 2>&1
     echo "--- CapEff (yetkiler) ---"

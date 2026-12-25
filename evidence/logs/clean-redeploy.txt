@@ -1,130 +1,520 @@
-##### Temiz Başlangıç Testi - g01 (2026-12-24T21:54:11+00:00) #####
+##### Temiz Başlangıç Testi (9 servis, g01) (2026-12-25T18:59:04+00:00) #####
 
 === up.sh ===
+MQTT_SENSOR1_PASS: rastgele üretildi (.env)
+MQTT_SENSOR2_PASS: rastgele üretildi (.env)
+MQTT_COLLECTOR_PASS: rastgele üretildi (.env)
+Sertifikalar üretildi (sunucu adı: broker); CA özel anahtarı silindi.
+Unable to find image 'eclipse-mosquitto:2.0.22@sha256:81a6193ae693942a3231cd3ac52875b02b7e3a19da671b2fb4b55cc874c5b279' locally
+docker.io/library/eclipse-mosquitto@sha256:81a6193ae693942a3231cd3ac52875b02b7e3a19da671b2fb4b55cc874c5b279: Pulling from library/eclipse-mosquitto
+bbccc42d671a: Pulling fs layer
+d093df972510: Pulling fs layer
+74c614fb2c68: Pulling fs layer
+bbccc42d671a: Download complete
+74c614fb2c68: Download complete
+d093df972510: Download complete
+5160d33a8837: Download complete
+c680c7d33496: Download complete
+74c614fb2c68: Pull complete
+d093df972510: Pull complete
+bbccc42d671a: Pull complete
+Digest: sha256:81a6193ae693942a3231cd3ac52875b02b7e3a19da671b2fb4b55cc874c5b279
+Status: Downloaded newer image for eclipse-mosquitto@sha256:81a6193ae693942a3231cd3ac52875b02b7e3a19da671b2fb4b55cc874c5b279
+OK: MQTT sertifika, kullanıcı ve ACL dosyaları hazır.
 === 1/4 Compose yapılandırması doğrulanıyor ===
 OK: compose.yaml geçerli.
 === 2/4 İmajlar derleniyor ve servisler başlatılıyor ===
- Image kampus-app:1.0 Building 
  Image kampus-client:1.0 Building 
+ Image kampus-app:1.0 Building 
+ Image kampus-collector:1.0 Building 
+ Image kampus-sensor:1.0 Building 
 #1 [internal] load local bake definitions
-#1 reading from stdin 969B done
+#1 reading from stdin 1.88kB done
 #1 DONE 0.0s
 
-#2 [client1 internal] load build definition from Dockerfile
-#2 transferring dockerfile: 472B done
+#2 [app1 internal] load build definition from Dockerfile
+#2 transferring dockerfile: 477B 0.0s done
 #2 DONE 0.0s
 
-#3 [app1 internal] load build definition from Dockerfile
-#3 transferring dockerfile: 477B done
-#3 DONE 0.0s
+#3 [client1 internal] load build definition from Dockerfile
+#3 transferring dockerfile: 472B done
+#3 DONE 0.1s
 
 #4 [client1 internal] load metadata for docker.io/library/alpine:3.20.3@sha256:1e42bbe2508154c9126d48c2b8a75420c3544343bf86fd041fb7527e017a4b4a
-#4 DONE 0.1s
+#4 ...
 
-#5 [app1 internal] load metadata for docker.io/library/python:3.12.7-slim-bookworm@sha256:60d9996b6a8a3689d36db740b49f4327be3be09a21122bd02fb8895abb38b50d
-#5 DONE 0.1s
+#5 [collector internal] load build definition from Dockerfile
+#5 transferring dockerfile: 500B 0.0s done
+#5 DONE 0.2s
 
-#6 [client1 internal] load .dockerignore
-#6 transferring context: 2B done
-#6 DONE 0.0s
+#6 [sensor1 internal] load build definition from Dockerfile
+#6 transferring dockerfile: 511B 0.0s done
+#6 DONE 0.2s
 
-#7 [app1 internal] load .dockerignore
-#7 transferring context: 2B done
-#7 DONE 0.0s
+#7 [sensor1 internal] load metadata for docker.io/library/python:3.12.7-slim-bookworm@sha256:60d9996b6a8a3689d36db740b49f4327be3be09a21122bd02fb8895abb38b50d
+#7 ...
 
-#8 [app1 internal] load build context
-#8 transferring context: 28B done
+#4 [client1 internal] load metadata for docker.io/library/alpine:3.20.3@sha256:1e42bbe2508154c9126d48c2b8a75420c3544343bf86fd041fb7527e017a4b4a
+#4 DONE 1.0s
+
+#7 [app1 internal] load metadata for docker.io/library/python:3.12.7-slim-bookworm@sha256:60d9996b6a8a3689d36db740b49f4327be3be09a21122bd02fb8895abb38b50d
+#7 DONE 1.0s
+
+#8 [client1 internal] load .dockerignore
+#8 transferring context: 2B done
 #8 DONE 0.0s
 
 #9 [client1 1/2] FROM docker.io/library/alpine:3.20.3@sha256:1e42bbe2508154c9126d48c2b8a75420c3544343bf86fd041fb7527e017a4b4a
+#9 resolve docker.io/library/alpine:3.20.3@sha256:1e42bbe2508154c9126d48c2b8a75420c3544343bf86fd041fb7527e017a4b4a
 #9 resolve docker.io/library/alpine:3.20.3@sha256:1e42bbe2508154c9126d48c2b8a75420c3544343bf86fd041fb7527e017a4b4a 0.1s done
 #9 DONE 0.1s
 
-#10 [client1 2/2] RUN apk add --no-cache     bash     bind-tools     curl     iproute2     iputils     jq     openssl     python3     tcpdump
-#10 CACHED
+#10 [app1 internal] load .dockerignore
+#10 transferring context: 2B 0.0s done
+#10 DONE 0.1s
 
-#11 [app1 1/4] FROM docker.io/library/python:3.12.7-slim-bookworm@sha256:60d9996b6a8a3689d36db740b49f4327be3be09a21122bd02fb8895abb38b50d
-#11 resolve docker.io/library/python:3.12.7-slim-bookworm@sha256:60d9996b6a8a3689d36db740b49f4327be3be09a21122bd02fb8895abb38b50d 0.1s done
-#11 DONE 0.1s
+#11 [sensor1 internal] load .dockerignore
+#11 transferring context: 2B done
+#11 DONE 0.2s
 
-#12 [app1 2/4] RUN useradd --system --uid 10001 app
-#12 CACHED
+#12 [app1 internal] load build context
+#12 transferring context: 28B done
+#12 DONE 0.1s
 
-#13 [app1 3/4] WORKDIR /app
-#13 CACHED
+#13 [collector internal] load .dockerignore
+#13 transferring context: 2B done
+#13 DONE 0.2s
 
-#14 [app1 4/4] COPY app.py .
+#14 [client1 2/2] RUN apk add --no-cache     bash     bind-tools     curl     iproute2     iputils     jq     openssl     python3     tcpdump
 #14 CACHED
 
 #15 [client1] exporting to image
 #15 exporting layers done
-#15 exporting manifest sha256:f40c8337508f82796f7240f5790f666e072701be1cd252cd65eca57a1d589dae 0.1s done
-#15 exporting config sha256:5e6983ca2cdf100aec34c33bd1d81fd6da4cdd29ca1b1b046ea9d2567ecb6c24 0.1s done
-#15 exporting attestation manifest sha256:ec581c28ee95e63f4a5921344b5f289277b1d421da67209ed1c54cfc35322bdd
-#15 exporting attestation manifest sha256:ec581c28ee95e63f4a5921344b5f289277b1d421da67209ed1c54cfc35322bdd 0.1s done
-#15 exporting manifest list sha256:3c9c52fae5d38d790e856bca9d93b784b6001278a663c480d332804123bf958d 0.1s done
+#15 exporting manifest sha256:f40c8337508f82796f7240f5790f666e072701be1cd252cd65eca57a1d589dae 0.0s done
+#15 exporting config sha256:5e6983ca2cdf100aec34c33bd1d81fd6da4cdd29ca1b1b046ea9d2567ecb6c24 0.0s done
+#15 ...
+
+#16 [app1 2/4] RUN useradd --system --uid 10001 app
+#16 CACHED
+
+#17 [app1 3/4] WORKDIR /app
+#17 CACHED
+
+#18 [sensor1 1/4] FROM docker.io/library/python:3.12.7-slim-bookworm@sha256:60d9996b6a8a3689d36db740b49f4327be3be09a21122bd02fb8895abb38b50d
+#18 resolve docker.io/library/python:3.12.7-slim-bookworm@sha256:60d9996b6a8a3689d36db740b49f4327be3be09a21122bd02fb8895abb38b50d 0.2s done
+#18 CACHED
+
+#19 [app1 4/4] COPY app.py .
+#19 CACHED
+
+#20 [collector internal] load build context
+#20 transferring context: 4.00kB 0.0s done
+#20 DONE 0.2s
+
+#21 [sensor1 internal] load build context
+#21 transferring context: 6.04kB done
+#21 DONE 0.2s
+
+#15 [client1] exporting to image
+#15 exporting attestation manifest sha256:7d0e235a50822974baac722cec032e495310602d73f9c375c91c773319684e71
+#15 exporting attestation manifest sha256:7d0e235a50822974baac722cec032e495310602d73f9c375c91c773319684e71 0.1s done
+#15 exporting manifest list sha256:8d3fb02050045c7c4f04271f78527f84a5d7088d519785e77bb1ab2225a26439 0.1s done
 #15 naming to docker.io/library/kampus-client:1.0
 #15 naming to docker.io/library/kampus-client:1.0 0.0s done
-#15 unpacking to docker.io/library/kampus-client:1.0 0.0s done
-#15 DONE 0.5s
+#15 unpacking to docker.io/library/kampus-client:1.0 0.1s done
+#15 DONE 0.6s
 
-#16 [app1] exporting to image
-#16 exporting layers 0.0s done
-#16 exporting manifest sha256:386b6ce591ff7d2800ed81923e430878b44de025911737c0a0e44a0c007f1078 0.1s done
-#16 exporting config sha256:59d22eaba85439211daf49141a97b1b09ecce03de5c5ad751520a2b8567f540b 0.1s done
-#16 exporting attestation manifest sha256:edabd2778c51045c2713ea3135c42c8d40d2984b70d9529983ebeb85cb57f6f5 0.1s done
-#16 exporting manifest list sha256:7837398d20627dd8f00a17fe056fbcd26091a81a744831c2a3e60be2614892bc 0.1s done
-#16 naming to docker.io/library/kampus-app:1.0 0.0s done
-#16 unpacking to docker.io/library/kampus-app:1.0 0.0s done
-#16 DONE 0.5s
+#22 [app1] exporting to image
+#22 exporting layers 0.0s done
+#22 exporting manifest sha256:386b6ce591ff7d2800ed81923e430878b44de025911737c0a0e44a0c007f1078 0.0s done
+#22 exporting config sha256:59d22eaba85439211daf49141a97b1b09ecce03de5c5ad751520a2b8567f540b 0.0s done
+#22 exporting attestation manifest sha256:20462094c701ce993349c72644b68e0f7cbd99c7ce9121b498214439f1d38953 0.1s done
+#22 exporting manifest list sha256:ba330a3cfda3e08dfd00209052220c7b7fcdb277ad4f0655471319fa4bedf8d6 0.0s done
+#22 naming to docker.io/library/kampus-app:1.0 done
+#22 unpacking to docker.io/library/kampus-app:1.0 0.0s done
+#22 DONE 0.5s
 
-#17 [client1] resolving provenance for metadata file
-#17 DONE 0.0s
+#23 [sensor1 2/5] RUN apt-get update  && apt-get install -y --no-install-recommends curl iproute2 iputils-ping  && rm -rf /var/lib/apt/lists/*
+#23 ...
 
-#18 [app1] resolving provenance for metadata file
-#18 DONE 0.0s
+#24 [client1] resolving provenance for metadata file
+#24 DONE 0.0s
+
+#25 [app1] resolving provenance for metadata file
+#25 DONE 0.0s
+
+#26 [collector 2/5] RUN apt-get update  && apt-get install -y --no-install-recommends iproute2  && rm -rf /var/lib/apt/lists/*
+#26 1.595 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#26 1.758 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#26 1.823 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#26 1.990 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#26 3.528 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#26 3.531 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [388 kB]
+#26 5.007 Fetched 9427 kB in 4s (2624 kB/s)
+#26 5.007 Reading package lists...
+#26 6.149 Reading package lists...
+#26 7.235 Building dependency tree...
+#26 7.430 Reading state information...
+#26 7.758 The following additional packages will be installed:
+#26 7.763   libbpf1 libbsd0 libcap2 libcap2-bin libelf1 libmnl0 libxtables12
+#26 7.765 Suggested packages:
+#26 7.765   iproute2-doc python3:any
+#26 7.765 Recommended packages:
+#26 7.765   libatm1 libpam-cap
+#26 7.864 The following NEW packages will be installed:
+#26 7.867   iproute2 libbpf1 libbsd0 libcap2-bin libelf1 libmnl0 libxtables12
+#26 7.867 The following packages will be upgraded:
+#26 7.868   libcap2
+#26 8.029 1 upgraded, 7 newly installed, 0 to remove and 52 not upgraded.
+#26 8.029 Need to get 1588 kB of archives.
+#26 8.029 After this operation, 5550 kB of additional disk space will be used.
+#26 8.029 Get:1 http://deb.debian.org/debian bookworm/main amd64 libcap2 amd64 1:2.66-4+deb12u3+b1 [27.7 kB]
+#26 8.100 Get:2 http://deb.debian.org/debian bookworm/main amd64 libelf1 amd64 0.188-2.1 [174 kB]
+#26 8.190 Get:3 http://deb.debian.org/debian bookworm/main amd64 libbpf1 amd64 1:1.1.2-0+deb12u1 [145 kB]
+#26 8.241 Get:4 http://deb.debian.org/debian bookworm/main amd64 libbsd0 amd64 0.11.7-2 [117 kB]
+#26 8.268 Get:5 http://deb.debian.org/debian bookworm/main amd64 libmnl0 amd64 1.0.4-3 [12.5 kB]
+#26 ...
+
+#23 [sensor1 2/5] RUN apt-get update  && apt-get install -y --no-install-recommends curl iproute2 iputils-ping  && rm -rf /var/lib/apt/lists/*
+#23 1.590 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#23 1.744 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#23 1.812 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#23 1.979 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#23 3.430 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#23 3.430 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [388 kB]
+#23 4.937 Fetched 9427 kB in 4s (2678 kB/s)
+#23 4.937 Reading package lists...
+#23 5.945 Reading package lists...
+#23 7.098 Building dependency tree...
+#23 7.304 Reading state information...
+#23 7.580 The following additional packages will be installed:
+#23 7.580   libbpf1 libbrotli1 libbsd0 libcap2 libcap2-bin libcurl4 libelf1
+#23 7.588   libldap-2.5-0 libmnl0 libnghttp2-14 libpsl5 librtmp1 libsasl2-2
+#23 7.591   libsasl2-modules-db libssh2-1 libxtables12
+#23 7.604 Suggested packages:
+#23 7.604   iproute2-doc python3:any
+#23 7.604 Recommended packages:
+#23 7.604   libatm1 libpam-cap libldap-common publicsuffix libsasl2-modules
+#23 7.772 The following NEW packages will be installed:
+#23 7.772   curl iproute2 iputils-ping libbpf1 libbrotli1 libbsd0 libcap2-bin libcurl4
+#23 7.774   libelf1 libldap-2.5-0 libmnl0 libnghttp2-14 libpsl5 librtmp1 libsasl2-2
+#23 7.774   libsasl2-modules-db libssh2-1 libxtables12
+#23 7.775 The following packages will be upgraded:
+#23 7.779   libcap2
+#23 7.948 1 upgraded, 18 newly installed, 0 to remove and 52 not upgraded.
+#23 7.948 Need to get 3250 kB of archives.
+#23 7.948 After this operation, 9487 kB of additional disk space will be used.
+#23 7.948 Get:1 http://deb.debian.org/debian bookworm/main amd64 libcap2 amd64 1:2.66-4+deb12u3+b1 [27.7 kB]
+#23 8.005 Get:2 http://deb.debian.org/debian bookworm/main amd64 libelf1 amd64 0.188-2.1 [174 kB]
+#23 8.091 Get:3 http://deb.debian.org/debian bookworm/main amd64 libbpf1 amd64 1:1.1.2-0+deb12u1 [145 kB]
+#23 8.136 Get:4 http://deb.debian.org/debian bookworm/main amd64 libbsd0 amd64 0.11.7-2 [117 kB]
+#23 8.162 Get:5 http://deb.debian.org/debian bookworm/main amd64 libmnl0 amd64 1.0.4-3 [12.5 kB]
+#23 8.166 Get:6 http://deb.debian.org/debian bookworm/main amd64 libxtables12 amd64 1.8.9-2 [30.8 kB]
+#23 8.172 Get:7 http://deb.debian.org/debian bookworm/main amd64 libcap2-bin amd64 1:2.66-4+deb12u3+b1 [35.2 kB]
+#23 8.232 Get:8 http://deb.debian.org/debian bookworm/main amd64 iproute2 amd64 6.1.0-3 [1046 kB]
+#23 8.300 Get:9 http://deb.debian.org/debian bookworm/main amd64 iputils-ping amd64 3:20221126-1+deb12u1 [47.2 kB]
+#23 8.309 Get:10 http://deb.debian.org/debian-security bookworm-security/main amd64 libbrotli1 amd64 1.0.9-2+deb12u1 [275 kB]
+#23 8.321 Get:11 http://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-modules-db amd64 2.1.28+dfsg-10+deb12u1 [20.5 kB]
+#23 8.325 Get:12 http://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-2 amd64 2.1.28+dfsg-10+deb12u1 [59.9 kB]
+#23 8.329 Get:13 http://deb.debian.org/debian bookworm/main amd64 libldap-2.5-0 amd64 2.5.13+dfsg-5 [183 kB]
+#23 8.337 Get:14 http://deb.debian.org/debian bookworm/main amd64 libnghttp2-14 amd64 1.52.0-1+deb12u3 [72.4 kB]
+#23 8.347 Get:15 http://deb.debian.org/debian bookworm/main amd64 libpsl5 amd64 0.21.2-1 [58.7 kB]
+#23 8.350 Get:16 http://deb.debian.org/debian bookworm/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-2+b2 [60.8 kB]
+#23 8.357 Get:17 http://deb.debian.org/debian-security bookworm-security/main amd64 libssh2-1 amd64 1.10.0-3+deb12u1 [176 kB]
+#23 8.363 Get:18 http://deb.debian.org/debian bookworm/main amd64 libcurl4 amd64 7.88.1-10+deb12u15 [392 kB]
+#23 8.374 Get:19 http://deb.debian.org/debian bookworm/main amd64 curl amd64 7.88.1-10+deb12u15 [316 kB]
+#23 ...
+
+#26 [collector 2/5] RUN apt-get update  && apt-get install -y --no-install-recommends iproute2  && rm -rf /var/lib/apt/lists/*
+#26 8.271 Get:6 http://deb.debian.org/debian bookworm/main amd64 libxtables12 amd64 1.8.9-2 [30.8 kB]
+#26 8.275 Get:7 http://deb.debian.org/debian bookworm/main amd64 libcap2-bin amd64 1:2.66-4+deb12u3+b1 [35.2 kB]
+#26 8.331 Get:8 http://deb.debian.org/debian bookworm/main amd64 iproute2 amd64 6.1.0-3 [1046 kB]
+#26 8.816 debconf: delaying package configuration, since apt-utils is not installed
+#26 8.882 Fetched 1588 kB in 1s (2984 kB/s)
+#26 9.002 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6686 files and directories currently installed.)
+#26 9.135 Preparing to unpack .../libcap2_1%3a2.66-4+deb12u3+b1_amd64.deb ...
+#26 9.204 Unpacking libcap2:amd64 (1:2.66-4+deb12u3+b1) over (1:2.66-4) ...
+#26 9.392 Setting up libcap2:amd64 (1:2.66-4+deb12u3+b1) ...
+#26 9.539 Selecting previously unselected package libelf1:amd64.
+#26 9.539 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6687 files and directories currently installed.)
+#26 9.548 Preparing to unpack .../0-libelf1_0.188-2.1_amd64.deb ...
+#26 9.562 Unpacking libelf1:amd64 (0.188-2.1) ...
+#26 9.721 Selecting previously unselected package libbpf1:amd64.
+#26 9.721 Preparing to unpack .../1-libbpf1_1%3a1.1.2-0+deb12u1_amd64.deb ...
+#26 9.739 Unpacking libbpf1:amd64 (1:1.1.2-0+deb12u1) ...
+#26 9.906 Selecting previously unselected package libbsd0:amd64.
+#26 9.909 Preparing to unpack .../2-libbsd0_0.11.7-2_amd64.deb ...
+#26 9.923 Unpacking libbsd0:amd64 (0.11.7-2) ...
+#26 10.09 Selecting previously unselected package libmnl0:amd64.
+#26 10.09 Preparing to unpack .../3-libmnl0_1.0.4-3_amd64.deb ...
+#26 10.11 Unpacking libmnl0:amd64 (1.0.4-3) ...
+#26 10.27 Selecting previously unselected package libxtables12:amd64.
+#26 10.27 Preparing to unpack .../4-libxtables12_1.8.9-2_amd64.deb ...
+#26 10.29 Unpacking libxtables12:amd64 (1.8.9-2) ...
+#26 10.40 Selecting previously unselected package libcap2-bin.
+#26 10.40 Preparing to unpack .../5-libcap2-bin_1%3a2.66-4+deb12u3+b1_amd64.deb ...
+#26 10.42 Unpacking libcap2-bin (1:2.66-4+deb12u3+b1) ...
+#26 10.59 Selecting previously unselected package iproute2.
+#26 10.59 Preparing to unpack .../6-iproute2_6.1.0-3_amd64.deb ...
+#26 10.60 Unpacking iproute2 (6.1.0-3) ...
+#26 10.87 Setting up libcap2-bin (1:2.66-4+deb12u3+b1) ...
+#26 10.92 Setting up libmnl0:amd64 (1.0.4-3) ...
+#26 10.95 Setting up libxtables12:amd64 (1.8.9-2) ...
+#26 10.98 Setting up libbsd0:amd64 (0.11.7-2) ...
+#26 11.03 Setting up libelf1:amd64 (0.188-2.1) ...
+#26 11.08 Setting up libbpf1:amd64 (1:1.1.2-0+deb12u1) ...
+#26 11.13 Setting up iproute2 (6.1.0-3) ...
+#26 11.58 debconf: unable to initialize frontend: Dialog
+#26 11.58 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#26 11.58 debconf: falling back to frontend: Readline
+#26 11.58 debconf: unable to initialize frontend: Readline
+#26 11.58 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#26 11.58 debconf: falling back to frontend: Teletype
+#26 11.71 Processing triggers for libc-bin (2.36-9+deb12u9) ...
+#26 DONE 12.3s
+
+#23 [sensor1 2/5] RUN apt-get update  && apt-get install -y --no-install-recommends curl iproute2 iputils-ping  && rm -rf /var/lib/apt/lists/*
+#23 8.808 debconf: delaying package configuration, since apt-utils is not installed
+#23 8.877 Fetched 3250 kB in 1s (5484 kB/s)
+#23 8.990 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6686 files and directories currently installed.)
+#23 9.132 Preparing to unpack .../libcap2_1%3a2.66-4+deb12u3+b1_amd64.deb ...
+#23 9.197 Unpacking libcap2:amd64 (1:2.66-4+deb12u3+b1) over (1:2.66-4) ...
+#23 9.372 Setting up libcap2:amd64 (1:2.66-4+deb12u3+b1) ...
+#23 9.511 Selecting previously unselected package libelf1:amd64.
+#23 9.513 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6687 files and directories currently installed.)
+#23 9.522 Preparing to unpack .../00-libelf1_0.188-2.1_amd64.deb ...
+#23 9.535 Unpacking libelf1:amd64 (0.188-2.1) ...
+#23 9.695 Selecting previously unselected package libbpf1:amd64.
+#23 9.698 Preparing to unpack .../01-libbpf1_1%3a1.1.2-0+deb12u1_amd64.deb ...
+#23 9.720 Unpacking libbpf1:amd64 (1:1.1.2-0+deb12u1) ...
+#23 9.855 Selecting previously unselected package libbsd0:amd64.
+#23 9.858 Preparing to unpack .../02-libbsd0_0.11.7-2_amd64.deb ...
+#23 9.877 Unpacking libbsd0:amd64 (0.11.7-2) ...
+#23 10.02 Selecting previously unselected package libmnl0:amd64.
+#23 10.03 Preparing to unpack .../03-libmnl0_1.0.4-3_amd64.deb ...
+#23 10.04 Unpacking libmnl0:amd64 (1.0.4-3) ...
+#23 10.18 Selecting previously unselected package libxtables12:amd64.
+#23 10.18 Preparing to unpack .../04-libxtables12_1.8.9-2_amd64.deb ...
+#23 10.21 Unpacking libxtables12:amd64 (1.8.9-2) ...
+#23 10.33 Selecting previously unselected package libcap2-bin.
+#23 10.33 Preparing to unpack .../05-libcap2-bin_1%3a2.66-4+deb12u3+b1_amd64.deb ...
+#23 10.35 Unpacking libcap2-bin (1:2.66-4+deb12u3+b1) ...
+#23 10.50 Selecting previously unselected package iproute2.
+#23 10.50 Preparing to unpack .../06-iproute2_6.1.0-3_amd64.deb ...
+#23 10.52 Unpacking iproute2 (6.1.0-3) ...
+#23 10.74 Selecting previously unselected package iputils-ping.
+#23 10.74 Preparing to unpack .../07-iputils-ping_3%3a20221126-1+deb12u1_amd64.deb ...
+#23 10.75 Unpacking iputils-ping (3:20221126-1+deb12u1) ...
+#23 10.90 Selecting previously unselected package libbrotli1:amd64.
+#23 10.91 Preparing to unpack .../08-libbrotli1_1.0.9-2+deb12u1_amd64.deb ...
+#23 10.92 Unpacking libbrotli1:amd64 (1.0.9-2+deb12u1) ...
+#23 11.07 Selecting previously unselected package libsasl2-modules-db:amd64.
+#23 11.08 Preparing to unpack .../09-libsasl2-modules-db_2.1.28+dfsg-10+deb12u1_amd64.deb ...
+#23 11.09 Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#23 11.22 Selecting previously unselected package libsasl2-2:amd64.
+#23 11.23 Preparing to unpack .../10-libsasl2-2_2.1.28+dfsg-10+deb12u1_amd64.deb ...
+#23 11.24 Unpacking libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#23 11.40 Selecting previously unselected package libldap-2.5-0:amd64.
+#23 11.40 Preparing to unpack .../11-libldap-2.5-0_2.5.13+dfsg-5_amd64.deb ...
+#23 11.40 Unpacking libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+#23 11.52 Selecting previously unselected package libnghttp2-14:amd64.
+#23 11.52 Preparing to unpack .../12-libnghttp2-14_1.52.0-1+deb12u3_amd64.deb ...
+#23 11.53 Unpacking libnghttp2-14:amd64 (1.52.0-1+deb12u3) ...
+#23 11.69 Selecting previously unselected package libpsl5:amd64.
+#23 11.69 Preparing to unpack .../13-libpsl5_0.21.2-1_amd64.deb ...
+#23 11.70 Unpacking libpsl5:amd64 (0.21.2-1) ...
+#23 11.85 Selecting previously unselected package librtmp1:amd64.
+#23 11.86 Preparing to unpack .../14-librtmp1_2.4+20151223.gitfa8646d.1-2+b2_amd64.deb ...
+#23 11.87 Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#23 12.02 Selecting previously unselected package libssh2-1:amd64.
+#23 12.03 Preparing to unpack .../15-libssh2-1_1.10.0-3+deb12u1_amd64.deb ...
+#23 12.04 Unpacking libssh2-1:amd64 (1.10.0-3+deb12u1) ...
+#23 12.38 Selecting previously unselected package libcurl4:amd64.
+#23 12.39 Preparing to unpack .../16-libcurl4_7.88.1-10+deb12u15_amd64.deb ...
+#23 12.40 Unpacking libcurl4:amd64 (7.88.1-10+deb12u15) ...
+#23 12.57 Selecting previously unselected package curl.
+#23 12.58 Preparing to unpack .../17-curl_7.88.1-10+deb12u15_amd64.deb ...
+#23 12.59 Unpacking curl (7.88.1-10+deb12u15) ...
+#23 12.74 Setting up libpsl5:amd64 (0.21.2-1) ...
+#23 12.77 Setting up libbrotli1:amd64 (1.0.9-2+deb12u1) ...
+#23 12.81 Setting up libnghttp2-14:amd64 (1.52.0-1+deb12u3) ...
+#23 12.86 Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#23 12.91 Setting up libcap2-bin (1:2.66-4+deb12u3+b1) ...
+#23 12.94 Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#23 12.98 Setting up libmnl0:amd64 (1.0.4-3) ...
+#23 13.01 Setting up libxtables12:amd64 (1.8.9-2) ...
+#23 13.04 Setting up libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#23 13.07 Setting up libssh2-1:amd64 (1.10.0-3+deb12u1) ...
+#23 13.11 Setting up libbsd0:amd64 (0.11.7-2) ...
+#23 13.14 Setting up libelf1:amd64 (0.188-2.1) ...
+#23 13.19 Setting up iputils-ping (3:20221126-1+deb12u1) ...
+#23 13.27 Setting up libbpf1:amd64 (1:1.1.2-0+deb12u1) ...
+#23 13.29 Setting up iproute2 (6.1.0-3) ...
+#23 13.58 debconf: unable to initialize frontend: Dialog
+#23 13.58 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#23 13.58 debconf: falling back to frontend: Readline
+#23 13.58 debconf: unable to initialize frontend: Readline
+#23 13.59 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#23 13.59 debconf: falling back to frontend: Teletype
+#23 13.69 Setting up libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+#23 13.73 Setting up libcurl4:amd64 (7.88.1-10+deb12u15) ...
+#23 13.78 Setting up curl (7.88.1-10+deb12u15) ...
+#23 13.82 Processing triggers for libc-bin (2.36-9+deb12u9) ...
+#23 DONE 14.0s
+
+#27 [collector 3/5] RUN pip install --no-cache-dir paho-mqtt==2.1.0
+#27 4.119 Collecting paho-mqtt==2.1.0
+#27 4.367   Downloading paho_mqtt-2.1.0-py3-none-any.whl.metadata (23 kB)
+#27 4.533 Downloading paho_mqtt-2.1.0-py3-none-any.whl (67 kB)
+#27 4.730 Installing collected packages: paho-mqtt
+#27 4.819 Successfully installed paho-mqtt-2.1.0
+#27 4.820 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#27 ...
+
+#28 [sensor1 3/5] RUN pip install --no-cache-dir paho-mqtt==2.1.0
+#28 2.806 Collecting paho-mqtt==2.1.0
+#28 3.078   Downloading paho_mqtt-2.1.0-py3-none-any.whl.metadata (23 kB)
+#28 3.194 Downloading paho_mqtt-2.1.0-py3-none-any.whl (67 kB)
+#28 3.343 Installing collected packages: paho-mqtt
+#28 3.429 Successfully installed paho-mqtt-2.1.0
+#28 3.431 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#28 3.792 
+#28 3.792 [notice] A new release of pip is available: 24.2 -> 26.3.1
+#28 3.792 [notice] To update, run: pip install --upgrade pip
+#28 DONE 4.1s
+
+#29 [sensor1 4/5] WORKDIR /app
+#29 DONE 0.1s
+
+#27 [collector 3/5] RUN pip install --no-cache-dir paho-mqtt==2.1.0
+#27 ...
+
+#30 [sensor1 5/5] COPY sensor.py .
+#30 DONE 0.1s
+
+#31 [sensor1] exporting to image
+#31 exporting layers
+#31 ...
+
+#27 [collector 3/5] RUN pip install --no-cache-dir paho-mqtt==2.1.0
+#27 6.338 
+#27 6.338 [notice] A new release of pip is available: 24.2 -> 26.3.1
+#27 6.338 [notice] To update, run: pip install --upgrade pip
+#27 DONE 6.7s
+
+#32 [collector 4/5] WORKDIR /app
+#32 DONE 0.2s
+
+#31 [sensor1] exporting to image
+#31 ...
+
+#33 [collector 5/5] COPY collector.py .
+#33 DONE 0.1s
+
+#34 [collector] exporting to image
+#34 exporting layers 1.3s done
+#34 exporting manifest sha256:3409f91a13dc83c6934f6cdca1305c54b9e11f9fb16306209d7f31ddd43fae89 0.1s done
+#34 exporting config sha256:d26ffa8b7a88659c2c7882bb84817c9ee8226c9679b204f98e10ea190ae0bfe3 0.0s done
+#34 exporting attestation manifest sha256:1a5fdc84edef553d18e3b8a0a0193e44865ddc75105dfe96fda6b00311fb2c2c
+#34 exporting attestation manifest sha256:1a5fdc84edef553d18e3b8a0a0193e44865ddc75105dfe96fda6b00311fb2c2c 0.1s done
+#34 exporting manifest list sha256:411e9a5d954d0e46c7e91ed619c41f4779a34498c3df54224fd91a2fe55aae63 0.0s done
+#34 naming to docker.io/library/kampus-collector:1.0
+#34 naming to docker.io/library/kampus-collector:1.0 0.0s done
+#34 unpacking to docker.io/library/kampus-collector:1.0
+#34 ...
+
+#31 [sensor1] exporting to image
+#31 exporting layers 1.5s done
+#31 exporting manifest sha256:7a8011b43e48b856ea59cbfc65bfe574efe6c280e3320789cdc8b4c47c47d65b 0.1s done
+#31 exporting config sha256:52e452617b504442304e342432a0387098d3f0359ce947eaff70a2bcba87ba01 0.1s done
+#31 exporting attestation manifest sha256:a8845fb3ca72409dba7c8459d473ef4ff6b271592c7b8b17e856b7881c5a05ca 0.1s done
+#31 exporting manifest list sha256:cc95fbea1319a9fce08fc5192f6cef2fd3eaf138925cd79ecb652e9291c73127 0.1s done
+#31 naming to docker.io/library/kampus-sensor:1.0 0.0s done
+#31 unpacking to docker.io/library/kampus-sensor:1.0 0.8s done
+#31 DONE 2.8s
+
+#34 [collector] exporting to image
+#34 ...
+
+#35 [sensor1] resolving provenance for metadata file
+#35 DONE 0.0s
+
+#34 [collector] exporting to image
+#34 unpacking to docker.io/library/kampus-collector:1.0 0.8s done
+#34 DONE 2.5s
+
+#36 [collector] resolving provenance for metadata file
+#36 DONE 0.0s
+ Image kampus-collector:1.0 Built 
+ Image kampus-sensor:1.0 Built 
  Image kampus-app:1.0 Built 
  Image kampus-client:1.0 Built 
  Network kampus-g01_backend Creating 
+ Network kampus-g01_devices Creating 
  Network kampus-g01_users Creating 
- Volume kampus-g01_caddy_config Creating 
  Volume kampus-g01_caddy_data Creating 
- Volume kampus-g01_caddy_config Created 
+ Volume kampus-g01_caddy_config Creating 
  Volume kampus-g01_caddy_data Created 
+ Volume kampus-g01_caddy_config Created 
+ Network kampus-g01_devices Created 
  Network kampus-g01_users Created 
  Container kampus-g01-client1-1 Creating 
  Container kampus-g01-client2-1 Creating 
  Network kampus-g01_backend Created 
  Container kampus-g01-app2-1 Creating 
  Container kampus-g01-app1-1 Creating 
- Container kampus-g01-client2-1 Created 
- Container kampus-g01-client1-1 Created 
+ Container kampus-g01-broker-1 Creating 
  Container kampus-g01-app2-1 Created 
  Container kampus-g01-app1-1 Created 
  Container kampus-g01-proxy-1 Creating 
+ Container kampus-g01-client2-1 Created 
+ Container kampus-g01-client1-1 Created 
+ Container kampus-g01-broker-1 Created 
+ Container kampus-g01-collector-1 Creating 
+ Container kampus-g01-collector-1 Created 
+ Container kampus-g01-sensor2-1 Creating 
+ Container kampus-g01-sensor1-1 Creating 
  Container kampus-g01-proxy-1 Created 
+ Container kampus-g01-sensor2-1 Created 
+ Container kampus-g01-sensor1-1 Created 
  Container kampus-g01-app1-1 Starting 
- Container kampus-g01-client2-1 Starting 
  Container kampus-g01-app2-1 Starting 
+ Container kampus-g01-broker-1 Starting 
  Container kampus-g01-client1-1 Starting 
+ Container kampus-g01-client2-1 Starting 
  Container kampus-g01-app1-1 Started 
  Container kampus-g01-app1-1 Waiting 
- Container kampus-g01-client2-1 Started 
  Container kampus-g01-app2-1 Started 
  Container kampus-g01-app2-1 Waiting 
+ Container kampus-g01-broker-1 Started 
+ Container kampus-g01-broker-1 Waiting 
  Container kampus-g01-client1-1 Started 
+ Container kampus-g01-client2-1 Started 
+ Container kampus-g01-broker-1 Healthy 
+ Container kampus-g01-collector-1 Starting 
+ Container kampus-g01-collector-1 Started 
+ Container kampus-g01-collector-1 Waiting 
  Container kampus-g01-app1-1 Healthy 
  Container kampus-g01-app2-1 Healthy 
  Container kampus-g01-proxy-1 Starting 
+ Container kampus-g01-collector-1 Healthy 
+ Container kampus-g01-sensor2-1 Starting 
+ Container kampus-g01-sensor1-1 Starting 
  Container kampus-g01-proxy-1 Started 
+ Container kampus-g01-sensor2-1 Started 
+ Container kampus-g01-sensor1-1 Started 
 === 3/4 Servis sağlık durumları bekleniyor ===
 === 4/4 Çalışan servisler ===
-NAME                   IMAGE                                                                                 COMMAND                  SERVICE   CREATED         STATUS                   PORTS
-kampus-g01-app1-1      kampus-app:1.0                                                                        "python app.py"          app1      8 seconds ago   Up 7 seconds (healthy)   8080/tcp
-kampus-g01-app2-1      kampus-app:1.0                                                                        "python app.py"          app2      8 seconds ago   Up 6 seconds (healthy)   8080/tcp
-kampus-g01-client1-1   kampus-client:1.0                                                                     "sleep infinity"         client1   8 seconds ago   Up 6 seconds             
-kampus-g01-client2-1   kampus-client:1.0                                                                     "sleep infinity"         client2   8 seconds ago   Up 7 seconds             
-kampus-g01-proxy-1     caddy:2.8.4@sha256:226d1f059b75399fe19182893c7184591c07b97afc8dfcf44eeb80c9a77a530f   "caddy run --config …"   proxy     7 seconds ago   Up Less than a second    80/tcp, 443/tcp, 2019/tcp, 443/udp
+NAME                     IMAGE                                                                                              COMMAND                  SERVICE     CREATED          STATUS                   PORTS
+kampus-g01-app1-1        kampus-app:1.0                                                                                     "python app.py"          app1        11 seconds ago   Up 9 seconds (healthy)   8080/tcp
+kampus-g01-app2-1        kampus-app:1.0                                                                                     "python app.py"          app2        11 seconds ago   Up 8 seconds (healthy)   8080/tcp
+kampus-g01-broker-1      eclipse-mosquitto:2.0.22@sha256:81a6193ae693942a3231cd3ac52875b02b7e3a19da671b2fb4b55cc874c5b279   "/docker-entrypoint.…"   broker      11 seconds ago   Up 8 seconds (healthy)   1883/tcp
+kampus-g01-client1-1     kampus-client:1.0                                                                                  "sleep infinity"         client1     11 seconds ago   Up 7 seconds             
+kampus-g01-client2-1     kampus-client:1.0                                                                                  "sleep infinity"         client2     11 seconds ago   Up 7 seconds             
+kampus-g01-collector-1   kampus-collector:1.0                                                                               "python collector.py"    collector   10 seconds ago   Up 5 seconds (healthy)   
+kampus-g01-proxy-1       caddy:2.8.4@sha256:226d1f059b75399fe19182893c7184591c07b97afc8dfcf44eeb80c9a77a530f                "caddy run --config …"   proxy       10 seconds ago   Up 2 seconds             80/tcp, 443/tcp, 2019/tcp, 443/udp
+kampus-g01-sensor1-1     kampus-sensor:1.0                                                                                  "python sensor.py"       sensor1     10 seconds ago   Up 1 second              
+kampus-g01-sensor2-1     kampus-sensor:1.0                                                                                  "python sensor.py"       sensor2     10 seconds ago   Up 1 second              
 
 Sonraki adım (ilk kurulum veya clean sonrası): Caddy kök sertifikasını dışa aktar:
   ./scripts/security/export_root_ca.sh
@@ -135,12 +525,13 @@ Sonraki adım (ilk kurulum veya clean sonrası): Caddy kök sertifikasını dı�
 --- root.crt bilgisi ---
 subject=CN = Caddy Local Authority - 2026 ECC Root
 issuer=CN = Caddy Local Authority - 2026 ECC Root
-notBefore=Dec 24 21:54:21 2026 GMT
-notAfter=Nov  1 21:54:21 2036 GMT
-sha256 Fingerprint=78:90:0B:AB:D3:CF:75:7C:3F:AB:71:5F:41:1E:71:B0:8F:56:0E:64:17:EB:73:0B:84:3E:1A:55:F3:D3:FB:15
+notBefore=Dec 25 18:59:46 2026 GMT
+notAfter=Nov  2 18:59:46 2036 GMT
+sha256 Fingerprint=39:66:FA:CA:C7:6A:B0:50:1A:4D:46:FE:A7:AA:89:53:B1:03:A5:51:D9:C5:CB:60:93:78:7A:71:B7:47:F4:F0
 Tamam: config/certs yalnız şunları içeriyor:
-total 4
--rw-r--r-- 1 onur onur 631 Dec 24 21:54 root.crt
+total 8
+-rw-r--r-- 1 onur onur 587 Dec 25 18:59 mqtt-ca.crt
+-rw-r--r-- 1 onur onur 627 Dec 25 18:59 root.crt
 
 === HTTPS /health doğrulama ===
 HTTP/1.1 200 OK
@@ -148,7 +539,7 @@ Alt-Svc: h3=":443"; ma=2592000
 Cache-Control: no-store
 Content-Length: 39
 Content-Type: application/json
-Date: Thu, 24 Dec 2026 21:54:24 GMT
+Date: Fri, 25 Dec 2026 18:59:50 GMT
 Server: Caddy
 Server: CampusApp/1.0 Python/3.12.7
 X-Instance-Id: app2

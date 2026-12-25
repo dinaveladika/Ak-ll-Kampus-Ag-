@@ -1,8 +1,8 @@
 [
     {
         "Name": "kampus-g01_users",
-        "Id": "1e96ebde90e53ad8315376694c820dd938ecd9e79f7343eae2e03efd94b72a65",
-        "Created": "2026-12-24T21:54:13.696719447Z",
+        "Id": "f4fbc22dd68e26f7f5176bbc44231a4beb9b325e450211ca16632b12b82e4816",
+        "Created": "2026-12-25T18:59:36.299340195Z",
         "Scope": "local",
         "Driver": "bridge",
         "EnableIPv4": true,
@@ -32,25 +32,25 @@
             "com.docker.compose.version": "5.8.1"
         },
         "Containers": {
-            "0af63d04278a98528deb7cffc7feb25c58cd3e0141420c524af1097cb01e09d5": {
-                "Name": "kampus-g01-client2-1",
-                "EndpointID": "0cc7c719f1cee45735449dc0a992caefc0f65e181fcc14d83a8522ecbad74cb1",
-                "MacAddress": "ea:25:bb:74:29:8e",
-                "IPv4Address": "10.77.10.12/24",
+            "d15604ceb894499edc9086dcb7ae6a1166fd14ba053b13e51233c062345498dc": {
+                "Name": "kampus-g01-client1-1",
+                "EndpointID": "332a2c5424b97f86ffb8cdf2297d552865213f4cb6a8e3e2e6a53e260785ae6f",
+                "MacAddress": "4a:1e:5e:e2:c0:1f",
+                "IPv4Address": "10.77.10.11/24",
                 "IPv6Address": ""
             },
-            "11d2d20451f2337831960b409b549bc80f7c490223e02f1b2e2ff80072da0ae0": {
+            "dd40b15d78974f16495dbaf1c1c90487b483488ae9cb9a4ec349784105743d3a": {
                 "Name": "kampus-g01-proxy-1",
-                "EndpointID": "d6cca568013fdc967ef1f9ca4ce6b6592534f5857e05b856cf62bc390ca3ac72",
-                "MacAddress": "5e:d4:f2:cb:4e:ee",
+                "EndpointID": "e98a84c79330f9223640fc51ccfec1c9dab0cbf0aa90fce1206a8614afdc9bb5",
+                "MacAddress": "92:66:88:09:b6:98",
                 "IPv4Address": "10.77.10.10/24",
                 "IPv6Address": ""
             },
-            "df5f36c91e5e04e448dea37a0a0375d866dcc4f79f491002ac3e36bc7806fbad": {
-                "Name": "kampus-g01-client1-1",
-                "EndpointID": "b7ac71c96a1fc30816319f8183f86ee90fc23f51a8adb7ff7a1c713c8d139a3f",
-                "MacAddress": "5a:0d:fa:04:70:a7",
-                "IPv4Address": "10.77.10.11/24",
+            "fe1bae76c6f573cef078a49bbc0fc06f2d5485f055fb0cd04ddfd2d4973e3ae9": {
+                "Name": "kampus-g01-client2-1",
+                "EndpointID": "dac2b2dae9fd0a3cd31331565706c16911e1b9fe08be2cd30971176cb06c8c8a",
+                "MacAddress": "16:54:68:34:cc:3b",
+                "IPv4Address": "10.77.10.12/24",
                 "IPv6Address": ""
             }
         },
@@ -67,15 +67,15 @@
     },
     {
         "Name": "kampus-g01_devices",
-        "Id": "5f2526da5f11f3810c2cf5ddb28cdc40115796e5f9f103dc7ac597aa969abb41",
-        "Created": "2026-12-24T21:54:50.960939265Z",
+        "Id": "244dc92d1e7fd09e9f58763ca0e37cbd26b8c423ec5caa08d359fb12adb286b1",
+        "Created": "2026-12-25T18:59:36.299005242Z",
         "Scope": "local",
         "Driver": "bridge",
         "EnableIPv4": true,
         "EnableIPv6": false,
         "IPAM": {
             "Driver": "default",
-            "Options": {},
+            "Options": null,
             "Config": [
                 {
                     "Subnet": "10.77.20.0/24",
@@ -91,14 +91,41 @@
         },
         "ConfigOnly": false,
         "Options": {},
-        "Labels": {},
-        "Containers": {},
+        "Labels": {
+            "com.docker.compose.config-hash": "f941c9704c035d6d410edef597569900e4e5a727287db2d73a2d73d10d33d708",
+            "com.docker.compose.network": "devices",
+            "com.docker.compose.project": "kampus-g01",
+            "com.docker.compose.version": "5.8.1"
+        },
+        "Containers": {
+            "3b72d0594992e41953d2500919a122c288d552c35bdb4fbf810b9c019e9e86b0": {
+                "Name": "kampus-g01-broker-1",
+                "EndpointID": "f3c82958d238125fe3cb3ddbbbe7e3e5e5e823c2d3744ee3e3a74128f14d773e",
+                "MacAddress": "d6:d0:05:02:99:66",
+                "IPv4Address": "10.77.20.10/24",
+                "IPv6Address": ""
+            },
+            "a47153a59c8e371ccbb43b3d56ae60679c3778b26b6e1fc72f428b124564d8f3": {
+                "Name": "kampus-g01-sensor1-1",
+                "EndpointID": "e391417dfc59d751e53b7d6a69e5066b4fa435204bbd003a09ad6f9caa8aa64d",
+                "MacAddress": "5e:94:32:b6:cc:be",
+                "IPv4Address": "10.77.20.11/24",
+                "IPv6Address": ""
+            },
+            "f70405af0cc1a2d224b86de24f218ba8e81df0cbada85e9942752d3862ab334b": {
+                "Name": "kampus-g01-sensor2-1",
+                "EndpointID": "f697879215a334e0180767dd412bd33bdb3aef2a6988a3830175baf2e014af8e",
+                "MacAddress": "92:76:71:a2:4a:b0",
+                "IPv4Address": "10.77.20.12/24",
+                "IPv6Address": ""
+            }
+        },
         "Status": {
             "IPAM": {
                 "Subnets": {
                     "10.77.20.0/24": {
-                        "IPsInUse": 3,
-                        "DynamicIPsAvailable": 253
+                        "IPsInUse": 6,
+                        "DynamicIPsAvailable": 250
                     }
                 }
             }
@@ -106,8 +133,8 @@
     },
     {
         "Name": "kampus-g01_backend",
-        "Id": "c233d0fbf79fe80e42d6b4ed762a9720f82b79b192ee6a5628968de330af04de",
-        "Created": "2026-12-24T21:54:13.697608432Z",
+        "Id": "975ee468bc64570f12481217e786656ecb4d97a93a1363a12992401fd74e4a12",
+        "Created": "2026-12-25T18:59:36.302302656Z",
         "Scope": "local",
         "Driver": "bridge",
         "EnableIPv4": true,
@@ -137,25 +164,39 @@
             "com.docker.compose.version": "5.8.1"
         },
         "Containers": {
-            "061d9f00e12a8e2910e5edba0087873e5e0dea6611a452ff3846b161bf1e9209": {
+            "3b72d0594992e41953d2500919a122c288d552c35bdb4fbf810b9c019e9e86b0": {
+                "Name": "kampus-g01-broker-1",
+                "EndpointID": "fba137a0870c1ddedb222cadab35b412d82ca4d04ddedb0a02ed01c10c527e27",
+                "MacAddress": "56:99:9b:76:2e:f1",
+                "IPv4Address": "10.77.30.20/24",
+                "IPv6Address": ""
+            },
+            "5089a0a87d23cacb7b9c4299bef758de6899975feba19c833b9df93e802fa517": {
                 "Name": "kampus-g01-app1-1",
-                "EndpointID": "97d3419d02392a85be2f0a65cc73095117adca1b23351ae775725d8a4b3563b7",
-                "MacAddress": "0e:0b:ac:59:90:f0",
+                "EndpointID": "5e33364f0906ae32283d98d4e2c19d4550b4e0623a940545c8ec949ef72cd184",
+                "MacAddress": "96:db:2b:b1:93:10",
                 "IPv4Address": "10.77.30.11/24",
                 "IPv6Address": ""
             },
-            "11d2d20451f2337831960b409b549bc80f7c490223e02f1b2e2ff80072da0ae0": {
+            "6f75f3af0bdd35e210489a857dbffe2fb636a90e63ddea49c956257fcffddf3a": {
+                "Name": "kampus-g01-app2-1",
+                "EndpointID": "c9ff9c14fc08e53df41efa96d312528817867a87a5cbdb8fc3014ae6ef67057c",
+                "MacAddress": "b2:b7:3c:5d:66:d1",
+                "IPv4Address": "10.77.30.12/24",
+                "IPv6Address": ""
+            },
+            "dd40b15d78974f16495dbaf1c1c90487b483488ae9cb9a4ec349784105743d3a": {
                 "Name": "kampus-g01-proxy-1",
-                "EndpointID": "a93dd311c30cc52b1304ccf542aef2b3993468919623df1fac368edcf79c5e4d",
-                "MacAddress": "52:8d:bc:e7:14:42",
+                "EndpointID": "232ef95ffdd8abe20e46b67b03ba402894f0b3964b947ff028c7b801e1e6c556",
+                "MacAddress": "ae:ee:82:d5:e3:38",
                 "IPv4Address": "10.77.30.10/24",
                 "IPv6Address": ""
             },
-            "6003ee8c7562c6e96dd8ff89f5bd352982bc7c2fbd57d0fb819212305c04164b": {
-                "Name": "kampus-g01-app2-1",
-                "EndpointID": "e7e97ceae371472715732ab4b684992c85435ab092076f7e4f810a96d4cd26aa",
-                "MacAddress": "ce:1e:52:6d:8d:e9",
-                "IPv4Address": "10.77.30.12/24",
+            "df950488d44bd03c7c788ce7b758174375a832df5eeaf831d220ba99a2dee067": {
+                "Name": "kampus-g01-collector-1",
+                "EndpointID": "9610350513f397d650c409a3a47978fbfd68db77747b379437fc857e163f31bf",
+                "MacAddress": "96:92:9f:72:99:c2",
+                "IPv4Address": "10.77.30.30/24",
                 "IPv6Address": ""
             }
         },
@@ -163,8 +204,8 @@
             "IPAM": {
                 "Subnets": {
                     "10.77.30.0/24": {
-                        "IPsInUse": 6,
-                        "DynamicIPsAvailable": 250
+                        "IPsInUse": 8,
+                        "DynamicIPsAvailable": 248
                     }
                 }
             }
