@@ -19,13 +19,15 @@ Bilgisayar Ağları dersi (2026–2027) projesi: tek bir Linux makinesi / Linux 
 | `devices` | `10.77.20.0/24` | `10.77.20.1` | `sensor1` (`.11`), `sensor2` (`.12`), `broker` (`.10`) | bridge |
 | `backend` | `10.77.30.0/24` | `10.77.30.1` | `proxy` (`.10`), `app1` (`.11`), `app2` (`.12`), `broker` (`.20`), `collector` (`.30`) | `internal: true` |
 
+Açık işler (1. kişi): [docs/yapilacaklar.md](docs/yapilacaklar.md)
+
 Topoloji diyagramı: [docs/topoloji.png](docs/topoloji.png) ([SVG kaynak](docs/topoloji.svg))
 
 ## Kurulum ve Çalıştırma (Tek Komut)
 
 ```bash
 cp .env.example .env
-chmod +x scripts/*.sh scripts/security/*.sh
+chmod +x scripts/*.sh scripts/security/*.sh scripts/mqtt/*.sh
 ./scripts/up.sh
 ```
 
@@ -70,6 +72,8 @@ Senaryo, güvenlik tasarımı ve deney kullanımı: [docs/iot-mqtt.md](docs/iot-
 ./scripts/clean.sh --yes     # Onay sormadan tam temizlik
 ```
 
+`clean.sh`, yerel MQTT sertifika ve parolalarını (`secrets/`, `config/certs/mqtt-ca.crt`, `.env`) silmez; sonraki `up.sh` bunları yeniden kullanır. Sertifikaları yenilemek için: `./scripts/security/setup_mqtt.sh --force`
+
 ## Proje Yapısı
 
 ```text
@@ -98,7 +102,7 @@ Senaryo, güvenlik tasarımı ve deney kullanımı: [docs/iot-mqtt.md](docs/iot-
 │   └── analysis/           # (5. kişi PR)
 ├── results/  raw/  figures/
 ├── evidence/ pcap/ logs/ screenshots/
-├── docs/     kararlar.md  topoloji.png  topoloji.svg  iot-mqtt.md  ai-kullanimi.md  hatali-denemeler.md
+├── docs/     kararlar.md  topoloji.png  topoloji.svg  iot-mqtt.md  yapilacaklar.md  ai-kullanimi.md  hatali-denemeler.md
 └── p2/       # 2. kişinin bağımsız ilk yüklemesi
 ```
 

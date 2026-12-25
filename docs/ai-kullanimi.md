@@ -14,3 +14,4 @@ Proje şartnamesi gereği, yapay zekâ desteğiyle üretilen veya düzenlenen he
 | 2026-12-25 | 3. Kişi | `src/sensor/`, `src/collector/` | Sentetik sera sensörleri ve CSV toplayıcı |
 | 2026-12-25 | 3. Kişi | `scripts/security/setup_mqtt.sh`, `mqtt_acl_tests.sh`, `mqtt_probe.py`, `scripts/mqtt/run_sensors.sh` | Sertifika/kullanıcı üretimi, güvenlik testleri ve MQTT koşu betiği |
 | 2026-12-25 | 3. Kişi | `docs/iot-mqtt.md`, `docs/kararlar.md` ve `README.md` içindeki MQTT bölümleri | Senaryo, veri dağılımı ve modül dokümantasyonu |
+| 2026-12-25 | 3. Kişi | `docs/yapilacaklar.md` | MQTT modülü sonrası 1. kişinin yapacakları listesi |
