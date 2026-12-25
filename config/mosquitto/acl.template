@@ -1,0 +1,13 @@
+# Konu tabanlı yetkilendirme (Mosquitto 2.0 "acl_file" yöntemi)
+# setup_mqtt.sh, @...@ alanlarını .env değerleriyle doldurup secrets/mqtt/broker/acl üretir.
+# Burada yazmayan her erişim varsayılan olarak REDDEDİLİR.
+
+user @SENSOR1_USER@
+topic write campus/@GROUP@/sensor1/temperature
+
+user @SENSOR2_USER@
+topic write campus/@GROUP@/sensor2/temperature
+
+user @COLLECTOR_USER@
+topic read campus/@GROUP@/sensor1/temperature
+topic read campus/@GROUP@/sensor2/temperature

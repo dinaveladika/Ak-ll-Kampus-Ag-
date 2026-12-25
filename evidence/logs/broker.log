@@ -1,0 +1,262 @@
+2026-12-25T15:19:25: New connection from 10.77.20.12:35097 on port 8883.
+2026-12-25T15:19:25: New client connected from 10.77.20.12:35097 as sensor2-canli (p5, c1, k60, u'sensor2').
+2026-12-25T15:19:25: No will message specified.
+2026-12-25T15:19:25: Sending CONNACK to sensor2-canli (0, 0)
+2026-12-25T15:19:25: Received PUBLISH from sensor2-canli (d0, q1, r0, m1, 'campus/g01/sensor2/temperature', ... (106 bytes))
+2026-12-25T15:19:25: Sending PUBLISH to collector (d0, q1, r0, m2, 'campus/g01/sensor2/temperature', ... (106 bytes))
+2026-12-25T15:19:25: Sending PUBACK to sensor2-canli (m1, rc0)
+2026-12-25T15:19:25: Received PUBACK from collector (Mid: 2, RC:0)
+2026-12-25T15:19:25: Received PUBLISH from sensor1-canli (d0, q1, r0, m2, 'campus/g01/sensor1/temperature', ... (106 bytes))
+2026-12-25T15:19:25: Sending PUBLISH to collector (d0, q1, r0, m3, 'campus/g01/sensor1/temperature', ... (106 bytes))
+2026-12-25T15:19:25: Sending PUBACK to sensor1-canli (m2, rc0)
+2026-12-25T15:19:25: Received PUBACK from collector (Mid: 3, RC:0)
+2026-12-25T15:19:26: Received PUBLISH from sensor2-canli (d0, q1, r0, m2, 'campus/g01/sensor2/temperature', ... (106 bytes))
+2026-12-25T15:19:26: Sending PUBLISH to collector (d0, q1, r0, m4, 'campus/g01/sensor2/temperature', ... (106 bytes))
+2026-12-25T15:19:26: Sending PUBACK to sensor2-canli (m2, rc0)
+2026-12-25T15:19:26: Received PUBACK from collector (Mid: 4, RC:0)
+2026-12-25T15:19:26: New connection from 10.77.20.11:59503 on port 8883.
+2026-12-25T15:19:26: New client connected from 10.77.20.11:59503 as probe-10-9bd776b4e764 (p5, c1, k60, u'sensor1').
+2026-12-25T15:19:26: No will message specified.
+2026-12-25T15:19:26: Sending CONNACK to probe-10-9bd776b4e764 (0, 0)
+2026-12-25T15:19:26: Received DISCONNECT from probe-10-9bd776b4e764
+2026-12-25T15:19:26: Client probe-10-9bd776b4e764 disconnected.
+2026-12-25T15:19:26: New connection from 10.77.20.11:54873 on port 8883.
+2026-12-25T15:19:26: Sending CONNACK to probe-17-9bd776b4e764 (0, 135)
+2026-12-25T15:19:26: Client probe-17-9bd776b4e764 disconnected, not authorised.
+2026-12-25T15:19:26: Received PUBLISH from sensor1-canli (d0, q1, r0, m3, 'campus/g01/sensor1/temperature', ... (106 bytes))
+2026-12-25T15:19:26: Sending PUBLISH to collector (d0, q1, r0, m5, 'campus/g01/sensor1/temperature', ... (106 bytes))
+2026-12-25T15:19:26: Sending PUBACK to sensor1-canli (m3, rc0)
+2026-12-25T15:19:26: Received PUBACK from collector (Mid: 5, RC:0)
+2026-12-25T15:19:27: Received PUBLISH from sensor2-canli (d0, q1, r0, m3, 'campus/g01/sensor2/temperature', ... (106 bytes))
+2026-12-25T15:19:27: Sending PUBLISH to collector (d0, q1, r0, m6, 'campus/g01/sensor2/temperature', ... (106 bytes))
+2026-12-25T15:19:27: Sending PUBACK to sensor2-canli (m3, rc0)
+2026-12-25T15:19:27: Received PUBACK from collector (Mid: 6, RC:0)
+2026-12-25T15:19:27: New connection from 10.77.20.11:39399 on port 8883.
+2026-12-25T15:19:27: Sending CONNACK to probe-25-9bd776b4e764 (0, 135)
+2026-12-25T15:19:27: Client probe-25-9bd776b4e764 disconnected, not authorised.
+2026-12-25T15:19:27: Received PUBLISH from sensor1-canli (d0, q1, r0, m4, 'campus/g01/sensor1/temperature', ... (105 bytes))
+2026-12-25T15:19:27: Sending PUBLISH to collector (d0, q1, r0, m7, 'campus/g01/sensor1/temperature', ... (105 bytes))
+2026-12-25T15:19:27: Sending PUBACK to sensor1-canli (m4, rc0)
+2026-12-25T15:19:27: Received PUBACK from collector (Mid: 7, RC:0)
+2026-12-25T15:19:27: New connection from 10.77.20.11:52883 on port 8883.
+2026-12-25T15:19:27: New client connected from 10.77.20.11:52883 as probe-32-9bd776b4e764 (p5, c1, k60, u'sensor1').
+2026-12-25T15:19:27: No will message specified.
+2026-12-25T15:19:27: Sending CONNACK to probe-32-9bd776b4e764 (0, 0)
+2026-12-25T15:19:28: Received PUBLISH from probe-32-9bd776b4e764 (d0, q1, r0, m1, 'campus/g01/sensor1/temperature', ... (101 bytes))
+2026-12-25T15:19:28: Sending PUBLISH to collector (d0, q1, r0, m8, 'campus/g01/sensor1/temperature', ... (101 bytes))
+2026-12-25T15:19:28: Sending PUBACK to probe-32-9bd776b4e764 (m1, rc0)
+2026-12-25T15:19:28: Received DISCONNECT from probe-32-9bd776b4e764
+2026-12-25T15:19:28: Client probe-32-9bd776b4e764 disconnected.
+2026-12-25T15:19:28: Received PUBACK from collector (Mid: 8, RC:0)
+2026-12-25T15:19:28: Received PUBLISH from sensor2-canli (d0, q1, r0, m4, 'campus/g01/sensor2/temperature', ... (106 bytes))
+2026-12-25T15:19:28: Sending PUBLISH to collector (d0, q1, r0, m9, 'campus/g01/sensor2/temperature', ... (106 bytes))
+2026-12-25T15:19:28: Sending PUBACK to sensor2-canli (m4, rc0)
+2026-12-25T15:19:28: Received PUBACK from collector (Mid: 9, RC:0)
+2026-12-25T15:19:28: New connection from 10.77.20.11:36793 on port 8883.
+2026-12-25T15:19:28: New client connected from 10.77.20.11:36793 as probe-39-9bd776b4e764 (p5, c1, k60, u'sensor1').
+2026-12-25T15:19:28: No will message specified.
+2026-12-25T15:19:28: Sending CONNACK to probe-39-9bd776b4e764 (0, 0)
+2026-12-25T15:19:28: Denied PUBLISH from probe-39-9bd776b4e764 (d0, q1, r0, m1, 'campus/g01/sensor2/temperature', ... (101 bytes))
+2026-12-25T15:19:28: Sending PUBACK to probe-39-9bd776b4e764 (m1, rc135)
+2026-12-25T15:19:28: Received DISCONNECT from probe-39-9bd776b4e764
+2026-12-25T15:19:28: Client probe-39-9bd776b4e764 disconnected.
+2026-12-25T15:19:28: New connection from 10.77.20.12:37615 on port 8883.
+2026-12-25T15:19:28: New client connected from 10.77.20.12:37615 as probe-9-5986ef82e2b9 (p5, c1, k60, u'sensor2').
+2026-12-25T15:19:28: No will message specified.
+2026-12-25T15:19:28: Sending CONNACK to probe-9-5986ef82e2b9 (0, 0)
+2026-12-25T15:19:28: Received PUBLISH from sensor1-canli (d0, q1, r0, m5, 'campus/g01/sensor1/temperature', ... (105 bytes))
+2026-12-25T15:19:28: Sending PUBLISH to collector (d0, q1, r0, m10, 'campus/g01/sensor1/temperature', ... (105 bytes))
+2026-12-25T15:19:28: Sending PUBACK to sensor1-canli (m5, rc0)
+2026-12-25T15:19:28: Received PUBACK from collector (Mid: 10, RC:0)
+2026-12-25T15:19:28: Denied PUBLISH from probe-9-5986ef82e2b9 (d0, q1, r0, m1, 'campus/g01/sensor1/temperature', ... (101 bytes))
+2026-12-25T15:19:28: Sending PUBACK to probe-9-5986ef82e2b9 (m1, rc135)
+2026-12-25T15:19:28: Received DISCONNECT from probe-9-5986ef82e2b9
+2026-12-25T15:19:28: Client probe-9-5986ef82e2b9 disconnected.
+2026-12-25T15:19:29: Received PUBLISH from sensor2-canli (d0, q1, r0, m5, 'campus/g01/sensor2/temperature', ... (106 bytes))
+2026-12-25T15:19:29: Sending PUBLISH to collector (d0, q1, r0, m11, 'campus/g01/sensor2/temperature', ... (106 bytes))
+2026-12-25T15:19:29: Sending PUBACK to sensor2-canli (m5, rc0)
+2026-12-25T15:19:29: Received PUBACK from collector (Mid: 11, RC:0)
+2026-12-25T15:19:29: New connection from 10.77.30.30:36415 on port 8883.
+2026-12-25T15:19:29: New client connected from 10.77.30.30:36415 as probe-26-1b75c3842e81 (p5, c1, k60, u'collector').
+2026-12-25T15:19:29: No will message specified.
+2026-12-25T15:19:29: Sending CONNACK to probe-26-1b75c3842e81 (0, 0)
+2026-12-25T15:19:29: Denied PUBLISH from probe-26-1b75c3842e81 (d0, q1, r0, m1, 'campus/g01/sensor1/temperature', ... (101 bytes))
+2026-12-25T15:19:29: Sending PUBACK to probe-26-1b75c3842e81 (m1, rc135)
+2026-12-25T15:19:29: Received DISCONNECT from probe-26-1b75c3842e81
+2026-12-25T15:19:29: Client probe-26-1b75c3842e81 disconnected.
+2026-12-25T15:19:29: New connection from 10.77.20.11:39697 on port 8883.
+2026-12-25T15:19:29: New client connected from 10.77.20.11:39697 as probe-46-9bd776b4e764 (p5, c1, k60, u'sensor1').
+2026-12-25T15:19:29: No will message specified.
+2026-12-25T15:19:29: Sending CONNACK to probe-46-9bd776b4e764 (0, 0)
+2026-12-25T15:19:29: Received SUBSCRIBE from probe-46-9bd776b4e764
+2026-12-25T15:19:29: 	campus/g01/sensor2/temperature (QoS 1)
+2026-12-25T15:19:29: Sending SUBACK to probe-46-9bd776b4e764
+2026-12-25T15:19:29: Received PUBLISH from sensor1-canli (d0, q1, r0, m6, 'campus/g01/sensor1/temperature', ... (106 bytes))
+2026-12-25T15:19:29: Sending PUBLISH to collector (d0, q1, r0, m12, 'campus/g01/sensor1/temperature', ... (106 bytes))
+2026-12-25T15:19:29: Sending PUBACK to sensor1-canli (m6, rc0)
+2026-12-25T15:19:29: Received PUBACK from collector (Mid: 12, RC:0)
+2026-12-25T15:19:30: Received PUBLISH from sensor2-canli (d0, q1, r0, m6, 'campus/g01/sensor2/temperature', ... (106 bytes))
+2026-12-25T15:19:30: Sending PUBLISH to collector (d0, q1, r0, m13, 'campus/g01/sensor2/temperature', ... (106 bytes))
+2026-12-25T15:19:30: Sending PUBACK to sensor2-canli (m6, rc0)
+2026-12-25T15:19:30: Received PUBACK from collector (Mid: 13, RC:0)
+2026-12-25T15:19:30: Received PUBLISH from sensor1-canli (d0, q1, r0, m7, 'campus/g01/sensor1/temperature', ... (106 bytes))
+2026-12-25T15:19:30: Sending PUBLISH to collector (d0, q1, r0, m14, 'campus/g01/sensor1/temperature', ... (106 bytes))
+2026-12-25T15:19:30: Sending PUBACK to sensor1-canli (m7, rc0)
+2026-12-25T15:19:30: Received PUBACK from collector (Mid: 14, RC:0)
+2026-12-25T15:19:31: Received PUBLISH from sensor2-canli (d0, q1, r0, m7, 'campus/g01/sensor2/temperature', ... (106 bytes))
+2026-12-25T15:19:31: Sending PUBLISH to collector (d0, q1, r0, m15, 'campus/g01/sensor2/temperature', ... (106 bytes))
+2026-12-25T15:19:31: Sending PUBACK to sensor2-canli (m7, rc0)
+2026-12-25T15:19:31: Received PUBACK from collector (Mid: 15, RC:0)
+2026-12-25T15:19:31: Received PUBLISH from sensor1-canli (d0, q1, r0, m8, 'campus/g01/sensor1/temperature', ... (106 bytes))
+2026-12-25T15:19:31: Sending PUBLISH to collector (d0, q1, r0, m16, 'campus/g01/sensor1/temperature', ... (106 bytes))
+2026-12-25T15:19:31: Sending PUBACK to sensor1-canli (m8, rc0)
+2026-12-25T15:19:31: Received PUBACK from collector (Mid: 16, RC:0)
+2026-12-25T15:19:32: Received PUBLISH from sensor2-canli (d0, q1, r0, m8, 'campus/g01/sensor2/temperature', ... (106 bytes))
+2026-12-25T15:19:32: Sending PUBLISH to collector (d0, q1, r0, m17, 'campus/g01/sensor2/temperature', ... (106 bytes))
+2026-12-25T15:19:32: Sending PUBACK to sensor2-canli (m8, rc0)
+2026-12-25T15:19:32: Received PUBACK from collector (Mid: 17, RC:0)
+2026-12-25T15:19:32: Received PUBLISH from sensor1-canli (d0, q1, r0, m9, 'campus/g01/sensor1/temperature', ... (106 bytes))
+2026-12-25T15:19:32: Sending PUBLISH to collector (d0, q1, r0, m18, 'campus/g01/sensor1/temperature', ... (106 bytes))
+2026-12-25T15:19:32: Sending PUBACK to sensor1-canli (m9, rc0)
+2026-12-25T15:19:32: Received PUBACK from collector (Mid: 18, RC:0)
+2026-12-25T15:19:33: Received PUBLISH from sensor2-canli (d0, q1, r0, m9, 'campus/g01/sensor2/temperature', ... (106 bytes))
+2026-12-25T15:19:33: Sending PUBLISH to collector (d0, q1, r0, m19, 'campus/g01/sensor2/temperature', ... (106 bytes))
+2026-12-25T15:19:33: Sending PUBACK to sensor2-canli (m9, rc0)
+2026-12-25T15:19:33: Received PUBACK from collector (Mid: 19, RC:0)
+2026-12-25T15:19:33: Received DISCONNECT from probe-46-9bd776b4e764
+2026-12-25T15:19:33: Client probe-46-9bd776b4e764 disconnected.
+2026-12-25T15:19:33: Received PUBLISH from sensor1-canli (d0, q1, r0, m10, 'campus/g01/sensor1/temperature', ... (107 bytes))
+2026-12-25T15:19:33: Sending PUBLISH to collector (d0, q1, r0, m20, 'campus/g01/sensor1/temperature', ... (107 bytes))
+2026-12-25T15:19:33: Sending PUBACK to sensor1-canli (m10, rc0)
+2026-12-25T15:19:33: Received PUBACK from collector (Mid: 20, RC:0)
+2026-12-25T15:19:34: Received PUBLISH from sensor2-canli (d0, q1, r0, m10, 'campus/g01/sensor2/temperature', ... (107 bytes))
+2026-12-25T15:19:34: Sending PUBLISH to collector (d0, q1, r0, m21, 'campus/g01/sensor2/temperature', ... (107 bytes))
+2026-12-25T15:19:34: Sending PUBACK to sensor2-canli (m10, rc0)
+2026-12-25T15:19:34: Received PUBACK from collector (Mid: 21, RC:0)
+2026-12-25T15:19:34: New connection from 10.77.30.30:36311 on port 8883.
+2026-12-25T15:19:34: New client connected from 10.77.30.30:36311 as probe-53-1b75c3842e81 (p5, c1, k60, u'collector').
+2026-12-25T15:19:34: No will message specified.
+2026-12-25T15:19:34: Sending CONNACK to probe-53-1b75c3842e81 (0, 0)
+2026-12-25T15:19:34: Received SUBSCRIBE from probe-53-1b75c3842e81
+2026-12-25T15:19:34: 	campus/g01/sensor2/temperature (QoS 1)
+2026-12-25T15:19:34: Sending SUBACK to probe-53-1b75c3842e81
+2026-12-25T15:19:34: Received PUBLISH from sensor1-canli (d0, q1, r0, m11, 'campus/g01/sensor1/temperature', ... (107 bytes))
+2026-12-25T15:19:34: Sending PUBLISH to collector (d0, q1, r0, m22, 'campus/g01/sensor1/temperature', ... (107 bytes))
+2026-12-25T15:19:34: Sending PUBACK to sensor1-canli (m11, rc0)
+2026-12-25T15:19:34: Received PUBACK from collector (Mid: 22, RC:0)
+2026-12-25T15:19:35: Received PUBLISH from sensor2-canli (d0, q1, r0, m11, 'campus/g01/sensor2/temperature', ... (107 bytes))
+2026-12-25T15:19:35: Sending PUBLISH to probe-53-1b75c3842e81 (d0, q1, r0, m1, 'campus/g01/sensor2/temperature', ... (107 bytes))
+2026-12-25T15:19:35: Sending PUBLISH to collector (d0, q1, r0, m23, 'campus/g01/sensor2/temperature', ... (107 bytes))
+2026-12-25T15:19:35: Sending PUBACK to sensor2-canli (m11, rc0)
+2026-12-25T15:19:35: Received PUBACK from probe-53-1b75c3842e81 (Mid: 1, RC:0)
+2026-12-25T15:19:35: Received PUBACK from collector (Mid: 23, RC:0)
+2026-12-25T15:19:35: Received PUBLISH from sensor1-canli (d0, q1, r0, m12, 'campus/g01/sensor1/temperature', ... (107 bytes))
+2026-12-25T15:19:35: Sending PUBLISH to collector (d0, q1, r0, m24, 'campus/g01/sensor1/temperature', ... (107 bytes))
+2026-12-25T15:19:35: Sending PUBACK to sensor1-canli (m12, rc0)
+2026-12-25T15:19:35: Received PUBACK from collector (Mid: 24, RC:0)
+2026-12-25T15:19:36: Received PUBLISH from sensor2-canli (d0, q1, r0, m12, 'campus/g01/sensor2/temperature', ... (107 bytes))
+2026-12-25T15:19:36: Sending PUBLISH to probe-53-1b75c3842e81 (d0, q1, r0, m2, 'campus/g01/sensor2/temperature', ... (107 bytes))
+2026-12-25T15:19:36: Sending PUBLISH to collector (d0, q1, r0, m25, 'campus/g01/sensor2/temperature', ... (107 bytes))
+2026-12-25T15:19:36: Sending PUBACK to sensor2-canli (m12, rc0)
+2026-12-25T15:19:36: Received PUBACK from probe-53-1b75c3842e81 (Mid: 2, RC:0)
+2026-12-25T15:19:36: Received PUBACK from collector (Mid: 25, RC:0)
+2026-12-25T15:19:36: Received PUBLISH from sensor1-canli (d0, q1, r0, m13, 'campus/g01/sensor1/temperature', ... (107 bytes))
+2026-12-25T15:19:36: Sending PUBLISH to collector (d0, q1, r0, m26, 'campus/g01/sensor1/temperature', ... (107 bytes))
+2026-12-25T15:19:36: Sending PUBACK to sensor1-canli (m13, rc0)
+2026-12-25T15:19:36: Received PUBACK from collector (Mid: 26, RC:0)
+2026-12-25T15:19:37: Received PUBLISH from sensor2-canli (d0, q1, r0, m13, 'campus/g01/sensor2/temperature', ... (107 bytes))
+2026-12-25T15:19:37: Sending PUBLISH to probe-53-1b75c3842e81 (d0, q1, r0, m3, 'campus/g01/sensor2/temperature', ... (107 bytes))
+2026-12-25T15:19:37: Sending PUBLISH to collector (d0, q1, r0, m27, 'campus/g01/sensor2/temperature', ... (107 bytes))
+2026-12-25T15:19:37: Sending PUBACK to sensor2-canli (m13, rc0)
+2026-12-25T15:19:37: Received PUBACK from probe-53-1b75c3842e81 (Mid: 3, RC:0)
+2026-12-25T15:19:37: Received PUBACK from collector (Mid: 27, RC:0)
+2026-12-25T15:19:37: Received PUBLISH from sensor1-canli (d0, q1, r0, m14, 'campus/g01/sensor1/temperature', ... (106 bytes))
+2026-12-25T15:19:37: Sending PUBLISH to collector (d0, q1, r0, m28, 'campus/g01/sensor1/temperature', ... (106 bytes))
+2026-12-25T15:19:37: Sending PUBACK to sensor1-canli (m14, rc0)
+2026-12-25T15:19:37: Received PUBACK from collector (Mid: 28, RC:0)
+2026-12-25T15:19:38: Received PUBLISH from sensor2-canli (d0, q1, r0, m14, 'campus/g01/sensor2/temperature', ... (107 bytes))
+2026-12-25T15:19:38: Sending PUBLISH to probe-53-1b75c3842e81 (d0, q1, r0, m4, 'campus/g01/sensor2/temperature', ... (107 bytes))
+2026-12-25T15:19:38: Sending PUBLISH to collector (d0, q1, r0, m29, 'campus/g01/sensor2/temperature', ... (107 bytes))
+2026-12-25T15:19:38: Sending PUBACK to sensor2-canli (m14, rc0)
+2026-12-25T15:19:38: Received PUBACK from probe-53-1b75c3842e81 (Mid: 4, RC:0)
+2026-12-25T15:19:38: Received PUBACK from collector (Mid: 29, RC:0)
+2026-12-25T15:19:38: Received DISCONNECT from probe-53-1b75c3842e81
+2026-12-25T15:19:38: Client probe-53-1b75c3842e81 disconnected.
+2026-12-25T15:19:38: Received PUBLISH from sensor1-canli (d0, q1, r0, m15, 'campus/g01/sensor1/temperature', ... (107 bytes))
+2026-12-25T15:19:38: Sending PUBLISH to collector (d0, q1, r0, m30, 'campus/g01/sensor1/temperature', ... (107 bytes))
+2026-12-25T15:19:38: Sending PUBACK to sensor1-canli (m15, rc0)
+2026-12-25T15:19:38: Received PUBACK from collector (Mid: 30, RC:0)
+2026-12-25T15:19:39: Received PUBLISH from sensor2-canli (d0, q1, r0, m15, 'campus/g01/sensor2/temperature', ... (107 bytes))
+2026-12-25T15:19:39: Sending PUBLISH to collector (d0, q1, r0, m31, 'campus/g01/sensor2/temperature', ... (107 bytes))
+2026-12-25T15:19:39: Sending PUBACK to sensor2-canli (m15, rc0)
+2026-12-25T15:19:39: Received PUBACK from collector (Mid: 31, RC:0)
+2026-12-25T15:19:39: New connection from 10.77.20.11:55997 on port 8883.
+2026-12-25T15:19:39: OpenSSL Error[0]: error:0A000418:SSL routines::tlsv1 alert unknown ca
+2026-12-25T15:19:39: Client <unknown> disconnected: Protocol error.
+2026-12-25T15:19:39: Received PUBLISH from sensor1-canli (d0, q1, r0, m16, 'campus/g01/sensor1/temperature', ... (107 bytes))
+2026-12-25T15:19:39: Sending PUBLISH to collector (d0, q1, r0, m32, 'campus/g01/sensor1/temperature', ... (107 bytes))
+2026-12-25T15:19:39: Sending PUBACK to sensor1-canli (m16, rc0)
+2026-12-25T15:19:39: Received PUBACK from collector (Mid: 32, RC:0)
+2026-12-25T15:19:40: Received PUBLISH from sensor2-canli (d0, q1, r0, m16, 'campus/g01/sensor2/temperature', ... (107 bytes))
+2026-12-25T15:19:40: Sending PUBLISH to collector (d0, q1, r0, m33, 'campus/g01/sensor2/temperature', ... (107 bytes))
+2026-12-25T15:19:40: Sending PUBACK to sensor2-canli (m16, rc0)
+2026-12-25T15:19:40: Received PUBACK from collector (Mid: 33, RC:0)
+2026-12-25T15:19:40: New connection from 10.77.20.11:48305 on port 8883.
+2026-12-25T15:19:40: OpenSSL Error[0]: error:0A000412:SSL routines::ssl/tls alert bad certificate
+2026-12-25T15:19:40: Client <unknown> disconnected: Protocol error.
+2026-12-25T15:19:40: Received PUBLISH from sensor1-canli (d0, q1, r0, m17, 'campus/g01/sensor1/temperature', ... (106 bytes))
+2026-12-25T15:19:40: Sending PUBLISH to collector (d0, q1, r0, m34, 'campus/g01/sensor1/temperature', ... (106 bytes))
+2026-12-25T15:19:40: Sending PUBACK to sensor1-canli (m17, rc0)
+2026-12-25T15:19:40: Received PUBACK from collector (Mid: 34, RC:0)
+2026-12-25T15:19:41: Received PUBLISH from sensor2-canli (d0, q1, r0, m17, 'campus/g01/sensor2/temperature', ... (107 bytes))
+2026-12-25T15:19:41: Sending PUBLISH to collector (d0, q1, r0, m35, 'campus/g01/sensor2/temperature', ... (107 bytes))
+2026-12-25T15:19:41: Sending PUBACK to sensor2-canli (m17, rc0)
+2026-12-25T15:19:41: Received PUBACK from collector (Mid: 35, RC:0)
+2026-12-25T15:19:41: Received PUBLISH from sensor1-canli (d0, q1, r0, m18, 'campus/g01/sensor1/temperature', ... (107 bytes))
+2026-12-25T15:19:41: Sending PUBLISH to collector (d0, q1, r0, m36, 'campus/g01/sensor1/temperature', ... (107 bytes))
+2026-12-25T15:19:41: Sending PUBACK to sensor1-canli (m18, rc0)
+2026-12-25T15:19:41: Received PUBACK from collector (Mid: 36, RC:0)
+2026-12-25T15:19:42: Received PUBLISH from sensor2-canli (d0, q1, r0, m18, 'campus/g01/sensor2/temperature', ... (107 bytes))
+2026-12-25T15:19:42: Sending PUBLISH to collector (d0, q1, r0, m37, 'campus/g01/sensor2/temperature', ... (107 bytes))
+2026-12-25T15:19:42: Sending PUBACK to sensor2-canli (m18, rc0)
+2026-12-25T15:19:42: Received PUBACK from collector (Mid: 37, RC:0)
+2026-12-25T15:19:42: Received PUBLISH from sensor1-canli (d0, q1, r0, m19, 'campus/g01/sensor1/temperature', ... (107 bytes))
+2026-12-25T15:19:42: Sending PUBLISH to collector (d0, q1, r0, m38, 'campus/g01/sensor1/temperature', ... (107 bytes))
+2026-12-25T15:19:42: Sending PUBACK to sensor1-canli (m19, rc0)
+2026-12-25T15:19:42: Received PUBACK from collector (Mid: 38, RC:0)
+2026-12-25T15:19:43: Received PUBLISH from sensor2-canli (d0, q1, r0, m19, 'campus/g01/sensor2/temperature', ... (107 bytes))
+2026-12-25T15:19:43: Sending PUBLISH to collector (d0, q1, r0, m39, 'campus/g01/sensor2/temperature', ... (107 bytes))
+2026-12-25T15:19:43: Sending PUBACK to sensor2-canli (m19, rc0)
+2026-12-25T15:19:43: Received PUBACK from collector (Mid: 39, RC:0)
+2026-12-25T15:19:43: Received PUBLISH from sensor1-canli (d0, q1, r0, m20, 'campus/g01/sensor1/temperature', ... (107 bytes))
+2026-12-25T15:19:43: Sending PUBLISH to collector (d0, q1, r0, m40, 'campus/g01/sensor1/temperature', ... (107 bytes))
+2026-12-25T15:19:43: Sending PUBACK to sensor1-canli (m20, rc0)
+2026-12-25T15:19:43: Received PUBACK from collector (Mid: 40, RC:0)
+2026-12-25T15:19:44: Received PUBLISH from sensor2-canli (d0, q1, r0, m20, 'campus/g01/sensor2/temperature', ... (107 bytes))
+2026-12-25T15:19:44: Sending PUBLISH to collector (d0, q1, r0, m41, 'campus/g01/sensor2/temperature', ... (107 bytes))
+2026-12-25T15:19:44: Sending PUBACK to sensor2-canli (m20, rc0)
+2026-12-25T15:19:44: Received PUBACK from collector (Mid: 41, RC:0)
+2026-12-25T15:19:44: Received PUBLISH from sensor1-canli (d0, q1, r0, m21, 'campus/g01/sensor1/temperature', ... (107 bytes))
+2026-12-25T15:19:44: Sending PUBLISH to collector (d0, q1, r0, m42, 'campus/g01/sensor1/temperature', ... (107 bytes))
+2026-12-25T15:19:44: Sending PUBACK to sensor1-canli (m21, rc0)
+2026-12-25T15:19:44: Received PUBACK from collector (Mid: 42, RC:0)
+2026-12-25T15:19:45: Received PUBLISH from sensor2-canli (d0, q1, r0, m21, 'campus/g01/sensor2/temperature', ... (107 bytes))
+2026-12-25T15:19:45: Sending PUBLISH to collector (d0, q1, r0, m43, 'campus/g01/sensor2/temperature', ... (107 bytes))
+2026-12-25T15:19:45: Sending PUBACK to sensor2-canli (m21, rc0)
+2026-12-25T15:19:45: Received PUBACK from collector (Mid: 43, RC:0)
+2026-12-25T15:19:45: Received PUBLISH from sensor1-canli (d0, q1, r0, m22, 'campus/g01/sensor1/temperature', ... (106 bytes))
+2026-12-25T15:19:45: Sending PUBLISH to collector (d0, q1, r0, m44, 'campus/g01/sensor1/temperature', ... (106 bytes))
+2026-12-25T15:19:45: Sending PUBACK to sensor1-canli (m22, rc0)
+2026-12-25T15:19:45: Received PUBACK from collector (Mid: 44, RC:0)
+2026-12-25T15:19:46: Received PUBLISH from sensor2-canli (d0, q1, r0, m22, 'campus/g01/sensor2/temperature', ... (107 bytes))
+2026-12-25T15:19:46: Sending PUBLISH to collector (d0, q1, r0, m45, 'campus/g01/sensor2/temperature', ... (107 bytes))
+2026-12-25T15:19:46: Sending PUBACK to sensor2-canli (m22, rc0)
+2026-12-25T15:19:46: Received PUBACK from collector (Mid: 45, RC:0)
+2026-12-25T15:19:46: Received PUBLISH from sensor1-canli (d0, q1, r0, m23, 'campus/g01/sensor1/temperature', ... (106 bytes))
+2026-12-25T15:19:46: Sending PUBLISH to collector (d0, q1, r0, m46, 'campus/g01/sensor1/temperature', ... (106 bytes))
+2026-12-25T15:19:46: Sending PUBACK to sensor1-canli (m23, rc0)
+2026-12-25T15:19:46: Received PUBACK from collector (Mid: 46, RC:0)
+2026-12-25T15:19:47: Received PUBLISH from sensor2-canli (d0, q1, r0, m23, 'campus/g01/sensor2/temperature', ... (106 bytes))
+2026-12-25T15:19:47: Sending PUBLISH to collector (d0, q1, r0, m47, 'campus/g01/sensor2/temperature', ... (106 bytes))
+2026-12-25T15:19:47: Sending PUBACK to sensor2-canli (m23, rc0)
+2026-12-25T15:19:47: Received PUBACK from collector (Mid: 47, RC:0)

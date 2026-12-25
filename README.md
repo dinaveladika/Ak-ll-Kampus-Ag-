@@ -19,13 +19,15 @@ Bilgisayar Ağları dersi (2026–2027) projesi: tek bir Linux makinesi / Linux 
 | `devices` | `10.77.20.0/24` | `10.77.20.1` | `sensor1` (`.11`), `sensor2` (`.12`), `broker` (`.10`) | bridge |
 | `backend` | `10.77.30.0/24` | `10.77.30.1` | `proxy` (`.10`), `app1` (`.11`), `app2` (`.12`), `broker` (`.20`), `collector` (`.30`) | `internal: true` |
 
+Açık işler (1. kişi): [docs/yapilacaklar.md](docs/yapilacaklar.md)
+
 Topoloji diyagramı: [docs/topoloji.png](docs/topoloji.png) ([SVG kaynak](docs/topoloji.svg))
 
 ## Kurulum ve Çalıştırma (Tek Komut)
 
 ```bash
 cp .env.example .env
-chmod +x scripts/*.sh scripts/security/*.sh
+chmod +x scripts/*.sh scripts/security/*.sh scripts/mqtt/*.sh
 ./scripts/up.sh
 ```
 
@@ -41,6 +43,18 @@ Hızlı HTTPS doğrulaması (`curl -k` kullanılmaz):
 docker compose exec client1 curl -sS --http1.1 --cacert /certs/root.crt -i https://portal.g01.test/
 docker compose exec client1 curl -sS --http1.1 --cacert /certs/root.crt -i https://portal.g01.test/health
 ```
+
+## IoT / MQTT (G5)
+
+`up.sh`, `scripts/security/setup_mqtt.sh` betiğini çağırarak MQTT sertifikalarını, rastgele parolaları ve ACL dosyasını yerel olarak üretir; elle parola girmek gerekmez.
+
+```bash
+docker compose logs -f collector              # canlı sensör verisi
+./scripts/security/mqtt_acl_tests.sh          # mqtt-acl.txt, broker.log
+./scripts/mqtt/run_sensors.sh ornek2 1 120    # results/raw/mqtt_ornek2.csv
+```
+
+Senaryo, güvenlik tasarımı ve deney kullanımı: [docs/iot-mqtt.md](docs/iot-mqtt.md)
 
 ## Kanıt Toplama (G1 ve G2)
 
@@ -58,6 +72,8 @@ docker compose exec client1 curl -sS --http1.1 --cacert /certs/root.crt -i https
 ./scripts/clean.sh --yes     # Onay sormadan tam temizlik
 ```
 
+`clean.sh`, yerel MQTT sertifika ve parolalarını (`secrets/`, `config/certs/mqtt-ca.crt`, `.env`) silmez; sonraki `up.sh` bunları yeniden kullanır. Sertifikaları yenilemek için: `./scripts/security/setup_mqtt.sh --force`
+
 ## Proje Yapısı
 
 ```text
@@ -69,24 +85,24 @@ docker compose exec client1 curl -sS --http1.1 --cacert /certs/root.crt -i https
 ├── contributions.md
 ├── config/
 │   ├── caddy/              # Caddyfile
-│   ├── mosquitto/          # (3. kişi PR)
+│   ├── mosquitto/          # mosquitto.conf, acl.template
 │   └── certs/              # Yalnız betik ve root.crt (root.key ASLA yok)
 ├── src/
 │   ├── app/                # Python stdlib HTTP web uygulaması (app1/app2)
 │   ├── client/             # Deney istemcisi (curl, dig, tc, tcpdump, python3)
-│   ├── sensor/             # (3. kişi PR)
-│   └── collector/          # (3. kişi PR)
+│   ├── sensor/             # Sentetik sera sensörü (sensor1/sensor2)
+│   └── collector/          # MQTT -> CSV toplayıcı
 ├── scripts/
 │   ├── up.sh  down.sh  clean.sh
-│   ├── security/           # export_root_ca.sh, collect_g1_evidence.sh, deny_tests.sh
+│   ├── security/           # export_root_ca.sh, collect_g1_evidence.sh, deny_tests.sh, setup_mqtt.sh, mqtt_acl_tests.sh
 │   ├── network/            # (4. kişi PR: netem.sh)
 │   ├── http/               # (5. kişi PR)
-│   ├── mqtt/               # (5. kişi PR)
+│   ├── mqtt/               # run_sensors.sh (3. kişi); 18 koşu otomasyonu (5. kişi PR)
 │   ├── failure/            # (2. kişi)
 │   └── analysis/           # (5. kişi PR)
 ├── results/  raw/  figures/
 ├── evidence/ pcap/ logs/ screenshots/
-├── docs/     kararlar.md  topoloji.png  topoloji.svg  ai-kullanimi.md  hatali-denemeler.md
+├── docs/     kararlar.md  topoloji.png  topoloji.svg  iot-mqtt.md  yapilacaklar.md  ai-kullanimi.md  hatali-denemeler.md
 └── p2/       # 2. kişinin bağımsız ilk yüklemesi
 ```
 

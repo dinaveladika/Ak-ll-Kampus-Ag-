@@ -11,6 +11,10 @@ if [ ! -f .env ]; then
   exit 1
 fi
 
+# 3. Kişi (G5): MQTT sertifika/kullanıcı/ACL dosyaları. .env'e rastgele parola yazabildiği
+# için .env yüklenmeden ÖNCE çalışmalıdır.
+bash scripts/security/setup_mqtt.sh
+
 set -a
 # shellcheck disable=SC1091
 . ./.env

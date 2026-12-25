@@ -13,6 +13,32 @@ x-app: &app
   stop_grace_period: 3s
   restart: "no"
 
+# 3. Kişi: sensor1 ve sensor2 aynı imajı kullanır; fark SENSOR_ID ve kullanıcıdır
+x-sensor-env: &sensor-env
+  GROUP: ${GROUP_ID:-g01}
+  MQTT_BROKER_HOST: ${MQTT_BROKER_HOST:-broker}
+  MQTT_PORT: ${MQTT_PORT:-8883}
+  CA_FILE: /certs/mqtt-ca.crt
+  # Canlı mod: COUNT=0 (sürekli). Deneyler: scripts/mqtt/run_sensors.sh
+  EXPERIMENT_ID: canli
+  QOS: 1
+  COUNT: 0
+  INTERVAL: 1
+
+x-sensor: &sensor
+  image: kampus-sensor:1.0
+  init: true
+  restart: "no"
+  # tc netem (NET_ADMIN) ve tcpdump/ping (NET_RAW) için
+  cap_add:
+    - NET_ADMIN
+    - NET_RAW
+  volumes:
+    - ./config/certs/mqtt-ca.crt:/certs/mqtt-ca.crt:ro   # Yalnız CA sertifikası
+  depends_on:
+    collector:
+      condition: service_healthy    # Collector abone olmadan sensör yayına başlamaz
+
 x-client: &client
   image: kampus-client:1.0
   command: ["sleep", "infinity"]
@@ -106,14 +132,102 @@ services:
         ipv4_address: ${IP_CLIENT2:-10.77.10.12}
 
   # -------------------------
-  # 3. Kişi Modülü (Entegrasyon Bekleniyor): IoT / MQTT (G5, G9)
-  # broker, sensor1, sensor2 ve collector dosyaları PR ile geldiğinde etkinleştirilecektir.
-  # Arayüz sözleşmesi:
-  #   broker:    devices 10.77.20.10, backend 10.77.30.20, 8883/TCP TLS (ana makine portu YOK, sysctls: [net.ipv4.ip_forward=0])
-  #   sensor1:   devices 10.77.20.11, cap_add: [NET_ADMIN, NET_RAW], topic: campus/g01/sensor1/temperature
-  #   sensor2:   devices 10.77.20.12, cap_add: [NET_ADMIN, NET_RAW], topic: campus/g01/sensor2/temperature
-  #   collector: backend 10.77.30.30, okur: campus/g01/+/temperature (yazma yok)
+  # 3. Kişi Modülü: IoT / MQTT (G5, G9)
+  # Sertifika, kullanıcı ve ACL dosyalarını scripts/security/setup_mqtt.sh üretir (up.sh çağırır).
   # -------------------------
+  broker:
+    image: eclipse-mosquitto:2.0.22@sha256:81a6193ae693942a3231cd3ac52875b02b7e3a19da671b2fb4b55cc874c5b279
+    user: "1883:1883"               # imajdaki mosquitto kullanıcısı; root yetkisi yok
+    restart: "no"
+    # broker uygulama hizmeti sağlar; IP yönlendiricisi değildir
+    sysctls:
+      - net.ipv4.ip_forward=0
+    volumes:
+      - ./config/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./secrets/mqtt/broker:/mosquitto/secrets:ro
+    networks:
+      devices:
+        ipv4_address: ${IP_BROKER_DEVICES:-10.77.20.10}
+      backend:
+        ipv4_address: ${IP_BROKER_BACKEND:-10.77.30.20}
+    healthcheck:
+      test: ["CMD-SHELL", "netstat -ltn | grep -q ':8883 '"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+    logging:                        # ACL kanıtı için debug log açık; boyutu sınırla
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    # Ana makineye port AÇILMAZ.
+
+  collector:
+    image: kampus-collector:1.0
+    build: ./src/collector
+    init: true
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"   # results/ dosyaları ana makine kullanıcısına ait olsun
+    restart: "no"
+    environment:
+      GROUP: ${GROUP_ID:-g01}
+      MQTT_BROKER_HOST: ${MQTT_BROKER_HOST:-broker}
+      MQTT_PORT: ${MQTT_PORT:-8883}
+      MQTT_USER: ${MQTT_COLLECTOR_USER:-collector}
+      CA_FILE: /certs/mqtt-ca.crt
+    secrets:
+      - source: mqtt_collector_pass
+        target: mqtt_pass
+    volumes:
+      - ./config/certs/mqtt-ca.crt:/certs/mqtt-ca.crt:ro
+      - ./results:/results
+    networks:
+      backend:
+        ipv4_address: ${IP_COLLECTOR:-10.77.30.30}
+    depends_on:
+      broker:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "test", "-f", "/tmp/abone"]   # abonelik onaylanınca oluşur
+      interval: 2s
+      timeout: 2s
+      retries: 15
+
+  sensor1:
+    <<: *sensor
+    build: ./src/sensor
+    environment:
+      <<: *sensor-env
+      SENSOR_ID: sensor1
+      MQTT_USER: ${MQTT_SENSOR1_USER:-sensor1}
+    secrets:
+      - source: mqtt_sensor1_pass
+        target: mqtt_pass
+    networks:
+      devices:
+        ipv4_address: ${IP_SENSOR1:-10.77.20.11}
+
+  sensor2:
+    <<: *sensor
+    environment:
+      <<: *sensor-env
+      SENSOR_ID: sensor2
+      MQTT_USER: ${MQTT_SENSOR2_USER:-sensor2}
+    secrets:
+      - source: mqtt_sensor2_pass
+        target: mqtt_pass
+    networks:
+      devices:
+        ipv4_address: ${IP_SENSOR2:-10.77.20.12}
+
+# Parolalar .env'den okunur ama "environment" yerine secret olarak verilir. Böylece
+# "docker compose config" çıktısında (evidence/logs/compose-config.txt) parola görünmez.
+secrets:
+  mqtt_sensor1_pass:
+    environment: MQTT_SENSOR1_PASS
+  mqtt_sensor2_pass:
+    environment: MQTT_SENSOR2_PASS
+  mqtt_collector_pass:
+    environment: MQTT_COLLECTOR_PASS
 
 networks:
   users:
