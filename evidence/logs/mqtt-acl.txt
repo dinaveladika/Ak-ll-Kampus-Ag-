@@ -1,0 +1,76 @@
+##### Görev 5 - MQTT Güvenlik Testleri (2026-12-25T15:19:25+00:00) #####
+Ortam: Linux 6.18.58.1-microsoft-standard-WSL2 | Broker: mosquitto version 2.0.22
+
+### A) KİMLİK DOĞRULAMA
+[A1] sensor1, doğru parola
+  sonuç   : CONNACK=Success
+  GEÇTİ   : doğru parolayla bağlanıyor
+
+[A2] sensor1, yanlış parola
+  sonuç   : CONNACK=Not authorized
+  GEÇTİ   : yanlış parola reddediliyor
+
+[A3] Kullanıcı adı ve parola olmadan (anonim)
+  sonuç   : CONNACK=Not authorized
+  GEÇTİ   : anonim bağlantı reddediliyor
+
+### B) KONU TABANLI YETKİLENDİRME (ACL)
+[B1] Kontrol: sensor1 -> kendi konusu (campus/g01/sensor1/temperature), value=901
+  sonuç   : CONNACK=Success PUBACK=Success
+  GEÇTİ   : izinli konuya yazabiliyor
+
+[B2] sensor1 -> sensor2'nin konusu (campus/g01/sensor2/temperature), value=902
+  sonuç   : CONNACK=Success PUBACK=Not authorized
+  GEÇTİ   : başka sensörün konusuna yazamıyor
+
+[B3] sensor2 -> sensor1'in konusu (campus/g01/sensor1/temperature), value=903
+  sonuç   : CONNACK=Success PUBACK=Not authorized
+  GEÇTİ   : ters yönde de yazamıyor
+
+[B4] collector -> campus/g01/sensor1/temperature, value=904
+  sonuç   : CONNACK=Success PUBACK=Not authorized
+  GEÇTİ   : collector yayın yapamıyor
+
+[B5] sensor1, sensor2'nin konusunu 4 sn dinliyor (sensor2 bu sırada saniyede bir yayında)
+  sonuç   : CONNACK=Success alınan_mesaj=0
+  GEÇTİ   : sensör başka konuyu okuyamıyor
+
+[B6] Kontrol: collector aynı konuyu 4 sn dinliyor
+  sonuç   : CONNACK=Success alınan_mesaj=4
+  GEÇTİ   : collector izinli konuyu okuyor
+
+[B7] Alıcı tarafı: collector CSV'sine hangi denemeler ulaştı?
+  sonuç   : 901:1 902:0 903:0 904:0
+  GEÇTİ   : yalnız izinli mesaj (901) alıcıya ulaştı
+
+### C) TLS DOĞRULAMASI (istemci sahte broker'ı ayırt edebiliyor mu?)
+[C1] Kampüs CA'sı yerine sistem CA'larıyla bağlanma
+  sonuç   : TLS=reddedildi (unable to get local issuer certificate)
+  GEÇTİ   : tanınmayan CA reddediliyor
+
+[C2] Sertifikadaki ad yerine IP ile bağlanma
+  sonuç   : TLS=reddedildi (IP address mismatch, certificate is not valid for '10.77.20.10'.)
+  GEÇTİ   : sunucu adı uyuşmazlığı reddediliyor
+
+### D) AĞ YALITIMI (ACL'den farklı katman)
+client1 users ağındadır. Broker'a paketi hiç ulaşmaz; CONNACK veya ACL reddi bile oluşmaz.
+[D] client1 -> 10.77.20.10:8883
+  sonuç   : curl: (28) Connection timed out after 3002 milliseconds
+  GEÇTİ   : users ağından broker'a TCP bağlantısı kurulamıyor
+
+[D] client1 -> 10.77.30.20:8883
+  sonuç   : curl: (28) Connection timed out after 3002 milliseconds
+  GEÇTİ   : users ağından broker'a TCP bağlantısı kurulamıyor
+
+Broker'ın ana makineye açtığı portlar:
+  sonuç   : {}
+  GEÇTİ   : ana makineye port açılmamış
+
+### E) BROKER LOGUNDAN RET SATIRLARI (tamamı: evidence/logs/broker.log)
+2026-12-25T15:19:26: Client probe-17-9bd776b4e764 disconnected, not authorised.
+2026-12-25T15:19:27: Client probe-25-9bd776b4e764 disconnected, not authorised.
+2026-12-25T15:19:28: Denied PUBLISH from probe-39-9bd776b4e764 (d0, q1, r0, m1, 'campus/g01/sensor2/temperature', ... (101 bytes))
+2026-12-25T15:19:28: Denied PUBLISH from probe-9-5986ef82e2b9 (d0, q1, r0, m1, 'campus/g01/sensor1/temperature', ... (101 bytes))
+2026-12-25T15:19:29: Denied PUBLISH from probe-26-1b75c3842e81 (d0, q1, r0, m1, 'campus/g01/sensor1/temperature', ... (101 bytes))
+
+SONUÇ: bütün testler geçti.

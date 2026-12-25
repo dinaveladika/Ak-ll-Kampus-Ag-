@@ -44,3 +44,6 @@ Thumbs.db
 *.tmp
 *.swp
 *~
+
+# Canlı sensör yayını ve MQTT güvenlik testlerinin geçici CSV'leri (ölçüm verisi değil)
+results/live/
